@@ -13,7 +13,8 @@ const CONFIG = {
 
 /* Logo files. Each mark has a version for dark garments and one for light garments. */
 const LOGOS = {
-  raccoon:  { light: "assets/logos/raccoon.png",               dark: "assets/logos/raccoon-black.png",         label: "Raccoon (2026)" },
+  raccoon:  { light: "assets/logos/raccoon-red.png",           dark: "assets/logos/raccoon-red.png",           label: "Raccoon (2026)" },
+  lockup:   { light: "assets/logos/raccoon-lockup-white.png",  dark: "assets/logos/raccoon-lockup-black.png",  label: "Raccoon lockup (2026)" },
   wordmark: { light: "assets/logos/sg-2024-white.png",         dark: "assets/logos/sg-2024-black.png",         label: "Wordmark (2024)", wide: true },
   eq:       { light: "assets/logos/sg-entertainment-white.png", dark: "assets/logos/sg-entertainment-white.png", label: "Entertainment EQ (2017)" },
   stacked:  { light: "assets/logos/sg-2017-stacked-white.png", dark: "assets/logos/sg-2017-stacked-black.png", label: "Stacked (2017)" },
@@ -32,13 +33,15 @@ const APPAREL = ["S", "M", "L", "XL", "XXL"];
 
 const PRODUCTS = [
   // ——— Raccoon drop ———
-  { id: "rac-tee",     name: "Raccoon Tee",            collection: "raccoon", type: "tee",     logo: "raccoon",  price: 40, colours: ["black", "white", "forest"], sizes: APPAREL, badge: "New",
-    desc: "Heavyweight 220 gsm cotton tee. The new raccoon, big on the chest.", paymentLink: "" },
-  { id: "rac-hoodie",  name: "Raccoon Hoodie",         collection: "raccoon", type: "hoodie",  logo: "raccoon",  price: 85, colours: ["black", "grey"], sizes: APPAREL, badge: "New",
-    desc: "Brushed fleece pullover, kangaroo pocket, roomy fit. Raccoon front and centre.", paymentLink: "" },
+  { id: "rac-tee",     name: "Raccoon Tee",            collection: "raccoon", type: "tee",     logo: "raccoon",  price: 40, colours: ["black", "white", "grey"], sizes: APPAREL, badge: "New",
+    desc: "Heavyweight 220 gsm cotton tee. The red raccoon, big on the chest.", paymentLink: "" },
+  { id: "rac-lockup-tee", name: "Raccoon Lockup Tee",  collection: "raccoon", type: "tee",     logo: "lockup",   price: 42, colours: ["black", "white", "forest"], sizes: APPAREL, badge: "New",
+    desc: "Raccoon head stacked over the wordmark. One-colour print, tonal on any fabric.", paymentLink: "" },
+  { id: "rac-hoodie",  name: "Raccoon Hoodie",         collection: "raccoon", type: "hoodie",  logo: "lockup",   price: 85, colours: ["black", "grey"], sizes: APPAREL, badge: "New",
+    desc: "Brushed fleece pullover, kangaroo pocket, roomy fit. Raccoon lockup front and centre.", paymentLink: "" },
   { id: "rac-cap",     name: "Raccoon Dad Cap",        collection: "raccoon", type: "cap",     logo: "raccoon",  price: 35, colours: ["black", "sand"], sizes: null, badge: "New",
     desc: "Unstructured six-panel cap with brass buckle. One size.", paymentLink: "" },
-  { id: "rac-sticker", name: "Raccoon Sticker (3 pack)", collection: "raccoon", type: "sticker", logo: "raccoon", price: 8, colours: ["white"], sizes: null, badge: "New",
+  { id: "rac-sticker", name: "Raccoon Sticker (3 pack)", collection: "raccoon", type: "sticker", logo: "raccoon", price: 8, colours: ["black", "white"], sizes: null, badge: "New",
     desc: "Die-cut vinyl, weatherproof. Three per pack for laptops, cases and poles.", paymentLink: "" },
   { id: "rac-tote",    name: "Raccoon Tote",           collection: "raccoon", type: "tote",    logo: "raccoon",  price: 25, colours: ["black", "sand"], sizes: null, badge: "New",
     desc: "12 oz canvas tote with long handles. Fits records.", paymentLink: "" },
@@ -76,7 +79,7 @@ function probeRaccoon() {
     const im = new Image();
     im.onload = () => res(true);
     im.onerror = () => res(false);
-    im.src = LOGOS.raccoon.light + "?v=" + Date.now();
+    im.src = LOGOS.raccoon.light;
   });
 }
 

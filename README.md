@@ -15,13 +15,14 @@ Product mockups are drawn as SVG on the fly, so you never need product photos. E
 
 ## The raccoon logo
 
-The raccoon mark was traced from the end card of the Stylust "Goblin Mode" Hamilton video (November 2026) and lives in three files:
+The raccoon head comes from the @straightgoodz Instagram post of November 17, 2026 (red on black). Files in `assets/logos`:
 
-- `assets/logos/raccoon.svg` — vector, use this for print files
-- `assets/logos/raccoon.png` — white, for dark garments and the site
-- `assets/logos/raccoon-black.png` — black, for light garments
+- `raccoon-red.png` — the red head with its texture, transparent background. Used on the site and the raccoon products.
+- `raccoon.png` / `raccoon-black.png` — solid white and solid black heads for one-colour prints.
+- `raccoon.svg` — vector trace of the head, for print files.
+- `raccoon-lockup-white.png` / `raccoon-lockup-black.png` / `raccoon-lockup-red-white.png` — the head stacked over the 2024 wordmark.
 
-If you get the original vector from the designer, drop it in over `raccoon.svg` and re-export the two PNGs; nothing else needs to change. If `raccoon.png` is ever missing the site falls back to a dashed "logo goes here" placeholder.
+If you get the original vector from the designer, drop it in over `raccoon.svg`, re-export the PNGs, and nothing else needs to change. If `raccoon-red.png` is ever missing the site falls back to a dashed "logo goes here" placeholder.
 
 Other logos included:
 

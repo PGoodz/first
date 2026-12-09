@@ -5,7 +5,7 @@ A self-hosted storefront for Straight Goodz. No Shopify, no platform fees, no bu
 ## What's in it
 
 - **Hero** with the red raccoon, pointer parallax, and the stacked wordmark drawn on behind it.
-- **The drop stage**: an interactive vector garment, worn on a dark mannequin figure, that you drag to spin, flip for the back print, and recolour. Six garments on the stage, plus every product card, the lookbook tiles and the quick-view modal use the same engine.
+- **The drop stage**: a real-time 3D garment (WebGL, three.js) worn on a dark mannequin, that you drag to spin 360°, flip for the back print, and recolour. Six garments on the stage, plus every product card, the lookbook tiles and the quick-view modal use the same engine. Logos are projected onto the cloth at real-world sizes, so a 28 cm chest print is 28 cm on the model.
 - **Garments**: tee, longsleeve, pullover hoodie, zip hoodie, crewneck, knit sweater, coach jacket, varsity jacket, bomber, cap, beanie, tote and sticker. Each has a front and back with real print placements: chest, left chest, back, back neck and sleeve.
 - **Lookbook**: three editorial tiles with garments on coloured backgrounds. Edit `LOOKBOOK` in `js/store.js`.
 - **Scroll motion**: progress bar, parallax layers, staggered reveals, velocity-aware marquees, and a sticky "Lineage" section that steps through the logos as you scroll.
@@ -18,7 +18,9 @@ Everything respects `prefers-reduced-motion`.
 ```
 index.html            page structure
 css/store.css         styles
-js/garment.js         3D garment engine (SVG faces on a mannequin body, spring physics, drag + hover tilt)
+src/garment3d.js      3D garment engine source (parametric cloth meshes, fabric materials, print projection, drag physics)
+js/garment3d.bundle.js  built engine (three.js bundled in; rebuild with `npm run build`)
+js/garment.js         SVG fallback engine, used when WebGL is unavailable and for cart thumbnails
 js/motion.js          scroll-driven motion (parallax, reveals, marquee, lineage, cursor)
 js/store.js           CONFIG, LOGOS, COLOURS, PRODUCTS, stage, modal, cart, checkout
 assets/logos/         logo files (see below)
@@ -86,3 +88,14 @@ python3 -m http.server 8080
 ```
 
 Then open http://localhost:8080/.
+
+## Rebuilding the 3D engine
+
+The site runs from the committed `js/garment3d.bundle.js`, so nothing needs installing to deploy it. To change the garments, edit `src/garment3d.js` and rebuild:
+
+```
+npm install
+npm run build
+```
+
+Garment shapes live in `PROF` (body cross-sections in cm), `ARM` (sleeve paths) and `TYPES` (which parts each garment gets). Print sizes and positions in cm are in `placesFor`.

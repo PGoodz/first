@@ -123,11 +123,11 @@ section{position:relative}
 .stage-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .stage-num,.lineage-year{position:absolute;right:-2vw;top:4vh;font-family:var(--head);font-weight:900;font-size:clamp(200px,38vw,560px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);user-select:none}
 .stage-hint{color:var(--ink-3);margin:14px 0 0;font-size:14px;letter-spacing:.04em}
-.stage-grid{position:relative;max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,72px);align-items:center}
+.stage-grid{position:relative;max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,72px);align-items:start}
 .stage-right{display:grid;gap:26px}
 .stage .stage-head{margin:0}
 .stage h2{font-size:clamp(40px,5.2vw,72px)}
-.stage-model{display:flex;flex-direction:column;align-items:center;gap:22px}
+.stage-model{display:flex;flex-direction:column;align-items:center;gap:22px;position:sticky;top:84px}
 .stage-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
 .seg{display:inline-flex;border:1px solid var(--line-2);padding:4px;gap:4px;background:var(--bg)}
 .seg button{border:0;background:transparent;color:var(--ink-2);font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;cursor:pointer;transition:background .2s,color .2s}
@@ -142,8 +142,8 @@ section{position:relative}
 /* ---------- 3D garment ---------- */
 .g3d{position:relative;width:100%;aspect-ratio:10/13;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .g3d.is-drag{cursor:grabbing}
-.g3d--xl{max-width:640px}
-.g3d--lg{max-width:520px}
+.g3d--xl{max-width:640px;max-height:calc(100vh - 150px)}
+.g3d--lg{max-width:520px;max-height:calc(100vh - 150px)}
 .g3d-stage{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .g3d-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .g3d-face svg{width:100%;height:100%;display:block}
@@ -152,6 +152,8 @@ section{position:relative}
 .g3d[data-hint]::after{content:attr(data-hint);position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-3);pointer-events:none;transition:opacity .4s}
 .g3d.is-used::after{opacity:0}
 .g3d-face .print{pointer-events:none}
+.g3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.g3d--gl{perspective:none}
 
 /* ---------- lookbook ---------- */
 .lookbook{padding:clamp(80px,12vh,140px) var(--pad);background:var(--bg)}
@@ -333,6 +335,7 @@ section{position:relative}
   .hero-actions{justify-content:center}
   .hero-glow{right:auto;left:50%;top:34%;transform:translate(-50%,-50%)}
   .stage-grid{gap:30px;grid-template-columns:minmax(0,1fr)}
+  .stage-model{position:static}
   .seg{flex-wrap:wrap;justify-content:center}
   .look-model .g3d::after{display:none}
   .stage-right{display:contents}

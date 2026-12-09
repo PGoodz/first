@@ -1,0 +1,14 @@
+{
+  "name": "straight-goodz-store",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Straight Goodz merch store. Static site; `npm run build` bundles the 3D garment engine.",
+  "scripts": {
+    "build": "esbuild src/garment3d.js --bundle --minify --format=iife --target=es2020 --outfile=js/garment3d.bundle.js",
+    "dev": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.187.0"
+  }
+}

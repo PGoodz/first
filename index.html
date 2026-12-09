@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Straight Goodz — Official Merch</title>
-<meta name="claude:search" content="Straight Goodz official merch store. A dark, bold online shop for a Toronto music and entertainment brand: tees, hoodies, caps, totes and stickers printed with the new raccoon logo and the older Straight Goodz wordmarks. Shoppers browse drops, pick sizes and colours, fill a cart and check out through payment links. Also called the Straight Goodz shop, SG merch, or the raccoon drop.">
-<meta name="description" content="Straight Goodz official merch: the raccoon drop plus archive logos on tees, hoodies, caps, totes and stickers.">
+<title>Straight Goodz — Raccoon Drop</title>
+<meta name="claude:search" content="Straight Goodz official merch store. A dark, edgy, motion-heavy online shop for a Toronto bass music and entertainment brand: tees, hoodies, caps, totes and stickers printed with the red raccoon logo and the stacked STRAIGHT GOODZ wordmark, plus OG archive designs with the original equalizer logo. Interactive 3D garment models you can drag to spin, scroll-driven animation, a cart and payment-link checkout. Also called the Straight Goodz shop, SG merch, or the raccoon drop.">
+<meta name="description" content="Straight Goodz official merch. The raccoon drop: tees, hoodies, caps, totes and stickers. Plus OG archive designs.">
+<meta name="theme-color" content="#0a0a0b">
 <link rel="icon" type="image/png" href="assets/logos/raccoon-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,18 +16,23 @@
 <body>
 
 <a class="skip" href="#shop">Skip to shop</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 
-<header class="site-header">
+<header class="site-header" id="siteHeader">
   <a class="brand" href="#top" aria-label="Straight Goodz home">
-    <img src="assets/logos/sg-2024-white.png" alt="Straight Goodz">
+    <img class="brand-mark" src="assets/logos/raccoon-red.png" alt="">
+    <img class="brand-word" src="assets/logos/sg-stacked-white.png" alt="Straight Goodz">
   </a>
-  <nav class="nav" aria-label="Primary">
+  <nav class="nav" id="siteNav" aria-label="Primary">
+    <a href="#stage">Drop</a>
     <a href="#shop">Shop</a>
-    <a href="#drop">Raccoon Drop</a>
-    <a href="#archive">Archive</a>
-    <a href="#about">About</a>
+    <a href="#lineage">Lineage</a>
+    <a href="#og">OG</a>
     <a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener">Instagram</a>
   </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
   <button class="cart-btn" id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7h16l-1.5 11h-13zM9 7a3 3 0 0 1 6 0"/></svg>
     <span class="cart-count" id="cartCount">0</span>
@@ -35,138 +41,231 @@
 
 <main id="top">
 
-  <section class="hero" id="drop">
-    <div class="hero-eq" aria-hidden="true"></div>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-word-wrap" data-parallax="-0.18">
+        <svg class="hero-word" viewBox="0 0 3170 1632" preserveAspectRatio="xMidYMid meet"><use href="#stackedSym" width="3170" height="1632"/></svg>
+      </div>
+      <div class="hero-glow-wrap" data-parallax="0.1"><div class="hero-glow"></div></div>
+      <div class="hero-slash"></div>
+    </div>
     <div class="hero-inner">
-      <p class="kicker">New drop · Winter 2026</p>
-      <h1>
-        <span class="hero-logo-wrap">
-          <img class="hero-raccoon" id="heroRaccoon" src="assets/logos/raccoon-red.png" alt="Straight Goodz raccoon logo">
-        </span>
-        <span class="sr-only">Straight Goodz</span>
-        <img class="hero-wordmark" src="assets/logos/sg-2024-white.png" alt="">
-      </h1>
-      <p class="lede">Toronto. Bass. Trash panda energy. The red raccoon is here, and the archive logos never left.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#shop" data-filter-link="raccoon">Shop the raccoon drop</a>
-        <a class="btn btn-ghost" href="#archive">Archive logos</a>
+      <div class="hero-copy">
+        <p class="kicker rv" style="--i:0">Raccoon drop · Winter 2026 · Toronto</p>
+        <h1 class="hero-title rv" style="--i:1"><span class="line">Trash</span><span class="line"><em>Panda</em></span><span class="line">Energy</span></h1>
+        <p class="lede rv" style="--i:2">The raccoon is out. Red on black, stacked over the Goodz. Heavyweight tees and fleece you can drag, spin and flip before you buy.</p>
+        <div class="hero-actions rv" style="--i:3">
+          <a class="btn btn-primary" href="#stage">See the drop</a>
+          <a class="btn btn-ghost" href="#og">OG archive</a>
+        </div>
+      </div>
+      <div class="hero-raccoon-wrap rv" style="--i:1" id="heroRaccoonWrap">
+        <img class="hero-raccoon" id="heroRaccoon" src="assets/logos/raccoon-red.png" alt="Straight Goodz raccoon" draggable="false">
+        <img class="hero-raccoon-word" src="assets/logos/sg-stacked-white.png" alt="">
+      </div>
+    </div>
+    <a class="scroll-cue" href="#stage" aria-label="Scroll"><span></span></a>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee1">
+      <span>Straight Goodz</span><i></i><span>Raccoon Drop</span><i></i><span>Toronto</span><i></i><span>Bass</span><i></i><span>Est. 2017</span><i></i>
+    </div>
+  </div>
+
+  <!-- ===== DROP STAGE ===== -->
+  <section class="stage" id="stage">
+    <div class="stage-bg" aria-hidden="true"><span class="stage-num" data-parallax="-0.12">01</span></div>
+    <div class="stage-grid">
+      <div class="stage-model rv" style="--i:1">
+        <div class="g3d g3d--xl" id="stageModel" data-hint="Drag"></div>
+        <div class="stage-ctl">
+          <div class="seg" role="tablist" aria-label="Garment" id="stageGarments"></div>
+          <button class="btn btn-ghost btn-sm" id="stageFlip" type="button">Flip</button>
+        </div>
+      </div>
+      <div class="stage-right">
+      <div class="stage-head rv">
+        <p class="eyebrow">01 · The drop</p>
+        <h2>Spin it before<br>you wear it</h2>
+        <p class="stage-hint">Drag to rotate. Flip for the back print. Pick a colour.</p>
+      </div>
+      <aside class="stage-side rv" style="--i:2">
+        <p class="eyebrow" id="stageCollection">Raccoon drop</p>
+        <h3 class="stage-name" id="stageName"></h3>
+        <p class="stage-price" id="stagePrice"></p>
+        <p class="stage-desc" id="stageDesc"></p>
+        <div class="opt" id="stageColours"></div>
+        <div class="opt" id="stageSizes"></div>
+        <button class="btn btn-primary btn-wide" id="stageAdd" type="button">Add to cart</button>
+        <ul class="specs">
+          <li><b>220 gsm</b> heavyweight cotton tees</li>
+          <li><b>400 gsm</b> brushed fleece hoodies</li>
+          <li><b>Screen printed</b> in Toronto</li>
+        </ul>
+      </aside>
       </div>
     </div>
   </section>
 
+  <!-- ===== SHOP ===== -->
   <section class="shop" id="shop">
-    <div class="shop-head">
-      <h2>Merch</h2>
+    <div class="shop-head rv">
+      <div>
+        <p class="eyebrow">02 · Everything</p>
+        <h2>The goods</h2>
+      </div>
       <div class="filters" role="tablist" aria-label="Collections">
-        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button class="chip" data-filter="raccoon" role="tab" aria-selected="false">Raccoon drop</button>
-        <button class="chip" data-filter="core" role="tab" aria-selected="false">Wordmark</button>
-        <button class="chip" data-filter="archive" role="tab" aria-selected="false">Archive</button>
+        <button class="chip is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="raccoon">Raccoon drop</button>
+        <button class="chip" role="tab" aria-selected="false" data-filter="archive">OG archive</button>
       </div>
     </div>
     <div class="grid" id="grid" aria-live="polite"></div>
   </section>
 
-  <section class="logos" id="archive">
-    <h2>The logos</h2>
-    <p class="section-lede">Every print in the shop comes from one of these four marks.</p>
-    <div class="logo-row">
-      <figure class="logo-card logo-card--raccoon">
-        <div class="logo-card-img"><img id="archiveRaccoon" src="assets/logos/raccoon-red.png" alt="Raccoon logo"></div>
-        <figcaption><strong>Raccoon</strong><span>2026 · the new one</span></figcaption>
-      </figure>
-      <figure class="logo-card">
-        <div class="logo-card-img"><img src="assets/logos/sg-2024-white.png" alt="Straight Goodz angular wordmark, 2024"></div>
-        <figcaption><strong>Wordmark</strong><span>2024 · Samurai Creative</span></figcaption>
-      </figure>
-      <figure class="logo-card">
-        <div class="logo-card-img"><img src="assets/logos/sg-entertainment-white.png" alt="Straight Goodz Entertainment logo with equalizer bars"></div>
-        <figcaption><strong>Entertainment EQ</strong><span>2017 · the OG</span></figcaption>
-      </figure>
-      <figure class="logo-card">
-        <div class="logo-card-img"><img src="assets/logos/sg-2017-stacked-white.png" alt="Straight Goodz stacked wordmark, 2017"></div>
-        <figcaption><strong>Stacked</strong><span>2017 · Instagram era</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="follow" id="follow">
-    <div class="follow-inner">
-      <a class="follow-card" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" aria-label="Open @straightgoodz on Instagram">
-        <img src="assets/instagram-qr.png" alt="Instagram QR code for @straightgoodz">
-      </a>
-      <div class="follow-copy">
-        <p class="kicker">Follow the drop</p>
-        <h2>@straightgoodz</h2>
-        <p>Show announcements, restocks and the next logo before it hits the shop. Scan the code or tap through.</p>
-        <a class="btn btn-primary" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener">Open Instagram</a>
+  <!-- ===== LINEAGE (sticky scroll) ===== -->
+  <section class="lineage" id="lineage">
+    <div class="lineage-sticky">
+      <div class="lineage-bg" aria-hidden="true"><span class="lineage-year" id="lineageYear">2017</span></div>
+      <div class="lineage-inner">
+        <div class="lineage-copy">
+          <p class="eyebrow">03 · Lineage</p>
+          <h2>Same Goodz.<br>New face.</h2>
+          <ol class="lineage-steps" id="lineageSteps">
+            <li data-step="0"><b>2017</b><span>Straight Goodz Entertainment. The EQ bars. Where it started.</span></li>
+            <li data-step="1"><b>2017</b><span>The stacked wordmark from the Instagram days.</span></li>
+            <li data-step="2"><b>2024</b><span>The angular wordmark, cut and stacked. The current logo.</span></li>
+            <li data-step="3"><b>2026</b><span>The raccoon. Locked over the Goodz. The drop.</span></li>
+          </ol>
+          <p class="lineage-progress" aria-hidden="true"><span id="lineageBar"></span></p>
+        </div>
+        <div class="lineage-stack" id="lineageStack" aria-hidden="true">
+          <figure class="lin lin-eq"><img src="assets/logos/sg-entertainment-white.png" alt=""></figure>
+          <figure class="lin lin-17"><img src="assets/logos/sg-2017-stacked-white.png" alt=""></figure>
+          <figure class="lin lin-24"><img src="assets/logos/sg-stacked-white.png" alt=""></figure>
+          <figure class="lin lin-26"><img src="assets/logos/raccoon-lockup-red-white.png" alt=""></figure>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ===== OG ARCHIVE ===== -->
+  <section class="og" id="og">
+    <div class="og-band" aria-hidden="true" data-parallax="-0.08"></div>
+    <div class="og-inner">
+      <div class="og-copy rv">
+        <p class="eyebrow">04 · OG</p>
+        <h2>Original<br>Entertainment</h2>
+        <p>The EQ logo is retired from the main line. It lives on exactly where it should: OG shirt designs, black only, printed big.</p>
+        <button class="btn btn-ghost" type="button" data-filter-link="archive" data-scroll="#shop">Shop OG designs</button>
+      </div>
+      <div class="og-model rv" style="--i:1">
+        <div class="g3d g3d--lg" id="ogModel" data-hint="Drag"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOLLOW ===== -->
+  <section class="follow" id="follow">
+    <div class="follow-inner">
+      <div class="follow-copy rv">
+        <p class="eyebrow">05 · Follow the drop</p>
+        <h2>@straightgoodz</h2>
+        <p>Drops, shows and the raccoon doing raccoon things. Scan it or tap it.</p>
+        <a class="btn btn-primary" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener">Open Instagram</a>
+      </div>
+      <a class="follow-card rv" style="--i:1" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" aria-label="Straight Goodz on Instagram" data-tilt>
+        <img src="assets/instagram-qr.png" alt="Instagram QR code for @straightgoodz" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
   <section class="about" id="about">
-    <div class="about-inner">
-      <h2>About</h2>
-      <p>Straight Goodz Entertainment has been putting on bass shows in Toronto since the 2010s. This is the official merch. Every piece is printed to order and shipped from Canada.</p>
-      <ul class="facts">
-        <li><strong>Printed to order</strong><span>Nothing sits in a warehouse. Allow 7 to 12 business days.</span></li>
-        <li><strong>Ships from Canada</strong><span>Prices in CAD. Worldwide shipping at checkout.</span></li>
-        <li><strong>Sizing</strong><span>Unisex fits, S to XXL. Hoodies run roomy.</span></li>
-      </ul>
+    <div class="about-inner rv">
+      <img class="about-mark" src="assets/logos/raccoon-red.png" alt="" data-parallax="0.06">
+      <div>
+        <p class="eyebrow">Straight Goodz</p>
+        <p class="about-big">Toronto bass culture since 2017. Shows, mixes, and now the goods to match.</p>
+        <p class="muted">Every piece is printed to order in small runs. Sizes S to XXL on apparel. Ships across Canada and the US.</p>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <img src="assets/logos/sg-2017-stacked-white.png" alt="" class="footer-mark">
-  <p>© <span id="year"></span> Straight Goodz Entertainment · Toronto</p>
-  <p class="footer-links"><a href="#shop">Shop</a><a href="#archive">Logos</a><a href="#about">About</a><a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener">@straightgoodz</a></p>
+  <div class="marquee marquee--foot" aria-hidden="true">
+    <div class="marquee-track" id="marquee2">
+      <span>Straight Goodz</span><i></i><span>Straight Goodz</span><i></i><span>Straight Goodz</span><i></i><span>Straight Goodz</span><i></i>
+    </div>
+  </div>
+  <div class="foot-row">
+    <img src="assets/logos/sg-stacked-white.png" alt="Straight Goodz" class="foot-logo">
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener">@straightgoodz</a>
+      <a href="#shop">Shop</a>
+      <a href="#og">OG archive</a>
+      <a href="#top">Top</a>
+    </nav>
+    <p class="muted">© <span id="year"></span> Straight Goodz. Toronto.</p>
+  </div>
 </footer>
 
-<!-- Product quick view -->
-<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+<!-- ===== PRODUCT MODAL ===== -->
+<div class="modal" id="productModal" hidden>
   <div class="modal-backdrop" data-close></div>
-  <div class="modal-card">
-    <button class="icon-btn modal-close" data-close aria-label="Close">&times;</button>
-    <div class="pm-media" id="pmMedia"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="pm-media">
+      <div class="g3d g3d--lg" id="pmModel" data-hint="Drag"></div>
+      <button class="btn btn-ghost btn-sm pm-flip" id="pmFlip" type="button">Flip</button>
+    </div>
     <div class="pm-body">
-      <p class="pm-collection" id="pmCollection"></p>
+      <p class="eyebrow" id="pmCollection"></p>
       <h3 id="pmTitle"></h3>
-      <p class="pm-price" id="pmPrice"></p>
+      <p class="price" id="pmPrice"></p>
       <p class="pm-desc" id="pmDesc"></p>
       <div class="opt" id="pmColours"></div>
       <div class="opt" id="pmSizes"></div>
-      <button class="btn btn-primary btn-wide" id="pmAdd">Add to cart</button>
-      <p class="pm-note">Printed to order · ships from Canada</p>
+      <button class="btn btn-primary btn-wide" id="pmAdd" type="button">Add to cart</button>
     </div>
   </div>
 </div>
 
-<!-- Cart drawer -->
-<div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
-  <div class="modal-backdrop" data-close-cart></div>
-  <aside class="drawer-panel">
-    <header class="drawer-head">
+<!-- ===== CART ===== -->
+<div class="drawer" id="cartDrawer" hidden>
+  <div class="drawer-backdrop" data-close-cart></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head">
       <h3 id="cartTitle">Your cart</h3>
-      <button class="icon-btn" data-close-cart aria-label="Close cart">&times;</button>
-    </header>
-    <div class="drawer-items" id="cartItems"></div>
-    <footer class="drawer-foot">
-      <div class="row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
-      <p class="muted">Shipping and tax calculated at checkout.</p>
-      <button class="btn btn-primary btn-wide" id="checkoutBtn">Checkout</button>
+      <button class="modal-x" data-close-cart aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-sub"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <p class="muted">Shipping and taxes at checkout.</p>
+      <button class="btn btn-primary btn-wide" id="checkoutBtn" type="button">Checkout</button>
       <div class="checkout-fallback" id="checkoutFallback" hidden>
-        <p>Checkout links aren't connected yet. Copy your order and send it to <span id="orderEmail"></span>.</p>
-        <textarea id="orderText" rows="6" readonly></textarea>
-        <button class="btn btn-ghost btn-wide" id="copyOrder">Copy order</button>
+        <p>Copy your order and send it to <strong id="orderEmail"></strong>. We reply with a payment link.</p>
+        <textarea id="orderText" rows="7" readonly></textarea>
+        <button class="btn btn-ghost btn-wide" id="copyOrder" type="button">Copy order</button>
       </div>
-    </footer>
+    </div>
   </aside>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="stackedSym" viewBox="0 0 3170 1632" overflow="visible"><g transform="translate(0,1632) scale(0.1,-0.1)"><path d="M17815 15393 c-49 -19 -136 -53 -192 -74 -161 -61 -304 -115 -420 -160 -60 -23 -153 -58 -208 -79 -55 -21 -139 -53 -187 -72 l-88 -33 0 -223 0 -222 598 2 597 3 3 439 c1 242 -1 443 -5 447 -5 4 -48 -8 -98 -28z M28405 15394 c-44 -19 -93 -41 -110 -49 -16 -7 -54 -23 -84 -35 -30 -11 -73 -30 -96 -40 -23 -10 -66 -28 -95 -40 -29 -12 -72 -30 -95 -40 -23 -10 -66 -28 -95 -40 -29 -12 -72 -29 -94 -39 -23 -10 -97 -42 -166 -71 -69 -29 -140 -59 -157 -67 l-33 -15 0 -289 0 -289 -867 -2 -868 -3 -6 -648 c-3 -356 -8 -649 -10 -651 -2 -2 -323 -5 -714 -7 l-710 -4 -5 655 -5 655 -819 0 -819 0 -17 -30 c-10 -16 -50 -86 -90 -155 -40 -69 -81 -140 -91 -157 -11 -18 -27 -48 -38 -65 -10 -18 -51 -89 -91 -158 -40 -69 -81 -140 -91 -157 -11 -18 -27 -48 -38 -65 -10 -18 -51 -89 -91 -158 -39 -69 -76 -131 -82 -137 -6 -7 -8 -19 -5 -28 5 -12 60 -15 393 -15 213 0 388 -1 390 -3 2 -2 7 -684 11 -1515 l6 -1512 736 2 736 3 3 1075 c1 622 6 1078 11 1083 5 5 295 6 710 2 l701 -8 0 -498 0 -499 -621 0 c-506 0 -620 -2 -617 -13 2 -7 59 -62 128 -122 69 -60 127 -112 130 -115 5 -5 184 -162 490 -430 91 -80 181 -159 200 -176 19 -18 105 -93 190 -168 l155 -136 661 0 c500 0 663 3 672 12 9 9 12 359 12 1515 l0 1503 108 1 c59 0 118 2 132 4 14 1 31 -2 38 -7 9 -8 12 -442 12 -2109 0 -1155 3 -2099 8 -2099 9 0 63 49 292 265 47 44 271 253 498 464 l412 384 2 1550 3 1549 640 -1 641 -2 34 38 c19 21 69 76 110 123 41 47 77 87 80 90 3 3 39 43 80 90 41 47 77 87 80 90 3 3 39 43 80 90 41 47 77 87 80 90 3 3 39 43 80 90 41 47 77 87 80 90 3 3 39 43 80 90 41 47 77 87 80 90 24 23 130 148 130 153 0 4 -513 7 -1140 7 l-1140 0 0 443 c0 467 -6 608 -24 606 -6 -1 -47 -16 -91 -35z M6835 15278 c-192 -77 -442 -177 -555 -221 l-205 -82 -6 -190 c-4 -104 -7 -238 -8 -297 l-1 -108 -1774 0 -1774 0 -571 -577 -571 -577 0 -431 c0 -322 3 -434 12 -443 9 -9 364 -12 1536 -12 l1525 0 -7 -432 c-4 -238 -9 -459 -13 -490 l-6 -58 -1053 0 c-611 0 -1054 4 -1054 9 0 5 42 46 93 92 50 46 94 86 97 89 3 3 88 80 190 170 102 91 194 173 205 183 11 11 66 60 122 109 56 50 100 95 97 99 -3 5 -309 9 -679 9 l-674 0 -38 -32 c-30 -26 -313 -276 -533 -472 -19 -17 -73 -65 -120 -106 -47 -41 -90 -79 -96 -85 -6 -5 -28 -25 -50 -44 l-39 -35 4 -265 c2 -146 6 -394 10 -551 l6 -285 850 -12 c480 -7 1544 -11 2445 -10 l1595 2 0 1415 0 1415 -1563 3 c-883 1 -1562 6 -1560 11 3 8 100 86 192 156 l40 29 1545 -2 c851 -1 1549 -2 1554 -2 4 0 7 -681 7 -1512 l0 -1513 597 -597 c328 -328 600 -595 603 -593 4 3 8 951 9 2107 1 1156 4 2106 7 2110 3 4 186 9 407 9 l402 2 110 116 c60 64 154 163 210 221 55 58 192 202 305 320 113 118 252 264 310 323 58 59 106 114 108 122 3 13 -115 15 -927 15 l-931 0 0 520 c0 489 -1 520 -17 519 -10 0 -175 -64 -368 -141z M9169 14173 c-112 -115 -281 -287 -375 -383 -93 -96 -244 -251 -335 -343 -90 -93 -165 -172 -167 -176 -1 -4 473 -11 1055 -15 l1058 -7 98 -97 c53 -53 97 -100 97 -104 0 -5 -711 -8 -1580 -8 l-1580 0 2 -1407 3 -1408 625 0 625 0 5 1035 5 1035 285 0 285 0 57 -85 c31 -47 341 -514 688 -1037 l632 -953 669 0 c367 0 670 4 673 8 3 5 -119 197 -271 428 -152 230 -375 570 -496 754 -121 184 -300 457 -399 606 -98 148 -178 273 -178 277 0 4 246 8 548 9 l547 3 3 472 2 471 -121 139 c-128 145 -266 301 -409 463 -47 53 -114 129 -150 170 -151 172 -245 278 -282 318 l-40 42 -688 0 -688 0 -203 -207z M11010 14372 c0 -4 10 -18 23 -32 57 -65 213 -236 217 -240 3 -3 143 -156 310 -340 292 -322 384 -421 442 -482 l27 -28 1578 0 c868 0 1584 0 1591 0 10 0 12 -24 10 -102 l-3 -103 -1543 -3 -1542 -2 2 -1408 3 -1407 785 -2 785 -3 175 136 c96 75 202 156 235 182 33 25 88 67 123 94 34 26 90 70 125 96 34 27 134 104 222 172 355 274 397 306 505 389 52 40 96 77 98 82 2 5 -354 9 -917 9 -506 0 -922 4 -925 8 -3 5 -6 224 -7 488 l-1 479 936 3 936 2 2 -1067 3 -1068 636 -3 c529 -2 638 0 642 11 3 8 4 943 4 2078 l-2 2064 -2737 3 c-1506 1 -2738 -1 -2738 -6z M16716 14364 c-9 -24 -7 -4107 2 -4122 7 -10 134 -12 603 -10 l594 3 0 2070 0 2070 -596 3 c-538 2 -597 1 -603 -14z M18145 14368 c-3 -7 -4 -942 -3 -2078 l3 -2065 1623 -3 1622 -2 0 -26 c0 -15 12 -37 28 -52 28 -28 316 -300 457 -432 77 -73 151 -142 340 -321 50 -47 125 -118 168 -159 43 -41 85 -76 93 -78 21 -5 22 3879 0 3897 -10 8 -371 10 -1352 9 l-1339 -3 -3 -346 -2 -346 77 -26 c43 -14 184 -62 313 -107 129 -45 260 -90 290 -100 30 -10 161 -55 290 -100 300 -104 290 -101 295 -87 2 7 6 101 9 211 4 109 9 203 12 207 8 14 248 11 262 -3 9 -9 12 -132 12 -493 0 -361 -3 -484 -12 -493 -13 -13 -1929 -19 -1962 -6 -14 6 -16 98 -16 940 l0 934 1167 2 1167 3 53 90 c29 50 56 97 60 105 4 8 20 38 36 65 28 47 38 65 87 150 11 19 29 51 40 70 11 19 28 50 39 68 189 327 321 562 321 573 0 20 -4168 21 -4175 2z M27935 7710 l-2790 -5 -3 -1782 c-2 -1562 0 -1783 13 -1783 8 0 58 31 112 68 54 38 161 111 238 163 205 139 499 339 670 455 83 57 222 152 310 211 87 59 164 111 170 115 6 5 12 191 15 550 l5 543 1013 3 c662 1 1013 -1 1010 -8 -3 -10 -58 -47 -638 -438 -168 -113 -386 -260 -485 -327 -99 -67 -306 -206 -460 -310 -154 -104 -363 -245 -465 -313 -102 -69 -282 -191 -400 -270 -222 -150 -643 -434 -930 -628 l-165 -111 -3 -740 c-2 -588 0 -742 10 -745 29 -10 5633 15 5646 24 16 13 18 3573 2 3583 -13 8 32 37 -620 -382 -146 -93 -348 -223 -450 -288 -102 -65 -228 -146 -280 -180 -53 -34 -106 -67 -118 -74 l-22 -12 0 -597 c0 -452 -3 -601 -12 -610 -18 -18 -2138 -17 -2138 1 1 6 97 77 215 157 118 80 259 175 312 212 54 37 125 86 158 108 33 23 173 118 310 212 138 93 327 222 420 286 150 102 304 207 580 396 44 30 159 108 255 173 183 124 307 208 830 566 173 118 357 244 409 279 51 34 104 72 118 83 l25 20 9 570 c6 314 9 628 7 699 l-3 129 -45 1 c-25 1 -1300 -1 -2835 -4z M1749 7238 c-243 -260 -499 -534 -569 -608 -69 -74 -166 -177 -214 -229 l-88 -95 7 -1990 c4 -1095 10 -1993 12 -1996 3 -3 960 -6 2128 -8 l2124 -2 3 -72 3 -72 95 -85 c148 -133 966 -871 1142 -1030 86 -78 160 -146 163 -151 3 -6 13 -10 21 -10 12 0 14 335 12 2558 l-3 2557 -1680 0 -1680 0 0 -450 0 -450 60 -24 c33 -13 108 -41 168 -62 103 -38 217 -79 437 -159 58 -21 156 -57 218 -79 61 -23 160 -59 220 -80 59 -22 157 -57 217 -79 61 -22 138 -50 172 -63 35 -13 65 -20 69 -17 3 3 8 129 11 280 4 184 9 275 17 281 6 4 67 6 136 5 l125 -3 0 -650 0 -650 -1288 -5 c-709 -3 -1293 -2 -1298 1 -11 6 -13 1976 -2 2267 l6 182 25 7 c14 3 933 3 2043 -1 l2017 -7 88 82 c49 45 177 166 284 269 107 102 319 302 470 445 151 142 318 300 370 350 52 50 142 136 200 191 58 54 106 105 108 112 3 9 -592 12 -2952 12 l-2954 0 -443 -472z M8239 7509 c-118 -111 -252 -239 -299 -284 -47 -45 -287 -273 -535 -507 -247 -234 -463 -439 -479 -457 l-29 -31 7 -1952 c4 -1102 10 -1956 15 -1961 5 -5 1068 -14 2440 -19 l2431 -11 128 87 c208 143 328 226 502 346 91 63 189 131 217 150 29 19 54 40 57 47 3 7 6 1087 6 2400 l2 2388 -2125 3 -2124 2 -214 -201z m2669 -2491 l-3 -1233 -1129 -3 c-833 -1 -1132 1 -1143 9 -14 12 -20 2438 -6 2453 3 3 519 6 1145 6 l1138 0 -2 -1232z M13000 5332 c0 -1888 3 -2381 13 -2394 6 -8 66 -54 132 -101 66 -48 264 -190 440 -317 l320 -231 2050 7 c1128 4 2228 9 2445 13 l395 6 2 1955 3 1955 -646 600 c-356 330 -716 664 -801 743 l-153 142 -2100 0 -2100 0 0 -2378z m4078 -306 c1 -895 -1 -1222 -9 -1232 -10 -12 -198 -14 -1143 -12 l-1131 3 -3 1233 -2 1232 1142 -2 1143 -3 3 -1219z M17580 7701 c0 -5 10 -18 23 -28 23 -17 589 -545 932 -868 93 -88 268 -252 387 -363 l217 -202 1771 0 1770 0 78 -67 c163 -142 428 -378 439 -393 18 -22 19 -1940 1 -1958 -14 -14 -2424 -18 -2445 -4 -10 6 -13 242 -15 1103 l-3 1094 -774 3 c-426 1 -778 -1 -783 -6 -12 -12 -13 -4565 0 -4570 6 -2 55 26 109 61 265 173 404 264 578 379 105 69 242 159 305 200 63 41 176 115 250 164 l135 89 2110 5 2110 5 7 350 c6 327 10 637 39 2759 l12 809 -119 116 c-66 64 -261 253 -434 421 -174 168 -441 427 -595 576 -154 149 -296 285 -316 302 l-37 32 -2876 0 c-1761 0 -2876 -4 -2876 -9z" pathLength="1"/></g></symbol>
+</svg>
+
+<script src="js/garment.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/store.js"></script>
 </body>
 </html>

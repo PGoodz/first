@@ -1,9 +1,9 @@
-/* Straight Goodz storefront — no platform, no build step.
-   Edit CONFIG and PRODUCTS below. Everything else is plumbing. */
+/* Straight Goodz storefront — catalogue, stage, cart, checkout.
+   Edit CONFIG and PRODUCTS. Garment drawing lives in garment.js, motion in motion.js. */
 
 const CONFIG = {
   currency: "CAD",
-  // Option A: one checkout URL for the whole store (e.g. a Square Online or Stripe checkout page).
+  // Option A: one checkout URL for the whole store (a Square Online or Stripe checkout page).
   checkoutUrl: "",
   // Option B: per-product payment links on each product below (Square or Stripe payment links).
   // Option C (fallback): shoppers copy their order text and send it to you.
@@ -11,13 +11,14 @@ const CONFIG = {
   cartKey: "sg-cart-v1",
 };
 
-/* Logo files. Each mark has a version for dark garments and one for light garments. */
+/* Logo files. `light` goes on dark garments, `dark` on light garments. `wide` logos get a wider print box.
+   `back` is the small back-neck print used on tees, crews and hoodies. */
 const LOGOS = {
-  raccoon:  { light: "assets/logos/raccoon-red.png",           dark: "assets/logos/raccoon-red.png",           label: "Raccoon (2026)" },
-  lockup:   { light: "assets/logos/raccoon-lockup-white.png",  dark: "assets/logos/raccoon-lockup-black.png",  label: "Raccoon lockup (2026)" },
-  wordmark: { light: "assets/logos/sg-2024-white.png",         dark: "assets/logos/sg-2024-black.png",         label: "Wordmark (2024)", wide: true },
-  eq:       { light: "assets/logos/sg-entertainment-white.png", dark: "assets/logos/sg-entertainment-white.png", label: "Entertainment EQ (2017)" },
-  stacked:  { light: "assets/logos/sg-2017-stacked-white.png", dark: "assets/logos/sg-2017-stacked-black.png", label: "Stacked (2017)" },
+  raccoon: { light: "assets/logos/raccoon-red.png",              dark: "assets/logos/raccoon-red.png",              label: "Raccoon (2026)",         back: { light: "assets/logos/raccoon.png", dark: "assets/logos/raccoon-black.png" } },
+  lockup:  { light: "assets/logos/raccoon-lockup-red-white.png", dark: "assets/logos/raccoon-lockup-red-black.png", label: "Raccoon lockup (2026)",  back: { light: "assets/logos/raccoon.png", dark: "assets/logos/raccoon-black.png" } },
+  stacked: { light: "assets/logos/sg-stacked-white.png",         dark: "assets/logos/sg-stacked-black.png",         label: "Stacked wordmark (2024)", wide: true, back: { light: "assets/logos/raccoon.png", dark: "assets/logos/raccoon-black.png" } },
+  eq:      { light: "assets/logos/sg-entertainment-white.png",   dark: "assets/logos/sg-entertainment-white.png",   label: "Entertainment EQ (2017)", back: { light: "assets/logos/sg-stacked-white.png", dark: "assets/logos/sg-stacked-black.png" } },
+  og17:    { light: "assets/logos/sg-2017-stacked-white.png",    dark: "assets/logos/sg-2017-stacked-black.png",    label: "Stacked (2017)",          back: null },
 };
 
 const COLOURS = {
@@ -26,42 +27,41 @@ const COLOURS = {
   grey:   { hex: "#8d8d8a", ink: "light", label: "Heather grey" },
   forest: { hex: "#1f3a2a", ink: "light", label: "Forest" },
   sand:   { hex: "#d9c9a6", ink: "dark",  label: "Sand" },
-  orange: { hex: "#ff6a1f", ink: "dark",  label: "Blaze" },
+  red:    { hex: "#b3261a", ink: "light", label: "Raccoon red" },
 };
 
 const APPAREL = ["S", "M", "L", "XL", "XXL"];
+const COLLECTIONS = { raccoon: "Raccoon drop", archive: "OG archive" };
 
 const PRODUCTS = [
-  // ——— Raccoon drop ———
-  { id: "rac-tee",     name: "Raccoon Tee",            collection: "raccoon", type: "tee",     logo: "raccoon",  price: 40, colours: ["black", "white", "grey"], sizes: APPAREL, badge: "New",
-    desc: "Heavyweight 220 gsm cotton tee. The red raccoon, big on the chest.", paymentLink: "" },
-  { id: "rac-lockup-tee", name: "Raccoon Lockup Tee",  collection: "raccoon", type: "tee",     logo: "lockup",   price: 42, colours: ["black", "white", "forest"], sizes: APPAREL, badge: "New",
-    desc: "Raccoon head stacked over the wordmark. One-colour print, tonal on any fabric.", paymentLink: "" },
-  { id: "rac-hoodie",  name: "Raccoon Hoodie",         collection: "raccoon", type: "hoodie",  logo: "lockup",   price: 85, colours: ["black", "grey"], sizes: APPAREL, badge: "New",
-    desc: "Brushed fleece pullover, kangaroo pocket, roomy fit. Raccoon lockup front and centre.", paymentLink: "" },
-  { id: "rac-cap",     name: "Raccoon Dad Cap",        collection: "raccoon", type: "cap",     logo: "raccoon",  price: 35, colours: ["black", "sand"], sizes: null, badge: "New",
-    desc: "Unstructured six-panel cap with brass buckle. One size.", paymentLink: "" },
-  { id: "rac-sticker", name: "Raccoon Sticker (3 pack)", collection: "raccoon", type: "sticker", logo: "raccoon", price: 8, colours: ["black", "white"], sizes: null, badge: "New",
-    desc: "Die-cut vinyl, weatherproof. Three per pack for laptops, cases and poles.", paymentLink: "" },
-  { id: "rac-tote",    name: "Raccoon Tote",           collection: "raccoon", type: "tote",    logo: "raccoon",  price: 25, colours: ["black", "sand"], sizes: null, badge: "New",
+  // ——— Raccoon drop (current logo: raccoon + stacked wordmark) ———
+  { id: "rac-tee",        name: "Raccoon Tee",          collection: "raccoon", type: "tee",     logo: "raccoon", price: 40, colours: ["black", "white", "grey"],   sizes: APPAREL, badge: "New", stage: "Raccoon",
+    desc: "Heavyweight 220 gsm cotton. The red raccoon, big on the chest, small on the back neck.", paymentLink: "" },
+  { id: "rac-lockup-tee", name: "Lockup Tee",           collection: "raccoon", type: "tee",     logo: "lockup",  price: 42, colours: ["black", "white", "forest"], sizes: APPAREL, badge: "New", stage: "Lockup",
+    desc: "The raccoon locked over the stacked wordmark. The full current logo, front and centre.", paymentLink: "" },
+  { id: "rac-hoodie",     name: "Raccoon Hoodie",       collection: "raccoon", type: "hoodie",  logo: "lockup",  price: 85, colours: ["black", "grey", "red"],    sizes: APPAREL, badge: "New", stage: "Hoodie",
+    desc: "400 gsm brushed fleece pullover, kangaroo pocket, roomy fit. Lockup on the chest, raccoon on the back.", paymentLink: "" },
+  { id: "stk-tee",        name: "Stacked Tee",          collection: "raccoon", type: "tee",     logo: "stacked", price: 38, colours: ["black", "white", "red"],    sizes: APPAREL, stage: "Stacked",
+    desc: "STRAIGHT over GOODZ, the current wordmark on its own. 220 gsm cotton.", paymentLink: "" },
+  { id: "stk-crew",       name: "Stacked Crewneck",     collection: "raccoon", type: "crew",    logo: "stacked", price: 70, colours: ["black", "grey", "forest"],  sizes: APPAREL,
+    desc: "Midweight fleece crewneck with ribbed cuffs and hem. Stacked wordmark across the chest.", paymentLink: "" },
+  { id: "rac-cap",        name: "Raccoon Dad Cap",      collection: "raccoon", type: "cap",     logo: "raccoon", price: 35, colours: ["black", "sand"],            sizes: null, badge: "New",
+    desc: "Unstructured six-panel cap, brass buckle. Raccoon embroidered up front. One size.", paymentLink: "" },
+  { id: "rac-tote",       name: "Raccoon Tote",         collection: "raccoon", type: "tote",    logo: "lockup",  price: 25, colours: ["black", "sand"],            sizes: null,
     desc: "12 oz canvas tote with long handles. Fits records.", paymentLink: "" },
+  { id: "rac-sticker",    name: "Raccoon Sticker 3-pack", collection: "raccoon", type: "sticker", logo: "raccoon", price: 8, colours: ["black", "white"],         sizes: null,
+    desc: "Die-cut vinyl, weatherproof. Three per pack for laptops, cases and poles.", paymentLink: "" },
 
-  // ——— 2024 wordmark ———
-  { id: "wm-tee",      name: "Wordmark Tee",           collection: "core", type: "tee",   logo: "wordmark", price: 38, colours: ["black", "white", "orange"], sizes: APPAREL,
-    desc: "The angular 2024 wordmark across the chest. 220 gsm cotton.", paymentLink: "" },
-  { id: "wm-crew",     name: "Wordmark Crewneck",      collection: "core", type: "crew",  logo: "wordmark", price: 70, colours: ["black", "grey", "forest"], sizes: APPAREL,
-    desc: "Midweight fleece crewneck, ribbed cuffs and hem.", paymentLink: "" },
-  { id: "wm-cap",      name: "Wordmark Snapback",      collection: "core", type: "cap",   logo: "wordmark", price: 38, colours: ["black"], sizes: null,
-    desc: "Structured flat-brim snapback, wordmark embroidered on the front panel.", paymentLink: "" },
-
-  // ——— Archive ———
-  { id: "eq-hoodie",   name: "Entertainment EQ Hoodie", collection: "archive", type: "hoodie", logo: "eq",      price: 85, colours: ["black"], sizes: APPAREL, badge: "Archive",
-    desc: "The original Straight Goodz Entertainment mark with the equalizer bars. Black only, as it should be.", paymentLink: "" },
-  { id: "eq-tote",     name: "Entertainment EQ Tote",   collection: "archive", type: "tote",   logo: "eq",      price: 25, colours: ["black"], sizes: null, badge: "Archive",
+  // ——— OG archive (original EQ logo + the 2017 stacked mark) ———
+  { id: "og-eq-tee",      name: "OG Entertainment Tee", collection: "archive", type: "tee",     logo: "eq",      price: 38, colours: ["black"],                    sizes: APPAREL, badge: "OG",
+    desc: "The original Straight Goodz Entertainment mark with the equalizer bars. Black only. Printed big.", paymentLink: "" },
+  { id: "og-eq-hoodie",   name: "OG Entertainment Hoodie", collection: "archive", type: "hoodie", logo: "eq",    price: 85, colours: ["black"],                    sizes: APPAREL, badge: "OG",
+    desc: "The EQ logo on 400 gsm fleece. Stacked wordmark on the back neck so you know it's current stock.", paymentLink: "" },
+  { id: "og-eq-tote",     name: "OG Entertainment Tote", collection: "archive", type: "tote",   logo: "eq",      price: 25, colours: ["black"],                    sizes: null, badge: "OG",
     desc: "12 oz canvas tote, EQ logo printed full-size.", paymentLink: "" },
-  { id: "st-tee",      name: "Stacked Logo Tee",        collection: "archive", type: "tee",    logo: "stacked", price: 38, colours: ["white", "black", "sand"], sizes: APPAREL, badge: "Archive",
+  { id: "og-17-tee",      name: "'17 Stacked Tee",      collection: "archive", type: "tee",     logo: "og17",    price: 38, colours: ["white", "black", "sand"],   sizes: APPAREL, badge: "OG",
     desc: "The 2017 stacked wordmark from the Instagram days. Clean and simple.", paymentLink: "" },
-  { id: "st-sticker",  name: "Stacked Sticker",         collection: "archive", type: "sticker", logo: "stacked", price: 5, colours: ["white", "black"], sizes: null, badge: "Archive",
+  { id: "og-17-sticker",  name: "'17 Stacked Sticker",  collection: "archive", type: "sticker", logo: "og17",    price: 5,  colours: ["white", "black"],           sizes: null, badge: "OG",
     desc: "3-inch die-cut vinyl sticker.", paymentLink: "" },
 ];
 
@@ -72,113 +72,28 @@ const money = n => new Intl.NumberFormat("en-CA", { style: "currency", currency:
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const byId = id => PRODUCTS.find(p => p.id === id);
 
-let raccoonReady = null; // null = unknown, true/false after probe
-
-function probeRaccoon() {
-  return new Promise(res => {
-    const im = new Image();
-    im.onload = () => res(true);
-    im.onerror = () => res(false);
-    im.src = LOGOS.raccoon.light;
-  });
-}
-
-/* ---------- mockups ---------- */
-/* Every garment is drawn in a 400x400 box. `print` is the rectangle the logo sits in. */
-const GARMENTS = {
-  tee: {
-    draw: (c, shade) => `
-      <path d="M118 78 L160 58 Q200 84 240 58 L282 78 L322 128 L278 150 L270 136 L270 342 L130 342 L130 136 L122 150 L78 128 Z" fill="${c}" stroke="${shade}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M160 58 Q200 100 240 58" fill="none" stroke="${shade}" stroke-width="3"/>
-      <path d="M130 136 L122 150 M270 136 L278 150" stroke="${shade}" stroke-width="2"/>`,
-    print: { x: 142, y: 150, w: 116, h: 110 },
-    wide: { x: 126, y: 168, w: 148, h: 56 },
-  },
-  crew: {
-    draw: (c, shade) => `
-      <path d="M118 80 L164 60 Q200 80 236 60 L282 80 L330 190 L292 204 L276 170 L276 330 Q200 344 124 330 L124 170 L108 204 L70 190 Z" fill="${c}" stroke="${shade}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M164 60 Q200 94 236 60" fill="none" stroke="${shade}" stroke-width="4"/>
-      <path d="M124 322 Q200 336 276 322" fill="none" stroke="${shade}" stroke-width="3"/>`,
-    print: { x: 142, y: 150, w: 116, h: 104 },
-    wide: { x: 126, y: 168, w: 148, h: 56 },
-  },
-  hoodie: {
-    draw: (c, shade) => `
-      <path d="M112 96 L150 70 Q200 40 250 70 L288 96 L338 206 L296 222 L280 190 L280 336 Q200 352 120 336 L120 190 L104 222 L62 206 Z" fill="${c}" stroke="${shade}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M156 92 Q200 46 244 92 Q222 112 200 108 Q178 112 156 92 Z" fill="${c}" stroke="${shade}" stroke-width="3"/>
-      <path d="M190 108 L186 150 M210 108 L214 150" stroke="${shade}" stroke-width="3" stroke-linecap="round"/>
-      <path d="M140 262 L260 262 L256 320 L144 320 Z" fill="none" stroke="${shade}" stroke-width="2"/>`,
-    print: { x: 146, y: 158, w: 108, h: 96 },
-    wide: { x: 132, y: 170, w: 136, h: 52 },
-  },
-  cap: {
-    draw: (c, shade) => `
-      <path d="M96 232 Q96 110 200 110 Q304 110 304 232 Z" fill="${c}" stroke="${shade}" stroke-width="2"/>
-      <path d="M200 110 L200 232 M148 124 Q150 170 142 232 M252 124 Q250 170 258 232" fill="none" stroke="${shade}" stroke-width="2"/>
-      <path d="M86 232 L314 232 Q330 250 340 268 Q280 290 200 290 Q120 290 60 268 Q70 250 86 232 Z" fill="${c}" stroke="${shade}" stroke-width="2"/>
-      <circle cx="200" cy="112" r="6" fill="${shade}"/>`,
-    print: { x: 158, y: 152, w: 84, h: 64 },
-    wide: { x: 146, y: 164, w: 108, h: 40 },
-  },
-  tote: {
-    draw: (c, shade) => `
-      <path d="M150 70 Q150 40 200 40 Q250 40 250 70 L250 130" fill="none" stroke="${shade}" stroke-width="10" stroke-linecap="round"/>
-      <path d="M160 70 Q160 50 200 50 Q240 50 240 70 L240 130" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>
-      <rect x="104" y="128" width="192" height="222" rx="8" fill="${c}" stroke="${shade}" stroke-width="2"/>`,
-    print: { x: 128, y: 170, w: 144, h: 140 },
-    wide: { x: 114, y: 208, w: 172, h: 64 },
-  },
-  sticker: {
-    draw: (c, shade) => `
-      <rect x="92" y="92" width="216" height="216" rx="40" fill="#f6f6f3" stroke="#d5d5d0" stroke-width="3"/>
-      <rect x="106" y="106" width="188" height="188" rx="32" fill="${c}"/>`,
-    print: { x: 128, y: 128, w: 144, h: 144 },
-    wide: { x: 112, y: 150, w: 176, h: 100 },
-  },
-};
-
-function shadeOf(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return lum > 0.55 ? "rgba(0,0,0,.28)" : "rgba(255,255,255,.22)";
-}
-
-function mockupSVG(product, colourKey) {
-  const g = GARMENTS[product.type];
+/* Options for a garment instance from a product + colour key. */
+function garmentOpts(p, colourKey) {
   const col = COLOURS[colourKey] || COLOURS.black;
-  const logo = LOGOS[product.logo];
-  const src = col.ink === "light" ? logo.light : logo.dark;
-  const p = (logo.wide && g.wide) ? g.wide : g.print;
-  let art;
-  if (product.logo === "raccoon" && raccoonReady === false) {
-    const fg = col.ink === "light" ? "rgba(255,255,255,.55)" : "rgba(0,0,0,.5)";
-    art = `<g transform="translate(${p.x} ${p.y})">
-      <rect width="${p.w}" height="${p.h}" rx="10" fill="none" stroke="${fg}" stroke-width="2" stroke-dasharray="6 5"/>
-      <text x="${p.w / 2}" y="${p.h / 2 - 2}" text-anchor="middle" fill="${fg}" font-family="Barlow Condensed, Impact, sans-serif" font-weight="800" font-size="20">RACCOON</text>
-      <text x="${p.w / 2}" y="${p.h / 2 + 16}" text-anchor="middle" fill="${fg}" font-family="Inter, sans-serif" font-size="10">logo goes here</text>
-    </g>`;
-  } else {
-    art = `<image href="${src}" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" preserveAspectRatio="xMidYMid meet"/>`;
-  }
-  return `<svg viewBox="0 0 400 400" role="img" aria-label="${esc(product.name)} in ${esc(col.label)}" xmlns="http://www.w3.org/2000/svg">
-    <rect width="400" height="400" fill="#1d1d21"/>
-    ${g.draw(col.hex, shadeOf(col.hex))}
-    ${art}
-  </svg>`;
+  const logo = LOGOS[p.logo];
+  const back = logo.back ? (col.ink === "light" ? logo.back.light : logo.back.dark) : "";
+  return { type: p.type, colour: col.hex, logo: col.ink === "light" ? logo.light : logo.dark, backLogo: back, wide: !!logo.wide, label: `${p.name} in ${col.label}` };
 }
 
 /* ---------- catalogue ---------- */
 let activeFilter = "all";
+const cardGarments = new Map();
+
 function renderGrid() {
   const grid = $("#grid");
+  for (const g of cardGarments.values()) g.destroy();
+  cardGarments.clear();
   const list = PRODUCTS.filter(p => activeFilter === "all" || p.collection === activeFilter);
-  grid.innerHTML = list.map(p => {
-    const c0 = p.colours[0];
-    const badge = p.badge ? `<span class="badge ${p.badge === "Archive" ? "badge--archive" : ""}">${esc(p.badge)}</span>` : "";
+  grid.innerHTML = list.map((p, i) => {
+    const badge = p.badge ? `<span class="badge ${p.badge === "OG" ? "badge--og" : ""}">${esc(p.badge)}</span>` : "";
     const sw = p.colours.map(k => `<span class="swatch" style="background:${COLOURS[k].hex}" title="${esc(COLOURS[k].label)}"></span>`).join("");
-    return `<article class="card" data-id="${p.id}">
-      <button class="card-media" data-open="${p.id}" aria-label="Quick view ${esc(p.name)}">${mockupSVG(p, c0)}${badge}</button>
+    return `<article class="card" data-id="${p.id}" style="transition-delay:${(i % 4) * 70}ms">
+      <button class="card-media" data-open="${p.id}" aria-label="Quick view ${esc(p.name)}"><div class="g3d" data-garment="${p.id}"></div>${badge}</button>
       <div class="card-body">
         <h3 class="card-title">${esc(p.name)}</h3>
         <p class="card-sub">${esc(LOGOS[p.logo].label)} · ${p.sizes ? "S–XXL" : "One size"}</p>
@@ -190,6 +105,11 @@ function renderGrid() {
       </div>
     </article>`;
   }).join("");
+  $$("[data-garment]", grid).forEach(el => {
+    const p = byId(el.dataset.garment);
+    cardGarments.set(p.id, new Garment(el, Object.assign(garmentOpts(p, p.colours[0]), { mode: "tilt", idle: true })));
+  });
+  if (window.observeReveals) observeReveals(grid);
 }
 
 function setFilter(f) {
@@ -202,37 +122,81 @@ function setFilter(f) {
   renderGrid();
 }
 
+/* ---------- option pickers (shared by stage + modal) ---------- */
+function colourPicker(p, current, attr) {
+  return `<span class="opt-label">Colour · ${esc(COLOURS[current].label)}</span>` +
+    p.colours.map(k => `<button type="button" class="sw ${k === current ? "is-on" : ""}" data-${attr}="${k}"><span class="dot" style="background:${COLOURS[k].hex}"></span>${esc(COLOURS[k].label)}</button>`).join("");
+}
+function sizePicker(p, current, attr) {
+  return p.sizes
+    ? `<span class="opt-label">Size</span>` + p.sizes.map(s => `<button type="button" class="${s === current ? "is-on" : ""}" data-${attr}="${s}">${s}</button>`).join("")
+    : `<span class="opt-label">One size</span>`;
+}
+
+/* ---------- drop stage ---------- */
+const STAGE_IDS = PRODUCTS.filter(p => p.stage).map(p => p.id);
+let stage = { id: STAGE_IDS[0], colour: null, size: null, garment: null };
+
+function initStage() {
+  $("#stageGarments").innerHTML = STAGE_IDS.map(id => `<button type="button" role="tab" data-stage="${id}">${esc(byId(id).stage)}</button>`).join("");
+  stage.garment = new Garment($("#stageModel"), Object.assign(garmentOpts(byId(stage.id), byId(stage.id).colours[0]), { mode: "drag", idle: true }));
+  setStageProduct(stage.id);
+}
+function setStageProduct(id) {
+  const p = byId(id);
+  stage.id = id; stage.colour = p.colours[0]; stage.size = p.sizes ? p.sizes[1] : null;
+  $$("#stageGarments [data-stage]").forEach(b => b.classList.toggle("is-on", b.dataset.stage === id));
+  $("#stageCollection").textContent = COLLECTIONS[p.collection];
+  $("#stageName").textContent = p.name;
+  $("#stagePrice").textContent = money(p.price);
+  $("#stageDesc").textContent = p.desc;
+  stage.garment.showFront();
+  renderStage();
+}
+function renderStage() {
+  const p = byId(stage.id);
+  stage.garment.set(garmentOpts(p, stage.colour));
+  $("#stageColours").innerHTML = colourPicker(p, stage.colour, "scolour");
+  $("#stageSizes").innerHTML = sizePicker(p, stage.size, "ssize");
+}
+
+/* ---------- OG model ---------- */
+function initOG() {
+  const p = byId("og-eq-hoodie");
+  new Garment($("#ogModel"), Object.assign(garmentOpts(p, "black"), { mode: "drag", idle: true }));
+}
+
 /* ---------- quick view ---------- */
 const modal = $("#productModal");
-let pm = { id: null, colour: null, size: null };
+let pm = { id: null, colour: null, size: null, garment: null };
 
 function openProduct(id) {
   const p = byId(id);
   if (!p) return;
-  pm = { id, colour: p.colours[0], size: p.sizes ? p.sizes[1] || p.sizes[0] : null };
-  $("#pmCollection").textContent = { raccoon: "Raccoon drop", core: "Wordmark", archive: "Archive" }[p.collection];
+  pm.id = id; pm.colour = p.colours[0]; pm.size = p.sizes ? p.sizes[1] || p.sizes[0] : null;
+  $("#pmCollection").textContent = COLLECTIONS[p.collection];
   $("#pmTitle").textContent = p.name;
   $("#pmPrice").textContent = money(p.price);
   $("#pmDesc").textContent = p.desc;
+  if (!pm.garment) pm.garment = new Garment($("#pmModel"), Object.assign(garmentOpts(p, pm.colour), { mode: "drag", idle: true }));
+  pm.garment.showFront();
   renderPM();
   modal.hidden = false;
-  document.body.style.overflow = "hidden";
+  document.body.classList.add("is-locked");
+  Garment.wake();
   $("#pmAdd").focus();
 }
 function renderPM() {
   const p = byId(pm.id);
-  $("#pmMedia").innerHTML = mockupSVG(p, pm.colour);
-  $("#pmColours").innerHTML = `<span class="opt-label">Colour · ${esc(COLOURS[pm.colour].label)}</span>` +
-    p.colours.map(k => `<button type="button" class="sw ${k === pm.colour ? "is-on" : ""}" data-colour="${k}"><span class="dot" style="background:${COLOURS[k].hex}"></span>${esc(COLOURS[k].label)}</button>`).join("");
-  $("#pmSizes").innerHTML = p.sizes
-    ? `<span class="opt-label">Size</span>` + p.sizes.map(s => `<button type="button" class="${s === pm.size ? "is-on" : ""}" data-size="${s}">${s}</button>`).join("")
-    : `<span class="opt-label">One size</span>`;
+  pm.garment.set(garmentOpts(p, pm.colour));
+  $("#pmColours").innerHTML = colourPicker(p, pm.colour, "colour");
+  $("#pmSizes").innerHTML = sizePicker(p, pm.size, "size");
 }
-function closeProduct() { modal.hidden = true; document.body.style.overflow = ""; }
+function closeProduct() { modal.hidden = true; document.body.classList.remove("is-locked"); }
 
 /* ---------- cart ---------- */
 let cart = [];
-function loadCart() { try { cart = JSON.parse(localStorage.getItem(CONFIG.cartKey) || "[]"); } catch { cart = []; } }
+function loadCart() { try { cart = JSON.parse(localStorage.getItem(CONFIG.cartKey) || "[]"); } catch { cart = []; } cart = cart.filter(l => byId(l.id) && COLOURS[l.colour]); }
 function saveCart() { try { localStorage.setItem(CONFIG.cartKey, JSON.stringify(cart)); } catch {} }
 const lineKey = l => `${l.id}|${l.colour}|${l.size || ""}`;
 
@@ -241,6 +205,7 @@ function addToCart(id, colour, size, qty = 1) {
   const ex = cart.find(l => lineKey(l) === k);
   if (ex) ex.qty += qty; else cart.push({ id, colour, size, qty });
   saveCart(); renderCart();
+  const cc = $("#cartCount"); cc.classList.remove("is-pop"); void cc.offsetWidth; cc.classList.add("is-pop");
   toast(`Added ${byId(id).name}`);
 }
 function setQty(k, qty) {
@@ -261,7 +226,7 @@ function renderCart() {
     box.innerHTML = cart.map(l => {
       const p = byId(l.id); const k = lineKey(l);
       return `<div class="ci" data-key="${esc(k)}">
-        <div class="ci-thumb">${mockupSVG(p, l.colour)}</div>
+        <div class="ci-thumb">${Garment.svg(garmentOpts(p, l.colour))}</div>
         <div>
           <p class="ci-name">${esc(p.name)}</p>
           <p class="ci-meta">${esc(COLOURS[l.colour].label)}${l.size ? " · " + l.size : ""}</p>
@@ -287,16 +252,14 @@ function orderText() {
 function checkout() {
   if (!cart.length) return;
   if (CONFIG.checkoutUrl) { window.location.href = CONFIG.checkoutUrl; return; }
+  const fb = $("#checkoutFallback");
   const links = cart.map(l => byId(l.id).paymentLink).filter(Boolean);
   if (links.length === cart.length) {
-    // Every line has its own payment link: open the first, list the rest.
-    const fb = $("#checkoutFallback");
     fb.hidden = false;
     fb.innerHTML = `<p>Pay for each item below. Each link opens a secure checkout.</p>` +
       cart.map(l => { const p = byId(l.id); return `<a class="btn btn-ghost btn-wide" target="_blank" rel="noopener" href="${esc(p.paymentLink)}">Pay · ${esc(p.name)} × ${l.qty}</a>`; }).join("");
     return;
   }
-  const fb = $("#checkoutFallback");
   fb.hidden = false;
   $("#orderEmail").textContent = CONFIG.orderContact || "us";
   $("#orderText").value = orderText();
@@ -304,8 +267,8 @@ function checkout() {
 
 /* ---------- drawer ---------- */
 const drawer = $("#cartDrawer");
-function openCart() { renderCart(); drawer.hidden = false; document.body.style.overflow = "hidden"; }
-function closeCart() { drawer.hidden = true; document.body.style.overflow = ""; }
+function openCart() { renderCart(); drawer.hidden = false; document.body.classList.add("is-locked"); }
+function closeCart() { drawer.hidden = true; document.body.classList.remove("is-locked"); }
 
 /* ---------- toast ---------- */
 let toastT;
@@ -314,60 +277,53 @@ function toast(msg) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 1800);
 }
 
-/* ---------- raccoon placeholder (hero + logos section) ---------- */
-function raccoonPlaceholder() {
-  return `<div class="raccoon-missing">
-    <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M20 30 L35 12 L48 30 Q60 24 72 30 L85 12 L100 30 Q112 50 100 78 Q60 100 20 78 Q8 50 20 30Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M30 46 Q45 40 56 52 M90 46 Q75 40 64 52" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="46" cy="52" r="4" fill="currentColor"/><circle cx="74" cy="52" r="4" fill="currentColor"/><path d="M54 68 Q60 74 66 68" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
-    <b>Raccoon logo</b>
-    <small>Drop the file in as<br><code>assets/logos/raccoon.png</code></small>
-  </div>`;
-}
-
 /* ---------- boot ---------- */
-async function boot() {
+function boot() {
   $("#year").textContent = new Date().getFullYear();
-  const eq = $(".hero-eq");
-  eq.innerHTML = Array.from({ length: 28 }, (_, i) => {
-    const lo = (0.15 + ((i * 37) % 50) / 100).toFixed(2), hi = (0.6 + ((i * 53) % 40) / 100).toFixed(2);
-    return `<span style="--lo:${lo};--hi:${hi};animation-delay:${-(i * 173 % 2400)}ms"></span>`;
-  }).join("");
-
   loadCart();
-  raccoonReady = await probeRaccoon();
-  document.body.classList.toggle("has-raccoon", raccoonReady);
-  if (!raccoonReady) {
-    ["#heroRaccoon", "#archiveRaccoon"].forEach(sel => {
-      const img = $(sel); if (!img) return;
-      const ph = document.createElement("div"); ph.innerHTML = raccoonPlaceholder();
-      ph.firstElementChild.style.cssText = sel === "#heroRaccoon" ? "" : "aspect-ratio:4/3";
-      img.replaceWith(ph.firstElementChild);
-    });
-  }
+  initStage();
+  initOG();
   renderGrid();
   renderCart();
 
-  // events
   $$(".chip").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.filter)));
-  $$("[data-filter-link]").forEach(a => a.addEventListener("click", () => setFilter(a.dataset.filterLink)));
+  $$("[data-filter-link]").forEach(a => a.addEventListener("click", () => {
+    setFilter(a.dataset.filterLink);
+    if (a.dataset.scroll) $(a.dataset.scroll).scrollIntoView({ behavior: "smooth" });
+  }));
+  $("#stageFlip").addEventListener("click", () => stage.garment.flip());
+  $("#pmFlip").addEventListener("click", () => pm.garment && pm.garment.flip());
+  $("#stageAdd").addEventListener("click", () => { addToCart(stage.id, stage.colour, stage.size); openCart(); });
+
   document.addEventListener("click", e => {
-    const open = e.target.closest("[data-open]");
+    const t = e.target;
+    const open = t.closest("[data-open]");
     if (open) { openProduct(open.dataset.open); return; }
-    if (e.target.closest("[data-close]")) { closeProduct(); return; }
-    if (e.target.closest("[data-close-cart]")) { closeCart(); return; }
-    const colourBtn = e.target.closest("#pmColours [data-colour]");
+    if (t.closest("[data-close]")) { closeProduct(); return; }
+    if (t.closest("[data-close-cart]")) { closeCart(); return; }
+    const st = t.closest("#stageGarments [data-stage]");
+    if (st) { setStageProduct(st.dataset.stage); return; }
+    const sc = t.closest("#stageColours [data-scolour]");
+    if (sc) { stage.colour = sc.dataset.scolour; renderStage(); return; }
+    const ss = t.closest("#stageSizes [data-ssize]");
+    if (ss) { stage.size = ss.dataset.ssize; renderStage(); return; }
+    const colourBtn = t.closest("#pmColours [data-colour]");
     if (colourBtn) { pm.colour = colourBtn.dataset.colour; renderPM(); return; }
-    const sizeBtn = e.target.closest("#pmSizes [data-size]");
+    const sizeBtn = t.closest("#pmSizes [data-size]");
     if (sizeBtn) { pm.size = sizeBtn.dataset.size; renderPM(); return; }
-    const ci = e.target.closest(".ci");
+    const ci = t.closest(".ci");
     if (ci) {
       const k = ci.dataset.key; const line = cart.find(l => lineKey(l) === k); if (!line) return;
-      if (e.target.closest("[data-inc]")) setQty(k, line.qty + 1);
-      else if (e.target.closest("[data-dec]")) setQty(k, line.qty - 1);
-      else if (e.target.closest("[data-remove]")) setQty(k, 0);
+      if (t.closest("[data-inc]")) setQty(k, line.qty + 1);
+      else if (t.closest("[data-dec]")) setQty(k, line.qty - 1);
+      else if (t.closest("[data-remove]")) setQty(k, 0);
     }
   });
   $("#pmAdd").addEventListener("click", () => { addToCart(pm.id, pm.colour, pm.size); closeProduct(); openCart(); });
   $("#cartBtn").addEventListener("click", openCart);
+  const hdr = $("#siteHeader"), menuBtn = $("#menuBtn");
+  menuBtn.addEventListener("click", () => { const open = hdr.classList.toggle("is-open"); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+  $$("#siteNav a").forEach(a => a.addEventListener("click", () => { hdr.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); }));
   $("#checkoutBtn").addEventListener("click", checkout);
   $("#copyOrder").addEventListener("click", async () => {
     const ta = $("#orderText"); ta.select();

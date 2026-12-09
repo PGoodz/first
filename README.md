@@ -1,61 +1,82 @@
 # Straight Goodz — merch store
 
-A self-hosted storefront for Straight Goodz merch. No Shopify, no platform fees, no build step: plain HTML, CSS and JavaScript you can host anywhere (GitHub Pages is wired up below).
+A self-hosted storefront for Straight Goodz. No Shopify, no platform fees, no build step: plain HTML, CSS and JavaScript that any static host can serve.
 
 ## What's in it
 
-| Path | Purpose |
+- **Hero** with the red raccoon, pointer parallax, and the stacked wordmark drawn on behind it.
+- **The drop stage**: an interactive vector garment you drag to spin, flip for the back print, and recolour. Four garments on the stage, plus every product card and the quick-view modal use the same engine.
+- **Scroll motion**: progress bar, parallax layers, staggered reveals, velocity-aware marquees, and a sticky "Lineage" section that steps through the logos as you scroll.
+- **Catalogue, cart and checkout**: filters, colour and size pickers, a cart that persists in the browser, and three checkout modes.
+
+Everything respects `prefers-reduced-motion`.
+
+## Files
+
+```
+index.html            page structure
+css/store.css         styles
+js/garment.js         3D garment engine (SVG faces, spring physics, drag + hover tilt)
+js/motion.js          scroll-driven motion (parallax, reveals, marquee, lineage, cursor)
+js/store.js           CONFIG, LOGOS, COLOURS, PRODUCTS, stage, modal, cart, checkout
+assets/logos/         logo files (see below)
+assets/instagram-qr.png
+.github/workflows/pages.yml   GitHub Pages deploy
+```
+
+## Logos
+
+| File | What it is |
 | --- | --- |
-| `index.html` | The store page |
-| `css/store.css` | Styling (dark theme, Barlow Condensed + Inter) |
-| `js/store.js` | Products, mockups, cart, checkout |
-| `assets/logos/` | Logo files used on the mockups and the page |
+| `raccoon-red.png` | The red textured raccoon head, transparent background. Hero, cards, favicon. |
+| `raccoon.png` / `raccoon-black.png` | Solid white and black heads for one-colour printing and back-neck prints. |
+| `raccoon.svg` | Vector trace of the head. Send this to a printer. |
+| `sg-stacked-white.png` / `sg-stacked-black.png` | The current logo: the 2024 angular wordmark cut and stacked, STRAIGHT over GOODZ. |
+| `sg-stacked.svg` | Vector of the stacked wordmark. Inlined in the hero. |
+| `raccoon-lockup-red-white.png` / `raccoon-lockup-red-black.png` | Red head over the stacked wordmark, for dark and light garments. |
+| `raccoon-lockup-white.png` / `raccoon-lockup-black.png` | One-colour lockups. |
+| `sg-entertainment-white.png` | The original 2017 Entertainment logo with the EQ bars. OG designs only. |
+| `sg-2017-stacked-white.png` / `-black.png` | The 2017 stacked wordmark. OG designs. |
+| `sg-2024-white.png` / `sg-2024-black.png` | The long one-line 2024 wordmark. Kept on file, no longer printed on anything. |
 
-Product mockups are drawn as SVG on the fly, so you never need product photos. Each garment gets the logo printed on it in the right colour for the fabric.
+To replace a logo, drop a new file in with the same name. Transparent PNG, at least 2000 px on the long side.
 
-## The raccoon logo
+## Editing products
 
-The raccoon head comes from the @straightgoodz Instagram post of November 17, 2026 (red on black). Files in `assets/logos`:
+Open `js/store.js`. Each entry in `PRODUCTS` looks like:
 
-- `raccoon-red.png` — the red head with its texture, transparent background. Used on the site and the raccoon products.
-- `raccoon.png` / `raccoon-black.png` — solid white and solid black heads for one-colour prints.
-- `raccoon.svg` — vector trace of the head, for print files.
-- `raccoon-lockup-white.png` / `raccoon-lockup-black.png` / `raccoon-lockup-red-white.png` — the head stacked over the 2024 wordmark.
+```js
+{ id: "rac-tee", name: "Raccoon Tee", collection: "raccoon", type: "tee", logo: "raccoon",
+  price: 40, colours: ["black", "white", "grey"], sizes: APPAREL, badge: "New", stage: "Raccoon",
+  desc: "...", paymentLink: "" }
+```
 
-If you get the original vector from the designer, drop it in over `raccoon.svg`, re-export the PNGs, and nothing else needs to change. If `raccoon-red.png` is ever missing the site falls back to a dashed "logo goes here" placeholder.
+- `type` is one of `tee`, `crew`, `hoodie`, `cap`, `tote`, `sticker`.
+- `logo` is a key from `LOGOS`. Each logo has a version for dark and light garments, and a `back` print for the back neck.
+- `collection` is `raccoon` (current) or `archive` (OG).
+- `stage` puts the product on the drop stage with that label. Leave it out to keep it off the stage.
+- Colours come from `COLOURS`. Add one there and use its key.
 
-Other logos included:
+## Taking payment
 
-- `sg-2024-white.png` / `sg-2024-black.png` — the angular wordmark from Samurai Creative (2024)
-- `sg-entertainment-white.png` / `sg-entertainment-onblack.jpg` — the Entertainment logo with the equalizer bars (2017)
-- `sg-2017-stacked-white.png` / `sg-2017-stacked-black.png` — the stacked Instagram wordmark (2017)
+Set one of these in `CONFIG` at the top of `js/store.js`:
 
-## Edit products and prices
+1. **One checkout page.** Put a Square Online or Stripe checkout URL in `checkoutUrl`. The cart button sends shoppers there.
+2. **Payment links per product.** Fill `paymentLink` on each product with a Square or Stripe payment link. Checkout lists one link per cart line.
+3. **Nothing.** Shoppers copy their order as text and send it to `orderContact`. You reply with a payment link.
 
-Everything is in the `PRODUCTS` array at the top of `js/store.js`. Each product has a name, collection (`raccoon`, `core`, `archive`), garment type (`tee`, `crew`, `hoodie`, `cap`, `tote`, `sticker`), logo, price in CAD, colours and sizes. Colours are defined in `COLOURS`; add a hex and whether it needs a light or dark logo.
+## Going live
 
-## Take payment
+The workflow in `.github/workflows/pages.yml` deploys the site on every push to `main`.
 
-The cart works out of the box. Pick one of three ways to get paid, in `CONFIG` at the top of `js/store.js`:
+1. Merge this branch into `main`.
+2. In the repository settings, under Pages, set the source to **GitHub Actions**.
+3. The site appears at `https://<user>.github.io/<repo>/`. For a custom domain, add it in the same Pages settings and point your DNS at GitHub.
 
-1. **One checkout page** — set `checkoutUrl` to a hosted checkout, for example a Square Online store page or a Stripe checkout link. The Checkout button sends shoppers there.
-2. **Payment links per product** — fill in `paymentLink` on each product with a Square or Stripe payment link. The cart shows one Pay button per item.
-3. **Nothing yet** — shoppers get their order as text to copy and send you. Set `orderContact` to the email or handle they should send it to.
-
-Square payment links: Square Dashboard → Online → Payment Links → Create link. Stripe: Dashboard → Payment Links.
-
-## Deploy on GitHub Pages
-
-1. Merge this branch to `main`.
-2. In the repository settings open **Pages** and set **Source** to **GitHub Actions**.
-3. The workflow in `.github/workflows/pages.yml` publishes the site on every push to `main`.
-
-To use your own domain, add a `CNAME` file with the domain and point the DNS at GitHub Pages.
-
-## Run locally
+## Local preview
 
 ```
 python3 -m http.server 8080
 ```
 
-Then open http://localhost:8080.
+Then open http://localhost:8080/.

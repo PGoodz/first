@@ -187,18 +187,24 @@ section{position:relative}
 .chip{border:1px solid var(--line-2);background:transparent;color:var(--ink-2);padding:10px 16px;font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
 .chip:hover{border-color:var(--ink-3);color:var(--ink)}
 .chip.is-active{background:var(--ink);color:#0a0a0b;border-color:var(--ink)}
-.grid{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.grid{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
 .card{position:relative;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:transform .5s var(--ease),border-color .3s,opacity .6s var(--ease);opacity:0;transform:translateY(26px)}
 .card.is-in{opacity:1;transform:none}
 .card:hover{border-color:var(--line-2)}
-.card-media{position:relative;display:block;width:100%;border:0;background:radial-gradient(120% 90% at 50% 30%,#232327 0%,#141416 70%);padding:0;cursor:pointer;overflow:hidden}
-.card-media .g3d{cursor:pointer}
+/* product cards: ghost garment, front and back side by side on a light studio backdrop */
+.card-media{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;border:0;background:var(--bg);padding:0;cursor:pointer;overflow:hidden;text-align:left}
+.card-media--single{grid-template-columns:1fr}
+.card-face,.pm-face{position:relative;display:block;background:radial-gradient(130% 110% at 50% 42%,#f3f2ee 0%,#e4e3de 58%,#d2d1cc 100%);overflow:hidden}
+.card-face::before,.pm-face::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent 30%,transparent 70%,rgba(0,0,0,.08));pointer-events:none}
+.card-face .g3d{display:block;aspect-ratio:4/5;cursor:pointer}
+.card-media--single .card-face .g3d{aspect-ratio:8/5}
 .card-media .g3d-shadow{display:none}
+.face-tag{position:absolute;left:10px;bottom:8px;font-family:var(--head);font-weight:800;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#7a7a80;pointer-events:none;z-index:1}
+.card:hover .card-face{filter:brightness(1.03)}
+.g3d--ghost .g3d-shadow{left:26%;right:26%;bottom:6%;opacity:.35}
 .badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:5px 9px;z-index:2}
 .badge--og{background:var(--ink);color:#0a0a0b}
 .badge--ltd{background:#0a0a0b;color:#fff;border:1px solid var(--red)}
-.card-hint{position:absolute;right:12px;bottom:10px;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);opacity:0;transition:opacity .3s}
-.card-media:hover .card-hint{opacity:1}
 .card-cat{margin:0;font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-2)}
 .placement{margin:0 0 16px;padding:10px 12px;border-left:2px solid var(--red);background:rgba(217,50,31,.06);color:var(--ink-2);font-size:13px;letter-spacing:.02em}
 .size-guide{margin:-4px 0 16px;border:1px solid var(--line);padding:12px}
@@ -284,8 +290,15 @@ section{position:relative}
 .modal-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--bg-2);border:1px solid var(--line-2);display:grid;grid-template-columns:1.1fr .9fr;animation:rise .35s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translate(-50%,-46%)}}
 .modal-x{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.pm-media{position:relative;background:radial-gradient(120% 90% at 50% 30%,#26262a 0%,#141416 70%);display:grid;place-items:center;padding:28px 20px 44px}
-.pm-flip{position:absolute;bottom:12px;left:12px}
+.pm-media{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--bg);align-content:stretch}
+.pm-media.is-single{grid-template-columns:1fr}
+.pm-media.is-single .pm-face--back{display:none}
+.pm-face{display:grid;place-items:center;padding:16px 10px 30px;min-height:100%}
+.pm-face .g3d-shadow{display:none}
+.pm-face .g3d{width:100%;aspect-ratio:4/5}
+.pm-media.is-single .pm-face .g3d{max-width:460px;aspect-ratio:1}
+.pm-face .g3d[data-hint]::after{color:#8a8a90;bottom:-22px;font-size:11px}
+.pm-face .face-tag{left:12px;bottom:10px}
 .pm-body{padding:clamp(22px,3vw,36px)}
 .pm-body h3{font-size:clamp(30px,3.4vw,46px);margin:0 0 6px}
 .pm-body .price{font-size:26px;color:var(--red-2);margin:0 0 10px}
@@ -346,6 +359,7 @@ section{position:relative}
   .stage-model{position:static}
   .seg{flex-wrap:wrap;justify-content:center}
   .look-model .g3d::after{display:none}
+  .pm-face{padding:10px 6px 26px}
   .stage-right{display:contents}
   .stage .stage-head{order:-1;margin-bottom:6px}
   .stage-num{display:none}

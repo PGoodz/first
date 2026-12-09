@@ -5,7 +5,8 @@ A self-hosted storefront for Straight Goodz. No Shopify, no platform fees, no bu
 ## What's in it
 
 - **Hero** with the red raccoon, pointer parallax, and the stacked wordmark drawn on behind it.
-- **The drop stage**: a real-time 3D garment (WebGL, three.js) worn on a dark mannequin, that you drag to spin 360°, flip for the back print, and recolour. Six garments on the stage, plus every product card, the lookbook tiles and the quick-view modal use the same engine. Logos are projected onto the cloth at real-world sizes, so a 28 cm chest print is 28 cm on the model.
+- **The drop stage**: a real-time 3D garment (WebGL, three.js) worn on a dark mannequin, that you drag to spin 360°, flip for the back print, and recolour. Logos are projected onto the cloth at real-world sizes, so a 28 cm chest print is 28 cm on the model.
+- **Product cards, quick view, lookbook and OG**: the same engine in "ghost" mode, the garment alone with no figure, shot straight on against a light studio backdrop. Cards and the quick view show front and back side by side; each panel can still be dragged to spin. The mannequin only appears on the drop stage.
 - **Garments**: tee, longsleeve, pullover hoodie, zip hoodie, crewneck, knit sweater, coach jacket, varsity jacket, bomber, cap, beanie, tote and sticker. Each has a front and back with real print placements: chest, left chest, back, back neck and sleeve.
 - **Lookbook**: three editorial tiles with garments on coloured backgrounds. Edit `LOOKBOOK` in `js/store.js`.
 - **Scroll motion**: progress bar, parallax layers, staggered reveals, velocity-aware marquees, and a sticky "Lineage" section that steps through the logos as you scroll.

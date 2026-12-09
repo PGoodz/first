@@ -199,7 +199,11 @@ function renderGrid() {
     const badge = p.badge ? `<span class="badge ${p.badge === "OG" ? "badge--og" : p.badge === "Limited" ? "badge--ltd" : ""}">${esc(p.badge)}</span>` : "";
     const sw = p.colours.map(k => `<span class="swatch" style="background:${COLOURS[k].hex}" title="${esc(COLOURS[k].label)}"></span>`).join("");
     return `<article class="card" data-id="${p.id}" style="transition-delay:${(i % 4) * 70}ms">
-      <button class="card-media" data-open="${p.id}" aria-label="Quick view ${esc(p.name)}"><div class="g3d" data-garment="${p.id}"></div>${badge}${hasBack(p) ? `<span class="card-hint">Hover for back</span>` : ""}</button>
+      <button class="card-media ${hasBack(p) ? "card-media--pair" : "card-media--single"}" data-open="${p.id}" aria-label="Quick view ${esc(p.name)}">
+        <span class="card-face"><span class="g3d g3d--ghost" data-garment="${p.id}" data-face="front"></span><span class="face-tag">Front</span></span>
+        ${hasBack(p) ? `<span class="card-face"><span class="g3d g3d--ghost" data-garment="${p.id}" data-face="back"></span><span class="face-tag">Back</span></span>` : ""}
+        ${badge}
+      </button>
       <div class="card-body">
         <p class="card-cat">${esc(CATS[p.cat])} · ${esc(COLLECTIONS[p.collection])}</p>
         <h3 class="card-title">${esc(p.name)}</h3>
@@ -213,14 +217,10 @@ function renderGrid() {
     </article>`;
   }).join("");
   $$("[data-garment]", grid).forEach(el => {
-    const p = byId(el.dataset.garment);
-    const g = new Garment(el, Object.assign(garmentOpts(p, p.colours[0]), { mode: "tilt", idle: true }));
-    cardGarments.set(p.id, g);
-    if (hasBack(p)) {
-      let t;
-      el.addEventListener("pointerenter", () => { t = setTimeout(() => g.showBack(), 450); });
-      el.addEventListener("pointerleave", () => { clearTimeout(t); g.showFront(); });
-    }
+    const p = byId(el.dataset.garment), face = el.dataset.face;
+    const g = new Garment(el, Object.assign(garmentOpts(p, p.colours[0]), { mode: "tilt", ghost: true, hoverFlip: false, label: `${p.name}, ${face}` }));
+    if (face === "back") g.showBack();
+    cardGarments.set(`${p.id}:${face}`, g);
   });
   if (window.observeReveals) observeReveals(grid);
 }
@@ -291,7 +291,7 @@ function initLookbook() {
   }).join("");
   $$("[data-look]", wrap).forEach(el => {
     const t = LOOKBOOK[+el.dataset.look]; const p = byId(t.id);
-    const g = new Garment(el, Object.assign(garmentOpts(p, t.colour), { mode: "drag", idle: true }));
+    const g = new Garment(el, Object.assign(garmentOpts(p, t.colour), { mode: "drag", ghost: true, idle: true }));
     if (t.face === "back") g.showBack();
   });
   if (window.observeReveals) observeReveals(wrap);
@@ -302,12 +302,12 @@ function initOg() {
   const el = $("#ogModel"); if (!el) return;
   const p = byId("og-eq-hoodie") || byId("og-eq-tee"); if (!p) return;
   el.addEventListener("click", e => { if (!el.dataset.dragged) openProduct(p.id); });
-  new Garment(el, Object.assign(garmentOpts(p, p.colours[0]), { mode: "drag", idle: true }));
+  new Garment(el, Object.assign(garmentOpts(p, p.colours[0]), { mode: "drag", ghost: true, idle: true }));
 }
 
 /* ---------- quick view ---------- */
 const modal = $("#productModal");
-let pm = { id: null, colour: null, size: null, garment: null };
+let pm = { id: null, colour: null, size: null, front: null, back: null };
 
 function openProduct(id, showGuide = false) {
   const p = byId(id);
@@ -318,10 +318,13 @@ function openProduct(id, showGuide = false) {
   $("#pmPrice").textContent = money(p.price);
   $("#pmDesc").textContent = p.desc;
   $("#pmPlacement").textContent = p.placement;
-  $("#pmFlip").hidden = ["cap", "beanie", "tote", "sticker"].includes(p.type);
+  const single = !hasBack(p);
+  $("#pmMedia").classList.toggle("is-single", single);
   $("#sizeGuide").hidden = !showGuide;
-  if (!pm.garment) pm.garment = new Garment($("#pmModel"), Object.assign(garmentOpts(p, pm.colour), { mode: "drag", idle: true }));
-  pm.garment.showFront();
+  const mk = sel => new Garment($(sel), Object.assign(garmentOpts(p, pm.colour), { mode: "drag", ghost: true }));
+  if (!pm.front) pm.front = mk("#pmFront");
+  if (!pm.back) pm.back = mk("#pmBack");
+  pm.front.showFront(); pm.back.showBack();
   renderPM();
   modal.hidden = false;
   document.body.classList.add("is-locked");
@@ -330,7 +333,7 @@ function openProduct(id, showGuide = false) {
 }
 function renderPM() {
   const p = byId(pm.id);
-  pm.garment.set(garmentOpts(p, pm.colour));
+  const o = garmentOpts(p, pm.colour); pm.front.set(o); pm.back.set(o);
   $("#pmColours").innerHTML = colourPicker(p, pm.colour, "colour");
   $("#pmSizes").innerHTML = sizePicker(p, pm.size, "size");
 }
@@ -435,7 +438,6 @@ function boot() {
     if (a.dataset.scroll) $(a.dataset.scroll).scrollIntoView({ behavior: "smooth" });
   }));
   $("#stageFlip").addEventListener("click", () => stage.garment.flip());
-  $("#pmFlip").addEventListener("click", () => pm.garment && pm.garment.flip());
   $("#stageAdd").addEventListener("click", () => { addToCart(stage.id, stage.colour, stage.size); openCart(); });
 
   document.addEventListener("click", e => {

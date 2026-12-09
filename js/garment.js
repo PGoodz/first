@@ -100,8 +100,10 @@
   const SLEEVE = { x: 300, y: 212, w: 20, h: 112, rot: 6 };
 
   /* front = figure + (behind head) + head + garment ; back = figure + head + garment */
-  const onBody = (u, garment, behindHead = "") => `${MAN.defs(u)}${MAN.body(u)}${behindHead}${MAN.head(u)}${garment}`;
-  const onBust = (u, garment) => `${MAN.defs(u)}${MAN.bust(u)}${garment}`;
+  /* ghost: the garment alone, no figure (set per render by faceSVG from opts.ghost) */
+  let ghostNow = false;
+  const onBody = (u, garment, behindHead = "") => ghostNow ? `${MAN.defs(u)}${behindHead}${garment}` : `${MAN.defs(u)}${MAN.body(u)}${behindHead}${MAN.head(u)}${garment}`;
+  const onBust = (u, garment) => ghostNow ? `${MAN.defs(u)}${garment}` : `${MAN.defs(u)}${MAN.bust(u)}${garment}`;
 
   const SHAPES = {
     tee: {
@@ -438,6 +440,7 @@
   }
 
   function faceSVG(opts, side, uid) {
+    ghostNow = !!opts.ghost;
     const s = SHAPES[opts.type] || SHAPES.tee;
     const p = palette(opts.colour, s.fabric);
     const u = uid + side[0];

@@ -5,6 +5,8 @@
  * API (same as the SVG engine):
  *   new Garment(el, { type, colour, prints:{front:[{place,src,scale,opacity,wide}], back:[...]}, mode:'drag'|'tilt'|'none', idle, label })
  *   .set(opts) .flip() .showFront() .showBack() .destroy()
+ *   opts.ghost      — hide the mannequin: garment only, framed tight (cards, quick view, lookbook)
+ *   opts.hoverFlip  — tilt mode only; false keeps the face fixed on hover (used when front and back are both shown)
  *   Garment.svg(opts, side)  -> static SVG string (cart thumbnails), from the SVG engine
  *   Garment.wake()
  */
@@ -282,7 +284,8 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
     const sleeveFab = T.sleeveFab || T.fabric;
     const sleeveHex = T.sleeveFab === "leather" ? (dark ? "#e9e3d3" : "#1b1b1e") : hex;
 
-    /* mannequin */
+    /* mannequin (skipped for ghost renders: the garment alone, as in a studio ghost-mannequin shot) */
+    if (!inst.ghost) {
     const fade = (() => { const c = document.createElement("canvas"); c.width = 4; c.height = 256; const x = c.getContext("2d"); const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, "#fff"); g.addColorStop(0.72, "#fff"); g.addColorStop(1, "#000"); x.fillStyle = g; x.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); return t; })();
     const manMat = mannequinMat();
     const manFade = mannequinMat({ alphaMap: fade, transparent: true });
@@ -293,6 +296,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
       const pts = side > 0 ? ARM.man : mirror(ARM.man);
       G.add(new THREE.Mesh(tube({ pts, radius: s => 5.4 - 1.8 * s, segs: 24, cols: 20 }), manMat));
       const hand = ellipsoid(4.3, 8.6, 2.9, side * 33.6, -4.5, 6.2, manMat, 24); hand.rotation.z = -side * 0.08; G.add(hand);
+    }
     }
 
     /* body */
@@ -421,6 +425,12 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
       }
       map.t.needsUpdate = true;
     });
+    if (inst.ghost) {
+      /* garment only: hem at 0, shoulders at yTop, hood pouch to ~67, long sleeves down to ~2 */
+      const top = T.hood ? yTop + 3 : yTop + 1.5, bottom = T.sleeve === "long" ? -1 : -0.5;
+      const width = T.sleeve === "long" ? 80 : 72;   /* cuff to cuff, sleeves included */
+      return { centre: V3(0, (top + bottom) / 2, 0), height: (top - bottom) * 1.12, width: width * 1.1, fov: 11 };
+    }
     return { centre: V3(0, 40, 0), height: 122 };
   }
   function stripeRib(ribHex, dark, cw, ch, tubeV) {
@@ -549,7 +559,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 
   class Garment {
     constructor(el, opts = {}) {
-      this.el = el; this.opts = opts; this.mode = opts.mode || "drag"; this.idle = !!opts.idle && !REDUCED && this.mode !== "tilt";
+      this.el = el; this.opts = opts; this.mode = opts.mode || "drag"; this.idle = !!opts.idle && !REDUCED && this.mode !== "tilt"; this.ghost = !!opts.ghost; this.hoverFlip = opts.hoverFlip !== false;
       el.classList.add("g3d--gl"); el.innerHTML = "";
       this.canvas = document.createElement("canvas"); this.canvas.className = "g3d-canvas"; this.canvas.setAttribute("role", "img");
       if (opts.label) this.canvas.setAttribute("aria-label", opts.label);
@@ -579,9 +589,10 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
       else if (type === "sticker") frame = buildSticker(G, o, this);
       else frame = buildApparel(G, type, o, this);
       G.position.copy(frame.centre).negate(); pivot.position.copy(frame.centre);
-      const cam = new THREE.PerspectiveCamera(18, 1, 10, 2000);
-      const d = (frame.height / 2) / Math.tan(THREE.MathUtils.degToRad(9));
-      cam.position.set(0, frame.centre.y + frame.height * 0.08, d); cam.lookAt(frame.centre);
+      const fov = frame.fov || 18;
+      const cam = new THREE.PerspectiveCamera(fov, 1, 10, 4000);
+      const d = (frame.height / 2) / Math.tan(THREE.MathUtils.degToRad(fov / 2));
+      cam.position.set(0, frame.centre.y + (frame.fov ? 0 : frame.height * 0.08), d); cam.lookAt(frame.centre);
       this.scene = scene; this.camera = cam; this.pivot = pivot; this.frame = frame; this.flat = type === "sticker" || type === "tote";
       this.paint(); this.dirty = true; wake();
     }
@@ -600,9 +611,9 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
       const el = this.el;
       if (this.mode === "none") return;
       if (this.mode === "tilt") {
-        el.addEventListener("pointerenter", e => { if (e.pointerType === "touch") return; this.hovering = true; if (!this.scene) this.build(); clearTimeout(this.hT); this.hT = setTimeout(() => { this.turns = 1; wake(); }, 450); wake(); });
+        el.addEventListener("pointerenter", e => { if (e.pointerType === "touch") return; this.hovering = true; if (!this.scene) this.build(); clearTimeout(this.hT); if (this.hoverFlip) this.hT = setTimeout(() => { this.turns = 1; wake(); }, 450); wake(); });
         el.addEventListener("pointermove", e => { if (!this.hovering) return; const r = el.getBoundingClientRect(); this.hover = { x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 }; wake(); });
-        el.addEventListener("pointerleave", () => { this.hovering = false; this.hover = null; clearTimeout(this.hT); this.turns = 0; wake(); });
+        el.addEventListener("pointerleave", () => { this.hovering = false; this.hover = null; clearTimeout(this.hT); if (this.hoverFlip) this.turns = 0; wake(); });
         return;
       }
       el.addEventListener("pointerdown", e => {
@@ -661,6 +672,10 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
       this.pivot.rotation.y = THREE.MathUtils.degToRad(this.ry);
       this.pivot.rotation.x = THREE.MathUtils.degToRad(this.rx * (this.flat ? 0.6 : 1));
       this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+      if (this.frame.width) {
+        const t = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+        this.camera.position.z = Math.max(this.frame.height / 2 / t, this.frame.width / 2 / (t * this.camera.aspect));
+      }
       renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h); renderer.setScissorTest(true);
       renderer.render(this.scene, this.camera);
       const src = renderer.domElement;

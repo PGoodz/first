@@ -13,7 +13,7 @@ const CONFIG = {
 
 /* Logo files. Each mark has a version for dark garments and one for light garments. */
 const LOGOS = {
-  raccoon:  { light: "assets/logos/raccoon.png",               dark: "assets/logos/raccoon.png",               label: "Raccoon (2026)" },
+  raccoon:  { light: "assets/logos/raccoon.png",               dark: "assets/logos/raccoon-black.png",         label: "Raccoon (2026)" },
   wordmark: { light: "assets/logos/sg-2024-white.png",         dark: "assets/logos/sg-2024-black.png",         label: "Wordmark (2024)", wide: true },
   eq:       { light: "assets/logos/sg-entertainment-white.png", dark: "assets/logos/sg-entertainment-white.png", label: "Entertainment EQ (2017)" },
   stacked:  { light: "assets/logos/sg-2017-stacked-white.png", dark: "assets/logos/sg-2017-stacked-black.png", label: "Stacked (2017)" },
@@ -331,6 +331,7 @@ async function boot() {
 
   loadCart();
   raccoonReady = await probeRaccoon();
+  document.body.classList.toggle("has-raccoon", raccoonReady);
   if (!raccoonReady) {
     ["#heroRaccoon", "#archiveRaccoon"].forEach(sel => {
       const img = $(sel); if (!img) return;

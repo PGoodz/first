@@ -13,17 +13,17 @@ A self-hosted storefront for Straight Goodz merch. No Shopify, no platform fees,
 
 Product mockups are drawn as SVG on the fly, so you never need product photos. Each garment gets the logo printed on it in the right colour for the fabric.
 
-## Add the raccoon logo
+## The raccoon logo
 
-The store expects the new raccoon logo at:
+The raccoon mark was traced from the end card of the Stylust "Goblin Mode" Hamilton video (November 2026) and lives in three files:
 
-```
-assets/logos/raccoon.png
-```
+- `assets/logos/raccoon.svg` — vector, use this for print files
+- `assets/logos/raccoon.png` — white, for dark garments and the site
+- `assets/logos/raccoon-black.png` — black, for light garments
 
-Until that file exists the hero, the logos section and the raccoon products show a dashed "logo goes here" placeholder. Drop in a PNG with a transparent background and the whole site lights up. If you also have a version for light garments, add it and point `LOGOS.raccoon.dark` in `js/store.js` at it.
+If you get the original vector from the designer, drop it in over `raccoon.svg` and re-export the two PNGs; nothing else needs to change. If `raccoon.png` is ever missing the site falls back to a dashed "logo goes here" placeholder.
 
-Logos already included:
+Other logos included:
 
 - `sg-2024-white.png` / `sg-2024-black.png` — the angular wordmark from Samurai Creative (2024)
 - `sg-entertainment-white.png` / `sg-entertainment-onblack.jpg` — the Entertainment logo with the equalizer bars (2017)

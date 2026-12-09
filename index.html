@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Straight Goodz — Official Merch</title>
+<meta name="claude:search" content="Straight Goodz official merch store. A dark, bold online shop for a Toronto music and entertainment brand: tees, hoodies, caps, totes and stickers printed with the new raccoon logo and the older Straight Goodz wordmarks. Shoppers browse drops, pick sizes and colours, fill a cart and check out through payment links. Also called the Straight Goodz shop, SG merch, or the raccoon drop.">
+<meta name="description" content="Straight Goodz official merch: the raccoon drop plus archive logos on tees, hoodies, caps, totes and stickers.">
+<link rel="icon" type="image/png" href="assets/logos/sg-2017-stacked-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/store.css">
+</head>
+<body>
+
+<a class="skip" href="#shop">Skip to shop</a>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Straight Goodz home">
+    <img src="assets/logos/sg-2024-white.png" alt="Straight Goodz">
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#shop">Shop</a>
+    <a href="#drop">Raccoon Drop</a>
+    <a href="#archive">Archive</a>
+    <a href="#about">About</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7h16l-1.5 11h-13zM9 7a3 3 0 0 1 6 0"/></svg>
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="drop">
+    <div class="hero-eq" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="kicker">New drop · Winter 2026</p>
+      <h1>
+        <span class="hero-logo-wrap">
+          <img class="hero-raccoon" id="heroRaccoon" src="assets/logos/raccoon.png" alt="Straight Goodz raccoon logo">
+        </span>
+        <span class="sr-only">Straight Goodz</span>
+        <img class="hero-wordmark" src="assets/logos/sg-2024-white.png" alt="">
+      </h1>
+      <p class="lede">Toronto. Bass. Trash panda energy. The raccoon is here, and the archive logos never left.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#shop" data-filter-link="raccoon">Shop the raccoon drop</a>
+        <a class="btn btn-ghost" href="#archive">Archive logos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="shop-head">
+      <h2>Merch</h2>
+      <div class="filters" role="tablist" aria-label="Collections">
+        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="chip" data-filter="raccoon" role="tab" aria-selected="false">Raccoon drop</button>
+        <button class="chip" data-filter="core" role="tab" aria-selected="false">Wordmark</button>
+        <button class="chip" data-filter="archive" role="tab" aria-selected="false">Archive</button>
+      </div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+
+  <section class="logos" id="archive">
+    <h2>The logos</h2>
+    <p class="section-lede">Every print in the shop comes from one of these four marks.</p>
+    <div class="logo-row">
+      <figure class="logo-card logo-card--raccoon">
+        <div class="logo-card-img"><img id="archiveRaccoon" src="assets/logos/raccoon.png" alt="Raccoon logo"></div>
+        <figcaption><strong>Raccoon</strong><span>2026 · the new one</span></figcaption>
+      </figure>
+      <figure class="logo-card">
+        <div class="logo-card-img"><img src="assets/logos/sg-2024-white.png" alt="Straight Goodz angular wordmark, 2024"></div>
+        <figcaption><strong>Wordmark</strong><span>2024 · Samurai Creative</span></figcaption>
+      </figure>
+      <figure class="logo-card">
+        <div class="logo-card-img"><img src="assets/logos/sg-entertainment-white.png" alt="Straight Goodz Entertainment logo with equalizer bars"></div>
+        <figcaption><strong>Entertainment EQ</strong><span>2017 · the OG</span></figcaption>
+      </figure>
+      <figure class="logo-card">
+        <div class="logo-card-img"><img src="assets/logos/sg-2017-stacked-white.png" alt="Straight Goodz stacked wordmark, 2017"></div>
+        <figcaption><strong>Stacked</strong><span>2017 · Instagram era</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-inner">
+      <h2>About</h2>
+      <p>Straight Goodz Entertainment has been putting on bass shows in Toronto since the 2010s. This is the official merch. Every piece is printed to order and shipped from Canada.</p>
+      <ul class="facts">
+        <li><strong>Printed to order</strong><span>Nothing sits in a warehouse. Allow 7 to 12 business days.</span></li>
+        <li><strong>Ships from Canada</strong><span>Prices in CAD. Worldwide shipping at checkout.</span></li>
+        <li><strong>Sizing</strong><span>Unisex fits, S to XXL. Hoodies run roomy.</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <img src="assets/logos/sg-2017-stacked-white.png" alt="" class="footer-mark">
+  <p>© <span id="year"></span> Straight Goodz Entertainment · Toronto</p>
+  <p class="footer-links"><a href="#shop">Shop</a><a href="#archive">Logos</a><a href="#about">About</a></p>
+</footer>
+
+<!-- Product quick view -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="icon-btn modal-close" data-close aria-label="Close">&times;</button>
+    <div class="pm-media" id="pmMedia"></div>
+    <div class="pm-body">
+      <p class="pm-collection" id="pmCollection"></p>
+      <h3 id="pmTitle"></h3>
+      <p class="pm-price" id="pmPrice"></p>
+      <p class="pm-desc" id="pmDesc"></p>
+      <div class="opt" id="pmColours"></div>
+      <div class="opt" id="pmSizes"></div>
+      <button class="btn btn-primary btn-wide" id="pmAdd">Add to cart</button>
+      <p class="pm-note">Printed to order · ships from Canada</p>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="modal-backdrop" data-close-cart></div>
+  <aside class="drawer-panel">
+    <header class="drawer-head">
+      <h3 id="cartTitle">Your cart</h3>
+      <button class="icon-btn" data-close-cart aria-label="Close cart">&times;</button>
+    </header>
+    <div class="drawer-items" id="cartItems"></div>
+    <footer class="drawer-foot">
+      <div class="row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <p class="muted">Shipping and tax calculated at checkout.</p>
+      <button class="btn btn-primary btn-wide" id="checkoutBtn">Checkout</button>
+      <div class="checkout-fallback" id="checkoutFallback" hidden>
+        <p>Checkout links aren't connected yet. Copy your order and send it to <span id="orderEmail"></span>.</p>
+        <textarea id="orderText" rows="6" readonly></textarea>
+        <button class="btn btn-ghost btn-wide" id="copyOrder">Copy order</button>
+      </div>
+    </footer>
+  </aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/store.js"></script>
+</body>
+</html>

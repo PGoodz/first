@@ -5,7 +5,9 @@ A self-hosted storefront for Straight Goodz. No Shopify, no platform fees, no bu
 ## What's in it
 
 - **Hero** with the red raccoon, pointer parallax, and the stacked wordmark drawn on behind it.
-- **The drop stage**: an interactive vector garment you drag to spin, flip for the back print, and recolour. Four garments on the stage, plus every product card and the quick-view modal use the same engine.
+- **The drop stage**: an interactive vector garment you drag to spin, flip for the back print, and recolour. Six garments on the stage, plus every product card, the lookbook tiles and the quick-view modal use the same engine.
+- **Garments**: tee, longsleeve, pullover hoodie, zip hoodie, crewneck, knit sweater, coach jacket, varsity jacket, bomber, cap, beanie, tote and sticker. Each has a front and back with real print placements: chest, left chest, back, back neck and sleeve.
+- **Lookbook**: three editorial tiles with garments on coloured backgrounds. Edit `LOOKBOOK` in `js/store.js`.
 - **Scroll motion**: progress bar, parallax layers, staggered reveals, velocity-aware marquees, and a sticky "Lineage" section that steps through the logos as you scroll.
 - **Catalogue, cart and checkout**: filters, colour and size pickers, a cart that persists in the browser, and three checkout modes.
 
@@ -33,11 +35,12 @@ assets/instagram-qr.png
 | `raccoon.svg` | Vector trace of the head. Send this to a printer. |
 | `sg-stacked-white.png` / `sg-stacked-black.png` | The current logo: the 2024 angular wordmark cut and stacked, STRAIGHT over GOODZ. |
 | `sg-stacked.svg` | Vector of the stacked wordmark. Inlined in the hero. |
-| `raccoon-lockup-red-white.png` / `raccoon-lockup-red-black.png` | Red head over the stacked wordmark, for dark and light garments. |
+| `raccoon-lockup-red-white.png` / `raccoon-lockup-red-black.png` | Red head over the stacked wordmark, matching the flyer. For dark and light garments. |
+| `box-logo.png` | White stacked wordmark on a red box. Box logo hoodie. |
 | `raccoon-lockup-white.png` / `raccoon-lockup-black.png` | One-colour lockups. |
 | `sg-entertainment-white.png` | The original 2017 Entertainment logo with the EQ bars. OG designs only. |
 | `sg-2017-stacked-white.png` / `-black.png` | The 2017 stacked wordmark. OG designs. |
-| `sg-2024-white.png` / `sg-2024-black.png` | The long one-line 2024 wordmark. Kept on file, no longer printed on anything. |
+| `sg-2024-white.png` / `sg-2024-black.png` | The long one-line 2024 wordmark. Used only for sleeve prints. |
 
 To replace a logo, drop a new file in with the same name. Transparent PNG, at least 2000 px on the long side.
 
@@ -46,16 +49,19 @@ To replace a logo, drop a new file in with the same name. Transparent PNG, at le
 Open `js/store.js`. Each entry in `PRODUCTS` looks like:
 
 ```js
-{ id: "rac-tee", name: "Raccoon Tee", collection: "raccoon", type: "tee", logo: "raccoon",
-  price: 40, colours: ["black", "white", "grey"], sizes: APPAREL, badge: "New", stage: "Raccoon",
+{ id: "bigback-hoodie", name: "Big Back Hoodie", cat: "hoodies", collection: "raccoon", type: "hoodie",
+  price: 95, colours: ["black", "grey", "forest"], sizes: APPAREL, badge: "New",
+  prints: { front: [P("leftChest", "raccoon")], back: [P("back", "lockup")] },
+  placement: "Left chest raccoon · 14 in lockup across the back",
   desc: "...", paymentLink: "" }
 ```
 
-- `type` is one of `tee`, `crew`, `hoodie`, `cap`, `tote`, `sticker`.
-- `logo` is a key from `LOGOS`. Each logo has a version for dark and light garments, and a `back` print for the back neck.
-- `collection` is `raccoon` (current) or `archive` (OG).
+- `type` is one of `tee`, `longsleeve`, `hoodie`, `zip`, `crew`, `sweater`, `coach`, `varsity`, `bomber`, `cap`, `beanie`, `tote`, `sticker`.
+- `prints` lists what goes where. Places: `chest`, `leftChest`, `rightChest`, `sleeve` on the front; `back`, `backNeck` on the back. Options: `scale` (0 to 1), `opacity` (for tonal prints), `wide` (use the wider chest box).
+- `logo` keys come from `LOGOS`. Each has a version for dark and light garments; the raccoon and lockup also have one-colour versions used on red garments.
+- `cat` is the shop filter: `hoodies`, `sweaters`, `jackets`, `tees`, `accessories`. `collection` is `raccoon` (current) or `archive` (OG).
 - `stage` puts the product on the drop stage with that label. Leave it out to keep it off the stage.
-- Colours come from `COLOURS`. Add one there and use its key.
+- Colours come from `COLOURS`. Add one there and use its key. Set `mono: true` on a colour that should get one-colour prints.
 
 ## Taking payment
 

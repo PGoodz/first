@@ -41,6 +41,8 @@ assets/instagram-qr.png
 | `box-logo.png` | White stacked wordmark on a red box. Box logo hoodie. |
 | `raccoon-lockup-white.png` / `raccoon-lockup-black.png` | One-colour lockups. |
 | `sg-entertainment-white.png` | The original 2012 Entertainment logo with the EQ bars. OG designs only. |
+| `tns-white.png` / `tns-black.png` / `tns-red.png` | #TEAMNOSLEEP wordmark, one line. Sleeve prints. |
+| `tns-stack-white.png` / `tns-stack-black.png` | #TEAM over NO SLEEP, for chest prints. |
 | `sg-2017-stacked-white.png` / `-black.png` | The 2017 stacked wordmark. OG designs. |
 | `sg-2024-white.png` / `sg-2024-black.png` | The long one-line 2024 wordmark. Used only for sleeve prints. |
 

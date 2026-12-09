@@ -24,6 +24,8 @@ const LOGOS = {
   box:      { light: L + "box-logo.png",                 dark: L + "box-logo.png",                 label: "Box logo" },
   eq:       { light: L + "sg-entertainment-white.png",   dark: L + "sg-entertainment-white.png",   label: "Entertainment EQ (2012)" },
   og17:     { light: L + "sg-2017-stacked-white.png",    dark: L + "sg-2017-stacked-black.png",    label: "Stacked (2017)" },
+  tns:      { light: L + "tns-white.png",                dark: L + "tns-black.png",                label: "#TeamNoSleep", wide: true },
+  tnsStack: { light: L + "tns-stack-white.png",          dark: L + "tns-stack-black.png",          label: "#TeamNoSleep, stacked", wide: true },
 };
 
 const COLOURS = {
@@ -53,6 +55,10 @@ const PRODUCTS = [
     prints: { front: [P("chest", "lockup")], back: [P("backNeck", "raccoonMono")] },
     placement: "Chest lockup · raccoon at the back neck",
     desc: "The flyer logo, front and centre on 400 gsm fleece. Kangaroo pocket, ribbed cuffs and hem." },
+  { id: "tns-hoodie", name: "Team No Sleep Hoodie", cat: "hoodies", collection: "raccoon", type: "hoodie", price: 95, colours: ["black", "grey", "navy"], sizes: APPAREL, badge: "New", stage: "No Sleep",
+    prints: { front: [P("leftChest", "raccoon"), P("sleeve", "tns")], back: [P("back", "lockup")] },
+    placement: "Left chest raccoon · #TEAMNOSLEEP down the sleeve · lockup across the back",
+    desc: "The late-night hoodie. #TEAMNOSLEEP runs down the left sleeve, raccoon on the chest, full lockup across the back. 400 gsm fleece." },
   { id: "box-hoodie", name: "Box Logo Hoodie", cat: "hoodies", collection: "raccoon", type: "hoodie", price: 90, colours: ["black", "grey", "sand", "navy"], sizes: APPAREL,
     prints: { front: [P("chest", "box", { scale: 0.62 })], back: [P("backNeck", "raccoonMono")] },
     placement: "Red box logo, centre chest · raccoon at the back neck",
@@ -95,6 +101,10 @@ const PRODUCTS = [
     prints: { front: [P("chest", "raccoon")], back: [P("backNeck", "raccoonMono")] },
     placement: "Raccoon 10 in on the chest · small at the back neck",
     desc: "Heavyweight 220 gsm cotton, boxy cut. The red raccoon, big on the chest." },
+  { id: "tns-tee", name: "Team No Sleep Tee", cat: "tees", collection: "raccoon", type: "tee", price: 42, colours: ["black", "white", "red"], sizes: APPAREL, badge: "New",
+    prints: { front: [P("chest", "tnsStack", { wide: true })], back: [P("backNeck", "raccoonMono")] },
+    placement: "#TEAMNOSLEEP stacked across the chest · raccoon at the back neck",
+    desc: "For the ones still up at 4am. #TEAMNOSLEEP stacked big across the chest on heavyweight 220 gsm cotton. Raccoon at the back neck." },
   { id: "lockup-tee", name: "Lockup Tee", cat: "tees", collection: "raccoon", type: "tee", price: 42, colours: ["black", "white", "forest"], sizes: APPAREL,
     prints: { front: [P("chest", "lockup")], back: [P("backNeck", "raccoonMono")] },
     placement: "Flyer lockup on the chest",

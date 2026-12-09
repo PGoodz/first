@@ -140,8 +140,21 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
   }
   function ringXZ(r, th) { const c = Math.cos(th), s = Math.sin(th); return [r.a * Math.sign(c) * Math.pow(Math.abs(c), 2 / r.e), r.b * Math.sign(s) * Math.pow(Math.abs(s), 2 / r.e)]; }
   function perimeter(r) { let L = 0, p = ringXZ(r, 0); for (let i = 1; i <= 128; i++) { const q = ringXZ(r, i / 128 * TAU); L += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } return L; }
-  /* front of the garment is at u = 0.25, back at u = 0.75, side seams at u = 0 / 0.5 */
+  /* front of the garment is at u = 0.25, back at u = 0.75, side seams at u = 0 / 0.5.
+     u runs by arc length around the ring (not by angle), so prints keep their real width on flat chests. */
   const thetaOf = u => Math.PI - TAU * u;
+  function ringAtU(r) {
+    const N = 256, pts = new Array(N + 1), cum = new Float32Array(N + 1);
+    pts[0] = ringXZ(r, thetaOf(0));
+    for (let i = 1; i <= N; i++) { pts[i] = ringXZ(r, thetaOf(i / N)); cum[i] = cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); }
+    const L = cum[N];
+    return u => {
+      const target = Math.min(1, Math.max(0, u)) * L; let lo = 0, hi = N;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (cum[mid] <= target) lo = mid; else hi = mid; }
+      const seg = cum[hi] - cum[lo] || 1, t = (target - cum[lo]) / seg;
+      return [pts[lo][0] + (pts[hi][0] - pts[lo][0]) * t, pts[lo][1] + (pts[hi][1] - pts[lo][1]) * t];
+    };
+  }
   function zFront(prof, y, x) { const r = profileAt(prof, y); const t = Math.min(1, Math.abs(x / r.a)); return r.b * Math.pow(1 - Math.pow(t, r.e), 1 / r.e); }
 
   function gridGeo(pos, uv, rows, cols, closedU) {
@@ -168,10 +181,10 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
   function surface({ prof, y0, y1, rows = 36, cols = 96, uRange = null, off = 0, vLocal = false, vScale = 1 }) {
     const pos = [], uv = [], closed = !uRange;
     for (let i = 0; i <= rows; i++) {
-      const t = i / rows, y = y0 + (y1 - y0) * t, r = profileAt(prof, y);
+      const t = i / rows, y = y0 + (y1 - y0) * t, r = profileAt(prof, y), at = ringAtU(r);
       const [ua, ub] = closed ? [0, 1] : (typeof uRange === "function" ? uRange(t) : uRange);
       for (let j = 0; j <= cols; j++) {
-        const u = ua + (ub - ua) * j / cols; let [x, z] = ringXZ(r, thetaOf(u));
+        const u = ua + (ub - ua) * j / cols; let [x, z] = at(u);
         if (off) { let nx = x / (r.a * r.a), nz = z / (r.b * r.b); const l = Math.hypot(nx, nz) || 1; x += nx / l * off; z += nz / l * off; }
         pos.push(x, y, z); uv.push(u, vLocal ? t : y / vScale);
       }
@@ -183,7 +196,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
     /* pts: array of {y,u}; strip between offset and non-offset points */
     const pos = [], uv = [];
     for (let k = 0; k < 2; k++) for (let i = 0; i < pts.length; i++) {
-      const { y, u } = pts[i], r = profileAt(prof, y); let [x, z] = ringXZ(r, thetaOf(u));
+      const { y, u } = pts[i], r = profileAt(prof, y); let [x, z] = ringAtU(r)(u);
       if (k === 1) { let nx = x / (r.a * r.a), nz = z / (r.b * r.b); const l = Math.hypot(nx, nz) || 1; x += nx / l * off; z += nz / l * off; }
       pos.push(x, y, z); uv.push(i / (pts.length - 1), k);
     }
@@ -244,11 +257,11 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
   function placesFor(type, T) {
     const hood = !!T.hood;
     return {
-      chest:      { u: 0.25, x: 0, y: hood ? 41 : 43, w: 28, h: hood ? 22 : 27, wide: 32 },
-      wide:       { u: 0.25, x: 0, y: hood ? 41 : 43, w: 32, h: 16, wide: 32 },
+      chest:      { u: 0.25, x: 0, y: hood ? 41 : 43, w: 30, h: hood ? 24 : 28, wide: 34 },
+      wide:       { u: 0.25, x: 0, y: hood ? 41 : 43, w: 34, h: 16, wide: 34 },
       leftChest:  { u: 0.25, x: 9.5, y: 47, w: 9.5, h: 9.5 },
       rightChest: { u: 0.25, x: -9.5, y: 47, w: 9.5, h: 9.5 },
-      back:       { u: 0.75, x: 0, y: hood ? 31 : 38, w: 32, h: hood ? 28 : 32, wide: 36 },
+      back:       { u: 0.75, x: 0, y: hood ? 31 : 38, w: 34, h: hood ? 30 : 34, wide: 38 },
       backNeck:   { u: 0.75, x: 0, y: hood ? 45 : 55, w: 7, h: 7 },
     };
   }

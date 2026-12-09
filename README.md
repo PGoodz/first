@@ -33,7 +33,7 @@ assets/instagram-qr.png
 | `raccoon-red.png` | The red textured raccoon head, transparent background. Hero, cards, favicon. |
 | `raccoon.png` / `raccoon-black.png` | Solid white and black heads for one-colour printing and back-neck prints. |
 | `raccoon.svg` | Vector trace of the head. Send this to a printer. |
-| `sg-stacked-white.png` / `sg-stacked-black.png` | The current logo: the 2024 angular wordmark cut and stacked, STRAIGHT over GOODZ. |
+| `sg-stacked-white.png` / `sg-stacked-black.png` | The official stacked logo, STRAIGHT over GOODZ, cut to transparent from the supplied artwork. |
 | `sg-stacked.svg` | Vector of the stacked wordmark. Inlined in the hero. |
 | `raccoon-lockup-red-white.png` / `raccoon-lockup-red-black.png` | Red head over the stacked wordmark, matching the flyer. For dark and light garments. |
 | `box-logo.png` | White stacked wordmark on a red box. Box logo hoodie. |

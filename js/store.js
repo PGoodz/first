@@ -22,7 +22,7 @@ const LOGOS = {
   stacked:  { light: L + "sg-stacked-white.png",         dark: L + "sg-stacked-black.png",         label: "Stacked wordmark", wide: true },
   sleeve:   { light: L + "sg-2024-white.png",            dark: L + "sg-2024-black.png",            label: "Sleeve wordmark" },
   box:      { light: L + "box-logo.png",                 dark: L + "box-logo.png",                 label: "Box logo" },
-  eq:       { light: L + "sg-entertainment-white.png",   dark: L + "sg-entertainment-white.png",   label: "Entertainment EQ (2017)" },
+  eq:       { light: L + "sg-entertainment-white.png",   dark: L + "sg-entertainment-white.png",   label: "Entertainment EQ (2012)" },
   og17:     { light: L + "sg-2017-stacked-white.png",    dark: L + "sg-2017-stacked-black.png",    label: "Stacked (2017)" },
 };
 
@@ -116,7 +116,7 @@ const PRODUCTS = [
   { id: "og-eq-tee", name: "OG Entertainment Tee", cat: "tees", collection: "archive", type: "tee", price: 38, colours: ["black"], sizes: APPAREL, badge: "OG",
     prints: { front: [P("chest", "eq")], back: [P("backNeck", "raccoonMono")] },
     placement: "Original EQ logo on the chest",
-    desc: "The original Straight Goodz Entertainment mark with the equalizer bars. Black only. Printed big." },
+    desc: "The original 2012 Straight Goodz Entertainment mark with the equalizer bars. Black only. Printed big." },
   { id: "og-eq-hoodie", name: "OG Entertainment Hoodie", cat: "hoodies", collection: "archive", type: "hoodie", price: 90, colours: ["black"], sizes: APPAREL, badge: "OG",
     prints: { front: [P("chest", "eq")], back: [P("backNeck", "stacked")] },
     placement: "EQ logo on the chest · stacked wordmark at the back neck",
@@ -287,6 +287,14 @@ function initLookbook() {
   if (window.observeReveals) observeReveals(wrap);
 }
 
+/* ---------- OG section ---------- */
+function initOg() {
+  const el = $("#ogModel"); if (!el) return;
+  const p = byId("og-eq-hoodie") || byId("og-eq-tee"); if (!p) return;
+  el.addEventListener("click", e => { if (!el.dataset.dragged) openProduct(p.id); });
+  new Garment(el, Object.assign(garmentOpts(p, p.colours[0]), { mode: "drag", idle: true }));
+}
+
 /* ---------- quick view ---------- */
 const modal = $("#productModal");
 let pm = { id: null, colour: null, size: null, garment: null };
@@ -407,6 +415,7 @@ function boot() {
   loadCart();
   initStage();
   initLookbook();
+  initOg();
   renderGrid();
   renderCart();
 

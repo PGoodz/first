@@ -140,7 +140,7 @@ section{position:relative}
 .specs b{color:var(--ink);font-family:var(--head);font-size:17px;letter-spacing:.04em;margin-right:6px;text-transform:uppercase}
 
 /* ---------- 3D garment ---------- */
-.g3d{position:relative;width:100%;aspect-ratio:1;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.g3d{position:relative;width:100%;aspect-ratio:10/13;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .g3d.is-drag{cursor:grabbing}
 .g3d--xl{max-width:640px}
 .g3d--lg{max-width:520px}

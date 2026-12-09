@@ -5,7 +5,7 @@ A self-hosted storefront for Straight Goodz. No Shopify, no platform fees, no bu
 ## What's in it
 
 - **Hero** with the red raccoon, pointer parallax, and the stacked wordmark drawn on behind it.
-- **The drop stage**: an interactive vector garment you drag to spin, flip for the back print, and recolour. Six garments on the stage, plus every product card, the lookbook tiles and the quick-view modal use the same engine.
+- **The drop stage**: an interactive vector garment, worn on a dark mannequin figure, that you drag to spin, flip for the back print, and recolour. Six garments on the stage, plus every product card, the lookbook tiles and the quick-view modal use the same engine.
 - **Garments**: tee, longsleeve, pullover hoodie, zip hoodie, crewneck, knit sweater, coach jacket, varsity jacket, bomber, cap, beanie, tote and sticker. Each has a front and back with real print placements: chest, left chest, back, back neck and sleeve.
 - **Lookbook**: three editorial tiles with garments on coloured backgrounds. Edit `LOOKBOOK` in `js/store.js`.
 - **Scroll motion**: progress bar, parallax layers, staggered reveals, velocity-aware marquees, and a sticky "Lineage" section that steps through the logos as you scroll.
@@ -18,7 +18,7 @@ Everything respects `prefers-reduced-motion`.
 ```
 index.html            page structure
 css/store.css         styles
-js/garment.js         3D garment engine (SVG faces, spring physics, drag + hover tilt)
+js/garment.js         3D garment engine (SVG faces on a mannequin body, spring physics, drag + hover tilt)
 js/motion.js          scroll-driven motion (parallax, reveals, marquee, lineage, cursor)
 js/store.js           CONFIG, LOGOS, COLOURS, PRODUCTS, stage, modal, cart, checkout
 assets/logos/         logo files (see below)
@@ -38,7 +38,7 @@ assets/instagram-qr.png
 | `raccoon-lockup-red-white.png` / `raccoon-lockup-red-black.png` | Red head over the stacked wordmark, matching the flyer. For dark and light garments. |
 | `box-logo.png` | White stacked wordmark on a red box. Box logo hoodie. |
 | `raccoon-lockup-white.png` / `raccoon-lockup-black.png` | One-colour lockups. |
-| `sg-entertainment-white.png` | The original 2017 Entertainment logo with the EQ bars. OG designs only. |
+| `sg-entertainment-white.png` | The original 2012 Entertainment logo with the EQ bars. OG designs only. |
 | `sg-2017-stacked-white.png` / `-black.png` | The 2017 stacked wordmark. OG designs. |
 | `sg-2024-white.png` / `sg-2024-black.png` | The long one-line 2024 wordmark. Used only for sleeve prints. |
 

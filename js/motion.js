@@ -21,7 +21,7 @@
   const par = $$("[data-parallax]").map(el => ({ el, k: parseFloat(el.dataset.parallax) || 0, sec: el.closest("section, header, footer") || el }));
   const lineage = $("#lineage"), linBar = $("#lineageBar"), linYear = $("#lineageYear");
   const linSteps = $$("#lineageSteps li"), linFigs = $$("#lineageStack .lin");
-  const YEARS = ["2017", "2017", "2024", "2026"];
+  const YEARS = ["2012", "2017", "2024", "2026"];
   let linIdx = -1;
 
   let y = window.scrollY, lastY = y, vel = 0, ticking = false, docH = 1, vh = innerHeight;

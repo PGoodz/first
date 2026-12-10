@@ -238,8 +238,23 @@ function orderText() {
   return `STRAIGHT GOODZ ORDER\n${lines.join("\n")}\nSubtotal: ${money(subtotal())}\n\nName:\nShipping address:\nEmail:`;
 }
 
-function checkout() {
+async function checkout() {
   if (!cart.length) return;
+  if (CONFIG.checkoutApi) {
+    const btn = $("#checkoutBtn"); btn.disabled = true; btn.textContent = "Opening secure checkout…";
+    try {
+      const r = await fetch(CONFIG.checkoutApi.replace(/\/$/, "") + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: cart.map(l => ({ id: l.id, colour: l.colour, size: l.size, qty: l.qty })) }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.url) throw new Error(j.error || "Checkout is unavailable right now");
+      sessionStorage.setItem("sg-pending-order", "1");
+      window.location.href = j.url;
+    } catch (e) {
+      toast(e.message || "Checkout failed. Try again in a moment.");
+      btn.disabled = false; btn.textContent = "Checkout";
+    }
+    return;
+  }
   if (CONFIG.checkoutUrl) { window.location.href = CONFIG.checkoutUrl; return; }
   const fb = $("#checkoutFallback");
   const links = cart.map(l => byId(l.id).paymentLink).filter(Boolean);
@@ -281,6 +296,13 @@ function applyCopy() {
 }
 
 /* ---------- boot ---------- */
+function afterPayment() {
+  if (new URLSearchParams(location.search).get("paid") !== "1") return;
+  cart = []; saveCart(); renderCart();
+  history.replaceState(null, "", location.pathname);
+  setTimeout(() => toast("Paid. Thank you. Your order is being made and you will get an email when it ships."), 600);
+}
+
 async function boot() {
   $("#year").textContent = new Date().getFullYear();
   try {
@@ -292,6 +314,7 @@ async function boot() {
     return;
   }
   applyCopy();
+  afterPayment();
   loadCart();
   initStage();
   initLookbook();

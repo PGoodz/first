@@ -48,7 +48,8 @@ BLANKS = {
                     "views": {"front": "front", "back": "back", "side": "sleeve_left"},
                     "base": {"Sport Grey": "#adadab"}},
     "tee":         {"pid": 1636, "name": "Shaka Wear max heavyweight tee", "label": "Tee",
-                    "views": {"front": "front", "back": "back"}},
+                    "views": {"front": "front", "back": "back", "side": "sleeve_left"},
+                    "flat_views": ["side"]},   # Printful's sleeve template for this tee is a flat print area, not a garment photo: print it, don't show it
     "longsleeve":  {"pid": 356,  "name": "Bella + Canvas 3501 long sleeve", "label": "Longsleeve",
                     "views": {"front": "front", "back": "back", "side": "sleeve_left"},
                     "base": {"Athletic Heather": "#a7a7a5"}},
@@ -373,7 +374,8 @@ def product_views(spec):
     blank = BLANKS[spec["blank"]]
     if spec["blank"] == "sticker": return ["front"]
     pr = spec.get("prints", {})
-    return [v for v in blank["views"] if v in ("front", "back") or pr.get(v)]
+    flat = set(blank.get("flat_views", []))
+    return [v for v in blank["views"] if v not in flat and (v in ("front", "back") or pr.get(v))]
 
 def main(only=None):
     os.makedirs(OUT, exist_ok=True); os.makedirs(CACHE, exist_ok=True)

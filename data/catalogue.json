@@ -7,7 +7,10 @@
     "instagram": "https://www.instagram.com/straightgoodz",
     "shippingNote": "Free shipping in Canada over $120",
     "productionNote": "Printed to order in Toronto, ships in 5 to 7 days",
-    "exchangeNote": "Exchanges within 30 days"
+    "exchangeNote": "Exchanges within 30 days",
+    "checkoutApi": "",
+    "shippingFlat": 12,
+    "freeShippingOver": 120
   },
   "copy": {
     "heroKicker": "Raccoon drop · Winter 26 · Toronto",
@@ -671,6 +674,51 @@
             "w": 7,
             "x": 0.5,
             "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "rac-big-tee",
+      "name": "Big Raccoon Tee",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "tee",
+      "price": 44,
+      "colours": [
+        "black",
+        "white",
+        "grey"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "",
+      "placement": "Big raccoon on the chest · small raccoon at the back neck · stacked wordmark on the left sleeve",
+      "desc": "The raccoon, big. 28 cm red head across the chest, small raccoon at the back neck, stacked Straight Goodz on the left sleeve. 7.5 oz max heavyweight cotton.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 28,
+            "x": 0.5,
+            "y": 4
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1
+          }
+        ],
+        "side": [
+          {
+            "logo": "stacked",
+            "w": 7,
+            "x": 0.5,
+            "y": null
           }
         ]
       }

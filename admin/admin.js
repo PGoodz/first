@@ -534,7 +534,10 @@ function renderSite() {
     <h2>Checkout</h2>
     <div class="card"><div class="fields">
       ${f("Currency (ISO code)", "s", "currency", "input", 'maxlength="3"')}
-      ${f("Checkout page URL (Square Online or Stripe). If set, the cart's checkout button goes here.", "s", "checkoutUrl", "input", 'placeholder="https://"')}
+      ${f("Checkout worker URL (Square checkout + Printful orders, see worker/README.md). If set, the cart checks out through Square.", "s", "checkoutApi", "input", 'placeholder="https://straightgoodz-checkout.<you>.workers.dev"')}
+      ${f("Flat shipping charge at checkout", "s", "shippingFlat", "input", 'type="number" min="0" step="0.5"')}
+      ${f("Free shipping when the subtotal reaches", "s", "freeShippingOver", "input", 'type="number" min="0" step="1"')}
+      ${f("Checkout page URL (used only when there is no worker URL). If set, the cart's checkout button goes here.", "s", "checkoutUrl", "input", 'placeholder="https://"')}
       ${f("Order contact, used when there is no checkout URL or payment links (email or @handle)", "s", "orderContact")}
       ${f("Shipping note", "s", "shippingNote")}
       ${f("Production note", "s", "productionNote")}

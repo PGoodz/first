@@ -30,6 +30,7 @@ assets/blanks/        generated unprinted blank photos, used by the admin's prin
 assets/logos/         logo files
 tools/mockups.py      the photo generator (see "Product photos")
 tools/printful_sync.py   pushes the catalogue into a Printful store (see "Fulfilment with Printful")
+worker/               Cloudflare Worker: Square checkout + automatic Printful orders (see worker/README.md)
 .github/workflows/build.yml   regenerates photos and deploys on every push to main
 ```
 
@@ -77,11 +78,11 @@ Commit the file to `main` and the workflow does the rest. To preview locally, ru
 
 ## Taking payment
 
-Set one of these in `CONFIG` at the top of `js/store.js`:
+Three modes, in order of preference. All are set in the admin page under Site & checkout.
 
-1. **One checkout page.** Put a Square Online or Stripe checkout URL in `checkoutUrl`. The cart button sends shoppers there.
-2. **Payment links per product.** Fill `paymentLink` on each product with a Square or Stripe payment link. Checkout lists one link per cart line.
-3. **Nothing.** Shoppers copy their order as text and send it to `orderContact`. You reply with a payment link.
+1. **Square checkout with automatic Printful orders** (the launch setup). Deploy the small worker in `worker/` (see `worker/README.md`) and put its URL in "Checkout worker URL". The cart checks out on Square's hosted page, and each paid order is created in Printful by itself.
+2. **A single checkout page URL** (Square Online, Stripe or anything else). The cart's Checkout button goes there.
+3. **Nothing configured**: shoppers copy their order text and send it to the order contact.
 
 ## Fulfilment with Printful
 

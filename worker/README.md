@@ -1,0 +1,39 @@
+# Checkout worker
+
+A small Cloudflare Worker that gives the static site a real checkout and hands paid orders to Printful.
+
+```
+browser cart  --POST /checkout-->  worker  --creates payment link-->  Square
+buyer pays on Square's hosted page, lands back on the site with ?paid=1
+Square  --payment.updated webhook-->  worker  --reads the order, creates order-->  Printful
+```
+
+- Prices, colours and sizes are checked against the live `data/catalogue.json`; the browser only sends ids and quantities.
+- Shipping is a flat charge below the free-shipping threshold (both in the catalogue settings, editable in the admin). Square collects the address and tax.
+- Each Square line item carries the Printful external variant id (`product--colour--size`), the same id `tools/printful_sync.py` gives the variants, so the Printful order maps exactly.
+- Webhooks are verified with Square's HMAC signature. Printful orders are keyed by the Square order id, so a retried webhook never creates a duplicate.
+- Orders are created as Printful drafts by default. Flip `PRINTFUL_AUTO_CONFIRM` to `"1"` to send them to production automatically.
+
+## Set up (once)
+
+On Windows, from this folder: `powershell -ExecutionPolicy Bypass -File setup.ps1`. It walks through Cloudflare login, deploy, Square keys and webhook, and Printful keys. On Mac or Linux the same steps by hand:
+
+```
+npx wrangler login
+npx wrangler deploy                                   # prints https://straightgoodz-checkout.<you>.workers.dev
+npx wrangler secret put SQUARE_ACCESS_TOKEN           # Square Developer dashboard > app > Credentials > Production
+npx wrangler secret put SQUARE_LOCATION_ID            # Square dashboard > Account > Locations
+npx wrangler secret put SQUARE_WEBHOOK_SIGNATURE_KEY  # after registering the webhook below
+npx wrangler secret put PRINTFUL_TOKEN
+npx wrangler secret put PRINTFUL_STORE_ID             # the Manual order / API store
+```
+
+Register the webhook in Square Developer dashboard > Webhooks > Subscriptions: URL `https://<worker>/webhooks/square`, events `payment.updated` and `payment.created`, API version `2025-04-16`. Copy its signature key into the secret above.
+
+Then put the worker URL in the admin page (Site & checkout > Checkout worker URL) and publish. `wrangler.toml` holds the non-secret settings: the site URL, allowed origins, Square environment.
+
+## Test
+
+`node worker/test/run.mjs` runs the worker against fake Square and Printful servers: checkout pricing, cart validation, CORS, webhook signature, Printful order creation and idempotency.
+
+For a live test without charging a card, set `SQUARE_ENV = "sandbox"` in `wrangler.toml` and use a sandbox access token and location; Square's sandbox checkout accepts test card 4111 1111 1111 1111.

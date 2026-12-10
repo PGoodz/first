@@ -502,5 +502,26 @@ const MOCKUPS = {
     "back": "assets/mockups/lfdg-tee/red-back"
    }
   }
+ },
+ "rac-big-tee": {
+  "blank": "Shaka Wear max heavyweight tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/rac-big-tee/black-front",
+    "back": "assets/mockups/rac-big-tee/black-back"
+   },
+   "white": {
+    "front": "assets/mockups/rac-big-tee/white-front",
+    "back": "assets/mockups/rac-big-tee/white-back"
+   },
+   "grey": {
+    "front": "assets/mockups/rac-big-tee/grey-front",
+    "back": "assets/mockups/rac-big-tee/grey-back"
+   }
+  }
  }
 };

@@ -20,50 +20,59 @@ Everything respects `prefers-reduced-motion`.
 index.html            page structure
 css/store.css         styles
 js/motion.js          scroll-driven motion (parallax, reveals, marquee, lineage, cursor)
-js/store.js           CONFIG, COLOURS, PRODUCTS, LOOKBOOK, stage, modal, cart, checkout
+js/store.js           stage, lookbook, catalogue, cart, checkout (reads data/catalogue.json)
 js/mockups.js         generated manifest: which photos exist for each product and colour
+data/catalogue.json   THE CONTENT: products, prints, colours, logos, lookbook, copy, checkout settings
+data/blanks.json      generated: print areas and available colours of each blank, for the admin
+admin/                the admin page (see below)
 assets/mockups/       generated product photos, one folder per product
-assets/logos/         logo files (see below)
-assets/instagram-qr.png
+assets/blanks/        generated unprinted blank photos, used by the admin's print editor
+assets/logos/         logo files
 tools/mockups.py      the photo generator (see "Product photos")
-.github/workflows/pages.yml   GitHub Pages deploy
+.github/workflows/build.yml   regenerates photos and deploys on every push to main
 ```
 
-## Logos
+## The admin page
 
-| File | What it is |
-| --- | --- |
-| `raccoon-red.png` | The red textured raccoon head, transparent background. Hero, cards, favicon. |
-| `raccoon.png` / `raccoon-black.png` | Solid white and black heads for one-colour printing and back-neck prints. |
-| `raccoon.svg` | Vector trace of the head. Send this to a printer. |
-| `sg-stacked-white.png` / `sg-stacked-black.png` | The official stacked logo, STRAIGHT over GOODZ, cut to transparent from the supplied artwork. |
-| `sg-stacked.svg` | Vector of the stacked wordmark. Inlined in the hero. |
-| `raccoon-lockup-red-white.png` / `raccoon-lockup-red-black.png` | Red head over the stacked wordmark, matching the flyer. For dark and light garments. |
-| `box-logo.png` | White stacked wordmark on a red box. Box logo hoodie. |
-| `raccoon-lockup-white.png` / `raccoon-lockup-black.png` | One-colour lockups. |
-| `sg-entertainment-white.png` | The original 2012 Entertainment logo with the EQ bars. OG designs only. |
-| `tns-white.png` / `tns-black.png` / `tns-red.png` | #TEAMNOSLEEP wordmark, one line. Sleeve prints. |
-| `tns-stack-white.png` / `tns-stack-black.png` | #TEAM over NO SLEEP, for chest prints. |
-| `sg-2017-stacked-white.png` / `-black.png` | The 2017 stacked wordmark. OG designs. |
-| `sg-2024-white.png` / `sg-2024-black.png` | The long one-line 2024 wordmark. Used only for sleeve prints. |
+Open `/admin/` on the live site (or `http://localhost:8080/admin/` on a local preview). It edits `data/catalogue.json` in the browser:
 
-To replace a logo, drop a new file in with the same name. Transparent PNG, at least 2000 px on the long side. Then regenerate the product photos (below).
+- **Products**: add, duplicate, delete, hide, drag to reorder. Name, price, category, blank, colours, sizes, badge, drop-stage label, placement line, description, payment link.
+- **Prints**: drag a logo from the palette onto the real photo of the blank, drag it to move, pull the corner to resize. Front, back and sleeve. Everything is in centimetres and lands exactly where the generator will print it.
+- **Logos**: drop transparent PNGs to add or replace a logo. Each logo has a dark-garment version and a light-garment version, and optional one-colour versions for red garments.
+- **Colours**: swatch, label, ink, and which colour of each blank it maps to.
+- **Lookbook**, **Site & checkout** copy, and **Publish**.
 
-## Editing products
+**Save & publish** writes one commit to GitHub (the catalogue plus any new logo files). The workflow then regenerates every product photo and redeploys the site. Allow a few minutes; the Publish tab links to the progress page.
 
-Open `js/store.js`. Each entry in `PRODUCTS` looks like:
+### One-time setup
 
-```js
-{ id: "bigback-hoodie", name: "Big Back Hoodie", cat: "hoodies", collection: "raccoon", type: "hoodie",
-  price: 95, colours: ["black", "grey", "forest"], sizes: APPAREL, badge: "New",
-  placement: "Left chest raccoon · 14 in lockup across the back",
-  desc: "...", paymentLink: "" }
+1. **Printful token.** On printful.com go to Settings > Stores > API and create a token (it only needs the mockup generator; no store or orders). In the GitHub repository go to Settings > Secrets and variables > Actions and add a secret named `PRINTFUL_TOKEN`.
+2. **GitHub Pages.** Repository Settings > Pages: set the source to **GitHub Actions**. The site deploys from `main` on every push.
+3. **Admin token.** On GitHub go to Settings > Developer settings > Personal access tokens > Fine-grained tokens. Make one for this repository only, with **Contents: read and write**, and an expiry you are happy with. Paste it into the admin's Publish tab. It is stored only in that browser.
+4. **Custom domain.** Repository Settings > Pages > Custom domain: enter `merch.straightgoodz.ca`. At your DNS provider add a CNAME record for `merch` pointing at `<user>.github.io`. Tick "Enforce HTTPS" once the certificate is issued.
+
+Without a GitHub token the admin's Save button downloads `catalogue.json`; commit it (and any new logo files into `assets/logos/`) by hand to publish.
+
+Anyone with the link can open `/admin/`, but nobody can publish without a token, so it is safe to leave it there. The page is marked `noindex`.
+
+## Editing by hand
+
+Everything the admin edits is plain JSON in `data/catalogue.json`. A product looks like:
+
+```json
+{ "id": "bigback-hoodie", "name": "Big Back Hoodie", "cat": "hoodies", "collection": "raccoon", "blank": "hoodie",
+  "price": 95, "colours": ["black", "grey", "forest"], "sizes": "apparel", "badge": "New", "stage": "",
+  "placement": "Left chest raccoon · 14 in lockup across the back", "desc": "...", "paymentLink": "",
+  "prints": { "front": [{ "logo": "raccoon", "w": 9, "x": 0.76, "y": 1.5 }],
+              "back":  [{ "logo": "lockup", "w": 30, "x": 0.5, "y": 7 }] } }
 ```
 
-- The `id` must match a product in `tools/mockups.py`, which is where the blank, the colours and the prints are defined. The site only shows colours that have photos.
-- `cat` is the shop filter: `hoodies`, `sweaters`, `jackets`, `tees`, `accessories`. `collection` is `raccoon` (current) or `archive` (OG).
-- `stage` puts the product on the drop stage with that label. Leave it out to keep it off the stage.
-- Colours come from `COLOURS`. Add one there and use its key. Set `mono: true` on a colour that should get one-colour prints.
+- `blank` is one of the garments in the table below. `colours` must be available on that blank (see `colours` in the file).
+- A print has `logo` (a key from `logos`), `w` width in cm (or height when `fit` is `"h"`), `x` across the print area as a fraction (0.5 = centre, 0.76 = wearer's left chest), `y` cm down from the top of the print area, and optionally `rot` (−90 for down the sleeve), `opacity`, `ink` (`"light"` or `"dark"` to force the art version).
+- `sizes` is `"apparel"`, `"none"`, or a list. `stage` is the tab label on the drop stage; leave it empty to keep the product off the stage. `hidden: true` keeps a product but hides it.
+- `categories`, `collections` and `sizes.apparel` are edited here only.
+
+Commit the file to `main` and the workflow does the rest. To preview locally, run the generator (below) and `python3 -m http.server 8080`.
 
 ## Taking payment
 
@@ -75,11 +84,11 @@ Set one of these in `CONFIG` at the top of `js/store.js`:
 
 ## Going live
 
-The workflow in `.github/workflows/pages.yml` deploys the site on every push to `main`.
+The workflow in `.github/workflows/build.yml` regenerates the photos and deploys the site on every push to `main`.
 
 1. Merge this branch into `main`.
-2. In the repository settings, under Pages, set the source to **GitHub Actions**.
-3. The site appears at `https://<user>.github.io/<repo>/`. For a custom domain, add it in the same Pages settings and point your DNS at GitHub.
+2. Do the one-time setup under "The admin page" above (Printful secret, Pages source, admin token, custom domain).
+3. The site appears at `https://<user>.github.io/<repo>/`, or at the custom domain once DNS resolves.
 
 ## Local preview
 
@@ -91,9 +100,9 @@ Then open http://localhost:8080/.
 
 ## Product photos
 
-Every product photo in `assets/mockups/` is generated by `tools/mockups.py`. It downloads Printful's studio photography of the real blank in each colour (front, back and sleeve views, with the exact print area for each), composites the logo at the size and position given in centimetres, and saves two JPEGs per view: `-m` (1000 px, stage and quick view) and `-s` (520 px, cards). It also writes `js/mockups.js`, the manifest the site reads, and a few transparent cutouts used by the lookbook and the OG section.
+Every product photo in `assets/mockups/` is generated by `tools/mockups.py` from `data/catalogue.json`. It downloads Printful's studio photography of the real blank in each colour (front, back and sleeve views, with the exact print area for each), composites the logo at the size and position given in centimetres, and saves two JPEGs per view: `-m` (1000 px, stage and quick view) and `-s` (520 px, cards). It also writes `js/mockups.js` (the manifest the site reads), transparent cutouts for the lookbook and OG section, and the unprinted blanks plus `data/blanks.json` that the admin's print editor uses.
 
-The site deploys from the committed photos, so nothing needs installing to publish it. To regenerate after changing a logo, a print or a colour:
+The workflow runs it on every push to `main`. To run it yourself:
 
 ```
 pip install pillow numpy
@@ -104,7 +113,7 @@ python3 tools/mockups.py tns-hoodie      # one or more product ids
 
 Downloads are cached in `tools/.cache/` (ignored by git), so later runs are quick.
 
-Inside the script: `BLANKS` names the Printful product for each garment type and maps the store's colour keys to the blank's colour names; `PRODUCTS` lists each product's colours and prints, using `P(placement, logo, width_cm, x, y)`; `LOGO` maps logo keys to files; `CUTOUTS` lists the transparent renders.
+Inside the script, `BLANKS` names the Printful product behind each garment type and which template gives each view. Adding a new kind of garment means adding it there (its Printful product id from the catalogue API), then mapping colours to it on the admin's Colours tab.
 
 | Store type | Blank |
 | --- | --- |

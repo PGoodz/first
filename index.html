@@ -31,7 +31,7 @@
     <a href="#shop">Shop</a>
     <a href="#lineage">Lineage</a>
     <a href="#og">OG</a>
-    <a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" data-ig>Instagram</a>
   </nav>
   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
   <button class="cart-btn" id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">
@@ -53,9 +53,9 @@
     </div>
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="kicker rv" style="--i:0">Raccoon drop · Winter 26 · Toronto</p>
-        <h1 class="hero-title rv" style="--i:1"><span class="line">Live Fast</span><span class="line"><em>Die</em></span><span class="line">Goodz</span></h1>
-        <p class="lede rv" style="--i:2">The raccoon is out. Heavyweight hoodies, crewnecks, windbreakers, varsity jackets, 7.5 oz tees. See every piece front and back, in every colour, before you buy.</p>
+        <p class="kicker rv" style="--i:0" id="heroKicker">Raccoon drop · Winter 26 · Toronto</p>
+        <h1 class="hero-title rv" style="--i:1" id="heroTitle"><span class="line">Live Fast</span><span class="line"><em>Die</em> Goodz</span></h1>
+        <p class="lede rv" style="--i:2" id="heroLede">The raccoon is out. Heavyweight hoodies, crewnecks, windbreakers, varsity jackets, 7.5 oz tees. See every piece front and back, in every colour, before you buy.</p>
         <a class="hero-tag rv" style="--i:4" href="https://www.instagram.com/explore/tags/teamnosleep/" target="_blank" rel="noopener"><i></i>#TeamNoSleep</a>
         <div class="hero-actions rv" style="--i:3">
           <a class="btn btn-primary" href="#stage">See the drop</a>
@@ -119,7 +119,7 @@
   <section class="lookbook" id="lookbook-sec">
     <div class="lookbook-head rv">
       <p class="eyebrow">02 · Lookbook</p>
-      <h2>Winter 26</h2>
+      <h2 id="lookbookTitle">Winter 26</h2>
     </div>
     <div class="looks" id="lookbook"></div>
   </section>
@@ -193,9 +193,9 @@
         <p class="eyebrow">06 · Follow the drop</p>
         <h2>@straightgoodz</h2>
         <p>Drops, shows and the raccoon doing raccoon things. Scan it or tap it.</p>
-        <a class="btn btn-primary" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener">Open Instagram</a>
+        <a class="btn btn-primary" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" data-ig>Open Instagram</a>
       </div>
-      <a class="follow-card rv" style="--i:1" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" aria-label="Straight Goodz on Instagram" data-tilt>
+      <a class="follow-card rv" style="--i:1" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" data-ig aria-label="Straight Goodz on Instagram" data-tilt>
         <img src="assets/instagram-qr.png" alt="Instagram QR code for @straightgoodz" loading="lazy">
       </a>
     </div>
@@ -225,7 +225,7 @@
   <div class="foot-row">
     <img src="assets/logos/sg-stacked-white.png" alt="Straight Goodz" class="foot-logo">
     <nav class="foot-links" aria-label="Footer">
-      <a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener">@straightgoodz</a>
+      <a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" data-ig>@straightgoodz</a>
       <a href="https://www.instagram.com/explore/tags/teamnosleep/" target="_blank" rel="noopener">#TeamNoSleep</a>
       <a href="#shop">Shop</a>
       <a href="#og">OG archive</a>
@@ -266,7 +266,7 @@
         <p class="muted">Boxy, drop-shoulder fit. Measured flat, pit to pit. Size down for a closer fit.</p>
       </div>
       <button class="btn btn-primary btn-wide" id="pmAdd" type="button">Add to cart</button>
-      <ul class="pm-perks"><li>Free shipping in Canada over $120</li><li>Printed to order in Toronto, ships in 5 to 7 days</li><li>Exchanges within 30 days</li></ul>
+      <ul class="pm-perks" id="pmNotes"><li>Free shipping in Canada over $120</li><li>Printed to order in Toronto, ships in 5 to 7 days</li><li>Exchanges within 30 days</li></ul>
     </div>
   </div>
 </div>

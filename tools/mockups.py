@@ -2,18 +2,24 @@
 """
 Straight Goodz mockup generator.
 
-Composites the brand logos onto Printful's studio photographs of the real blank
-garments (front, back and side where the blank has one), colour by colour, and
-writes JPEGs into assets/mockups/ plus js/mockups.js (the manifest the store reads).
+Reads data/catalogue.json (products, colours, logos, prints: edited on the admin page
+or by hand), composites the logos onto Printful's studio photographs of the real blank
+garments colour by colour, and writes:
+
+    assets/mockups/<product>/<colour>-<view>-{m,s}.jpg   product photos (1000 px / 520 px)
+    assets/mockups/<product>/<colour>-<view>-cut.png     transparent cutouts for the lookbook and OG section
+    js/mockups.js                                        the manifest the store reads
+    assets/blanks/<blank>/<colour>-<view>.jpg            unprinted blanks for the admin's print editor
+    data/blanks.json                                     print areas, scale and available colours per blank
 
 Needs a Printful API token (Settings > Stores > API on printful.com):
     PRINTFUL_TOKEN=... python3 tools/mockups.py            # everything
-    PRINTFUL_TOKEN=... python3 tools/mockups.py rac-tee    # one product
+    PRINTFUL_TOKEN=... python3 tools/mockups.py rac-tee    # one product (manifest is merged)
 
 Template images are cached in tools/.cache so re-runs are fast and offline.
-Print placement is specified in centimetres, like the garments: `w` is the print
-width, `y` the distance from the top of the blank's print area, `x` the horizontal
-anchor as a fraction of the print area (0.5 = centre, 0.74 = wearer's left chest).
+Print placement is in centimetres: `w` is the print width (or height when fit is "h"),
+`y` the distance from the top of the blank's print area, `x` the horizontal anchor as a
+fraction of the print area (0.5 = centre, 0.76 = wearer's left chest).
 """
 import json, os, sys, hashlib, io, math, urllib.request
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
@@ -28,126 +34,66 @@ BG = (238, 237, 234)          # studio backdrop behind every garment (#eeedea)
 SIZES = {"m": 1000, "s": 520}  # quick view / stage, cards
 
 # ---------------------------------------------------------------- blanks
-# Printful catalogue product id, which template placement gives each view, and
-# how the store's colour keys map onto the blank's colour names.
+# Printful catalogue product id, which template placement gives each view, per-colour base
+# overrides (Printful's flat colour for some heathers is close to white) and quirks.
+# Which Printful colour each store colour uses is in the catalogue (colours.<key>.blanks).
 BLANKS = {
-    "hoodie":      {"pid": 892,  "name": "Bella + Canvas 4719 heavyweight hoodie",
+    "hoodie":      {"pid": 892,  "name": "Bella + Canvas 4719 heavyweight hoodie", "label": "Pullover hoodie",
                     "views": {"front": "front", "back": "back", "side": "sleeve_left"},
-                    "base": {"grey": "#a7a7a5"},
-                    "colours": {"black": "Black", "grey": "Athletic Heather", "forest": "Forest", "navy": "Navy", "sand": "Dust", "white": "White"}},
-    "crew":        {"pid": 897,  "name": "Bella + Canvas 4711 heavyweight crewneck",
+                    "base": {"Athletic Heather": "#a7a7a5"}},
+    "crew":        {"pid": 897,  "name": "Bella + Canvas 4711 heavyweight crewneck", "label": "Crewneck",
                     "views": {"front": "front", "back": "back", "side": "sleeve_left"},
-                    "base": {"grey": "#a7a7a5"},
-                    "colours": {"black": "Black", "grey": "Athletic Heather", "forest": "Forest", "navy": "Navy", "sand": "Dust", "white": "White"}},
-    "zip":         {"pid": 692,  "name": "Gildan 18600 heavy blend zip hoodie",
+                    "base": {"Athletic Heather": "#a7a7a5"}},
+    "zip":         {"pid": 692,  "name": "Gildan 18600 heavy blend zip hoodie", "label": "Zip hoodie",
                     "views": {"front": "front", "back": "back", "side": "sleeve_left"},
-                    "base": {"grey": "#adadab"},
-                    "colours": {"black": "Black", "grey": "Sport Grey", "navy": "Navy", "forest": "Forest Green", "red": "Red", "white": "White"}},
-    "tee":         {"pid": 1636, "name": "Shaka Wear max heavyweight tee",
+                    "base": {"Sport Grey": "#adadab"}},
+    "tee":         {"pid": 1636, "name": "Shaka Wear max heavyweight tee", "label": "Tee",
+                    "views": {"front": "front", "back": "back"}},
+    "longsleeve":  {"pid": 356,  "name": "Bella + Canvas 3501 long sleeve", "label": "Longsleeve",
+                    "views": {"front": "front", "back": "back", "side": "sleeve_left"},
+                    "base": {"Athletic Heather": "#a7a7a5"}},
+    "windbreaker": {"pid": 629,  "name": "Independent Trading EXP54LWZ windbreaker", "label": "Windbreaker",
                     "views": {"front": "front", "back": "back"},
-                    "colours": {"black": "Black", "white": "White", "grey": "Heather Grey", "red": "Red", "navy": "Navy", "forest": "Hunter Green", "sand": "Khaki"}},
-    "longsleeve":  {"pid": 356,  "name": "Bella + Canvas 3501 long sleeve",
-                    "views": {"front": "front", "back": "back", "side": "sleeve_left"},
-                    "base": {"grey": "#a7a7a5"},
-                    "colours": {"black": "Black", "white": "White", "grey": "Athletic Heather", "navy": "Navy", "forest": "Military Green", "red": "Red"}},
-    "windbreaker": {"pid": 629,  "name": "Independent Trading EXP54LWZ windbreaker",
-                    "views": {"front": "front", "back": "back"},
-                    "flatten": {"front": ["front"]},   # faint positioning squares baked into the overlay: even them out
-                    "colours": {"black": "Black", "grey": "Graphite", "navy": "Classic Navy", "red": "Maroon"}},
-    "varsity":     {"pid": 1465, "name": "AWDis JH043 letterman jacket",
-                    "views": {"front": "chest_left_dtf", "back": "back_dtf", "side": "long_sleeve_left_dtf"},
-                    "colours": {"black": "Jet Black/Arctic White", "red": "Jet Black/Fire Red", "navy": "Oxford Navy/Arctic White", "grey": "Jet Black/Heather Grey"}},
-    "cap":         {"pid": 206,  "name": "Yupoong 6245CM dad hat",
-                    "views": {"front": "embroidery_front_large", "back": "embroidery_back"},
-                    "colours": {"black": "Black", "sand": "Khaki", "forest": "Spruce", "navy": "Navy", "white": "White", "grey": "Dark Grey"}},
-    "beanie":      {"pid": 266,  "name": "Yupoong 1501KC cuffed beanie",
-                    "views": {"front": "embroidery_front"},
-                    "colours": {"black": "Black", "red": "Red", "grey": "Heather Grey", "navy": "Navy", "forest": "Olive", "white": "White"}},
-    "tote":        {"pid": 641,  "name": "AS Colour 1001 cotton tote",
-                    "views": {"front": "front"},
-                    "colours": {"black": "Black", "sand": "Camel"}},
-    "sticker":     {"pid": None, "views": {"front": None}, "colours": {"white": "White", "black": "Black"}},
+                    "flatten": {"front": ["front"]}},   # positioning windows baked into the front photo: rebuild the fabric under them
+    "varsity":     {"pid": 1465, "name": "AWDis JH043 letterman jacket", "label": "Varsity jacket",
+                    "views": {"front": "chest_left_dtf", "back": "back_dtf", "side": "long_sleeve_left_dtf"}},
+    "cap":         {"pid": 206,  "name": "Yupoong 6245CM dad hat", "label": "Dad cap",
+                    "views": {"front": "embroidery_front_large", "back": "embroidery_back"}},
+    "beanie":      {"pid": 266,  "name": "Yupoong 1501KC cuffed beanie", "label": "Beanie",
+                    "views": {"front": "embroidery_front"}},
+    "tote":        {"pid": 641,  "name": "AS Colour 1001 cotton tote", "label": "Tote bag",
+                    "views": {"front": "front"}},
+    "sticker":     {"pid": None, "name": "Die-cut vinyl", "label": "Sticker", "views": {"front": None}},
 }
 
-# ---------------------------------------------------------------- logos
-# ink "light" = white/red art for dark garments, "dark" = black art for light garments.
-LOGO = {
-    "raccoon":     {"light": "raccoon-red.png",              "dark": "raccoon-red.png",              "mono": {"light": "raccoon.png", "dark": "raccoon-black.png"}},
-    "raccoonMono": {"light": "raccoon.png",                  "dark": "raccoon-black.png"},
-    "lockup":      {"light": "raccoon-lockup-red-white.png", "dark": "raccoon-lockup-red-black.png", "mono": {"light": "raccoon-lockup-white.png", "dark": "raccoon-lockup-black.png"}},
-    "lockupMono":  {"light": "raccoon-lockup-white.png",     "dark": "raccoon-lockup-black.png"},
-    "stacked":     {"light": "sg-stacked-white.png",         "dark": "sg-stacked-black.png"},
-    "sleeve":      {"light": "sg-2024-white.png",            "dark": "sg-2024-black.png"},
-    "box":         {"light": "box-logo.png",                 "dark": "box-logo.png"},
-    "eq":          {"light": "sg-entertainment-white.png",   "dark": "sg-entertainment-white.png"},
-    "og17":        {"light": "sg-2017-stacked-white.png",    "dark": "sg-2017-stacked-black.png"},
-    "tns":         {"light": "tns-white.png",                "dark": "tns-black.png"},
-    "tnsStack":    {"light": "tns-stack-white.png",          "dark": "tns-stack-black.png"},
-}
-INK = {"black": "light", "grey": "dark", "forest": "light", "navy": "light", "red": "light", "white": "dark", "sand": "dark"}
-MONO = {"red"}   # red art would vanish on these colours: use the one-colour version
+# ---------------------------------------------------------------- catalogue
+CATALOGUE = json.load(open(os.path.join(ROOT, "data", "catalogue.json"), encoding="utf-8"))
+COLOURS = CATALOGUE["colours"]
+LOGO = CATALOGUE["logos"]
+PRODUCTS = {p["id"]: p for p in CATALOGUE["products"]}
+INK = {k: v["ink"] for k, v in COLOURS.items()}
+MONO = {k for k, v in COLOURS.items() if v.get("mono")}
 
-# ---------------------------------------------------------------- products
-# view -> list of prints. placement = which Printful print area positions it.
-def P(placement, logo, w, x=0.5, y=None, rot=0, opacity=1.0, fit="w", ink=None):
-    """ink: force "light"/"dark" art, or a {colour: ink} dict, where the print lands on a panel of another colour."""
-    return {"placement": placement, "logo": logo, "w": w, "x": x, "y": y, "rot": rot, "opacity": opacity, "fit": fit, "ink": ink}
+def blank_colour(blank, colour):
+    """The Printful colour name for a store colour on a blank, or None if the blank has no such colour."""
+    return COLOURS.get(colour, {}).get("blanks", {}).get(blank)
 
-PRODUCTS = {
-    # hoodies
-    "bigback-hoodie": {"blank": "hoodie", "colours": ["black", "grey", "forest"],
-        "front": [P("front", "raccoon", 9, x=0.76, y=1.5)], "back": [P("back", "lockup", 30, y=4)]},
-    "lockup-hoodie":  {"blank": "hoodie", "colours": ["black", "white", "navy"],
-        "front": [P("front", "lockup", 24, y=1)], "back": [P("back", "raccoonMono", 7, y=1)]},
-    "tns-hoodie":     {"blank": "hoodie", "colours": ["black", "grey", "navy"],
-        "front": [P("front", "raccoon", 9, x=0.76, y=1.5)], "back": [P("back", "lockup", 30, y=4)], "side": [P("sleeve_left", "tns", 5.5, rot=-90, fit="h", y=4)]},
-    "box-hoodie":     {"blank": "hoodie", "colours": ["black", "grey", "sand", "navy"],
-        "front": [P("front", "box", 13, y=4)], "back": [P("back", "raccoonMono", 7, y=1)]},
-    "zip-hoodie":     {"blank": "zip", "colours": ["black", "grey", "forest"],
-        "front": [P("front", "raccoon", 9, x=0.8, y=1.5)], "back": [P("back", "lockup", 30, y=4)], "side": [P("sleeve_left", "sleeve", 5, rot=-90, fit="h", y=3)]},
-    # sweaters
-    "stacked-crew":   {"blank": "crew", "colours": ["black", "grey", "forest", "sand"],
-        "front": [P("front", "stacked", 29, y=6)], "back": [P("back", "raccoonMono", 7, y=1)], "side": [P("sleeve_left", "sleeve", 5, rot=-90, fit="h", y=3)]},
-    "tonal-crew":     {"blank": "crew", "colours": ["black", "navy"],
-        "front": [P("front", "lockupMono", 24, y=5, opacity=0.3)], "back": [P("back", "raccoonMono", 7, y=1, opacity=0.4)]},
-    # jackets
-    "windbreaker":    {"blank": "windbreaker", "colours": ["black", "grey", "navy"],
-        "front": [P("front", "lockupMono", 9, x=0.78, y=2)], "back": [P("back", "raccoon", 32, y=6)]},
-    "varsity-jacket": {"blank": "varsity", "colours": ["black", "red"],
-        "front": [P("chest_left_dtf", "raccoon", 9, y=1.5)], "back": [P("back_dtf", "lockup", 30, y=5)], "side": [P("long_sleeve_left_dtf", "sleeve", 6, rot=-90, fit="h", y=5, ink={"black": "dark", "red": "light"})]},
-    # tees
-    "rac-tee":        {"blank": "tee", "colours": ["black", "white", "grey"],
-        "front": [P("front", "raccoon", 25, y=4)], "back": [P("back", "raccoonMono", 7, y=1)]},
-    "tns-tee":        {"blank": "tee", "colours": ["black", "white", "red"],
-        "front": [P("front", "tnsStack", 32, y=5)], "back": [P("back", "raccoonMono", 7, y=1)]},
-    "lockup-tee":     {"blank": "tee", "colours": ["black", "white", "forest"],
-        "front": [P("front", "lockup", 26, y=3)], "back": [P("back", "raccoonMono", 7, y=1)]},
-    "bigback-tee":    {"blank": "tee", "colours": ["black", "white", "sand"],
-        "front": [P("front", "raccoon", 9, x=0.76, y=2)], "back": [P("back", "lockup", 34, y=4)]},
-    "stacked-tee":    {"blank": "tee", "colours": ["black", "white", "red"],
-        "front": [P("front", "stacked", 32, y=5)], "back": [P("back", "raccoonMono", 7, y=1)]},
-    "longsleeve":     {"blank": "longsleeve", "colours": ["black", "white"],
-        "front": [P("front", "raccoon", 9, x=0.76, y=2)], "back": [P("back", "lockup", 30, y=4)], "side": [P("sleeve_left", "sleeve", 5, rot=-90, fit="h", y=3)]},
-    # OG archive
-    "og-eq-tee":      {"blank": "tee", "colours": ["black"],
-        "front": [P("front", "eq", 28, y=3)], "back": [P("back", "raccoonMono", 7, y=1)]},
-    "og-eq-hoodie":   {"blank": "hoodie", "colours": ["black"],
-        "front": [P("front", "eq", 24, y=0.5)], "back": [P("back", "stacked", 9, y=1)]},
-    "og-17-tee":      {"blank": "tee", "colours": ["white", "black", "sand"],
-        "front": [P("front", "og17", 24, y=4)], "back": []},
-    # accessories
-    "dad-cap":        {"blank": "cap", "colours": ["black", "sand", "forest"],
-        "front": [P("embroidery_front_large", "raccoon", 6, fit="h", y=0)], "back": []},
-    "beanie":         {"blank": "beanie", "colours": ["black", "red", "grey"],
-        "front": [P("embroidery_front", "stacked", 4, fit="h", y=0.2)]},
-    "tote":           {"blank": "tote", "colours": ["black", "sand"],
-        "front": [P("front", "lockup", 24, y=1)]},
-    "sticker-pack":   {"blank": "sticker", "colours": ["white", "black"], "front": [P(None, "raccoon", 0)]},
-    "og-17-sticker":  {"blank": "sticker", "colours": ["white", "black"], "front": [P(None, "og17", 0)]},
-}
+PRINT_DEFAULTS = {"x": 0.5, "y": None, "rot": 0, "opacity": 1.0, "fit": "w", "ink": None}
+def prints_for(spec, view):
+    """The product's prints for a view, with defaults filled in and the placement resolved from the blank."""
+    blank = BLANKS[spec["blank"]]
+    out = []
+    for pr in spec.get("prints", {}).get(view, []) or []:
+        e = dict(PRINT_DEFAULTS); e.update(pr); e["placement"] = blank["views"][view]; out.append(e)
+    return out
 
-# transparent cutouts (garment only) for the lookbook, stage hero and OG section
-CUTOUTS = [("bigback-hoodie", "black", "back"), ("varsity-jacket", "red", "back"), ("windbreaker", "grey", "back"), ("og-eq-hoodie", "black", "front")]
+# transparent cutouts (garment only): lookbook tiles and the OG section
+def cutouts():
+    c = {(t["id"], t["colour"], t["face"]) for t in CATALOGUE.get("lookbook", [])}
+    og = CATALOGUE.get("copy", {}).get("ogProduct")
+    if og in PRODUCTS: c.add((og, PRODUCTS[og]["colours"][0], "front"))
+    return c
+CUTOUTS = cutouts()
 
 # ---------------------------------------------------------------- helpers
 def api(path):
@@ -169,10 +115,12 @@ def fetch_image(url):
 _logo_cache = {}
 def logo_image(key, colour, ink=None):
     spec = LOGO[key]
-    if colour in MONO and "mono" in spec:
-        spec = spec["mono"]
     if isinstance(ink, dict): ink = ink.get(colour)
-    f = os.path.join(LOGOS, spec[ink or INK[colour]])
+    ink = ink or INK[colour]
+    name = spec.get("light" if ink == "light" else "dark")
+    if colour in MONO and spec.get("monoLight"):
+        name = spec["monoLight"] if ink == "light" else spec.get("monoDark", spec["monoLight"])
+    f = os.path.join(LOGOS, name)
     if f not in _logo_cache:
         im = Image.open(f).convert("RGBA")
         im = im.crop(im.getbbox())
@@ -190,7 +138,8 @@ def blank_data(blank):
 def variant_templates(blank, colour):
     """placement -> template dict for the blank in the store colour."""
     b, tpl, var, pfs, templates = blank_data(blank)
-    name = b["colours"][colour]
+    name = blank_colour(blank, colour)
+    if not name: raise KeyError(f"colour {colour!r} has no Printful colour for blank {blank!r}")
     vid = next(v["id"] for v in var["variants"] if v["color"] == name)
     vm = next(m for m in tpl["variant_mapping"] if m["variant_id"] == vid)
     return {t["placement"]: templates[t["template_id"]] for t in vm["templates"]}, pfs
@@ -257,9 +206,11 @@ def place_print(canvas, pr, t, pfs, scale, colour, overlay_shading):
         layer = shaded_print(canvas, layer, (round(x), round(y), round(x) + logo.width, round(y) + logo.height))
     canvas.alpha_composite(layer)
 
-def compose(pid, colour, view):
-    spec = PRODUCTS[pid]; blank = BLANKS[spec["blank"]]
-    tmap, pfs = variant_templates(spec["blank"], colour)
+def compose(pid, colour, view, blank_only=False):
+    spec = PRODUCTS[pid] if pid else None
+    bkey = spec["blank"] if spec else blank_only
+    blank = BLANKS[bkey]
+    tmap, pfs = variant_templates(bkey, colour)
     t = tmap[blank["views"][view]]
     overlay = fetch_image(t["image_url"])
     W, H = overlay.size; scale = W / t["template_width"]
@@ -271,7 +222,7 @@ def compose(pid, colour, view):
         canvas.alpha_composite(bg)
     elif t.get("background_color"):
         # Printful's flat colour for some heathers is close to white; a blank can override the base per colour
-        canvas = Image.new("RGBA", (W, H), blank.get("base", {}).get(colour, t["background_color"]))
+        canvas = Image.new("RGBA", (W, H), blank.get("base", {}).get(blank_colour(bkey, colour), t["background_color"]))
     # overlay-type template = shading layer over the colour; photo-type = opaque garment photo
     alpha = overlay.split()[3]
     # Printful's rule: a template with a background (texture, colour photo or flat colour) is a shading layer
@@ -339,7 +290,7 @@ def compose(pid, colour, view):
     if not is_shading:
         canvas.alpha_composite(overlay)   # photo first, prints on top
     # 3. prints
-    for pr in spec.get(view, []):
+    for pr in (prints_for(spec, view) if spec else []):
         place_print(canvas, pr, tmap[pr["placement"]], pfs, scale, colour, overlay_shading=is_shading)
     if is_shading:
         canvas.alpha_composite(overlay)
@@ -349,11 +300,15 @@ def compose(pid, colour, view):
     # 4. studio backdrop
     mask = outside_mask(overlay, is_shading)
     out = Image.composite(Image.new("RGB", rgb.size, BG), rgb, mask)
+    if blank_only:
+        t0 = tmap[blank["views"][view]]
+        ax, ay, aw, ah = area_px(t0, scale)
+        return out, {"area": [round(ax), round(ay), round(aw), round(ah)], "ppc": round(px_per_cm(t0, pfs, scale), 3), "size": [W, H]}
     return out, mask
 
 def compose_sticker(pid, colour):
     spec = PRODUCTS[pid]
-    logo = logo_image(spec["front"][0]["logo"], "white" if colour == "white" else "black")
+    logo = logo_image(prints_for(spec, "front")[0]["logo"], "white" if colour == "white" else "black")
     W = 1000; canvas = Image.new("RGB", (W, W), BG)
     border = (255, 255, 255) if colour == "white" else (18, 18, 20)
     n = 3 if "pack" in pid else 1
@@ -380,17 +335,58 @@ def save(img, path, size, q):
     im = img.copy(); im.thumbnail((size, size), Image.LANCZOS)
     im.save(path, "JPEG", quality=q, optimize=True, progressive=True)
 
+def export_blanks():
+    """Unprinted blank photos and print-area geometry for the admin's print editor (data/blanks.json, assets/blanks/)."""
+    out = {}
+    bdir = os.path.join(ROOT, "assets", "blanks")
+    for key, blank in BLANKS.items():
+        if blank["pid"] is None:
+            out[key] = {"name": blank["name"], "label": blank["label"], "views": ["front"], "available": [], "colours": {}}
+            continue
+        var = api(f"/products/{blank['pid']}")["result"]
+        avail = {}
+        for v in var["variants"]:
+            avail.setdefault(v["color"], v.get("color_code") or "#888888")
+        entry = {"name": blank["name"], "label": blank["label"], "views": list(blank["views"]),
+                 "available": [{"name": n, "hex": h} for n, h in avail.items()], "colours": {}}
+        os.makedirs(os.path.join(bdir, key), exist_ok=True)
+        for colour in COLOURS:
+            if not blank_colour(key, colour): continue
+            entry["colours"][colour] = {}
+            for view in blank["views"]:
+                try:
+                    img, geo = compose(None, colour, view, blank_only=key)
+                except Exception as e:
+                    print(f"  ! blank {key} {colour} {view}: {e}"); continue
+                path = os.path.join(bdir, key, f"{colour}-{view}.jpg")
+                save(img, path, 800, 80)
+                k = 800 / max(img.size)
+                entry["colours"][colour][view] = {"src": f"assets/blanks/{key}/{colour}-{view}.jpg",
+                    "area": [round(v * k, 1) for v in geo["area"]], "ppc": round(geo["ppc"] * k, 3),
+                    "size": [round(geo["size"][0] * k), round(geo["size"][1] * k)]}
+                print(f"  blank {key} {colour} {view}")
+        out[key] = entry
+    json.dump(out, open(os.path.join(ROOT, "data", "blanks.json"), "w"), indent=1)
+    print("wrote data/blanks.json")
+
+def product_views(spec):
+    blank = BLANKS[spec["blank"]]
+    if spec["blank"] == "sticker": return ["front"]
+    pr = spec.get("prints", {})
+    return [v for v in blank["views"] if v in ("front", "back") or pr.get(v)]
+
 def main(only=None):
     os.makedirs(OUT, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
     manifest = {}
     for pid, spec in PRODUCTS.items():
         if only and pid not in only: continue
         blank = BLANKS[spec["blank"]]
-        views = [v for v in blank["views"] if v == "front" or spec.get(v) is not None or v == "back"]
-        if spec["blank"] == "sticker": views = ["front"]
-        manifest[pid] = {"blank": blank.get("name", "Die-cut vinyl"), "views": views, "colours": {}}
+        views = product_views(spec)
+        manifest[pid] = {"blank": blank["name"], "views": views, "colours": {}}
         d = os.path.join(OUT, pid); os.makedirs(d, exist_ok=True)
         for colour in spec["colours"]:
+            if spec["blank"] != "sticker" and not blank_colour(spec["blank"], colour):
+                print(f"  ! {pid}: colour {colour} is not available on {spec['blank']}, skipped"); continue
             manifest[pid]["colours"][colour] = {}
             for view in views:
                 base = f"{colour}-{view}"
@@ -407,17 +403,25 @@ def main(only=None):
                     cut.save(os.path.join(d, f"{base}-cut.png"), optimize=True)
                     manifest[pid]["colours"][colour][view + "Cut"] = f"assets/mockups/{pid}/{base}-cut.png"
                 print(f"  {pid} {colour} {view}")
+    head = "/* Generated by tools/mockups.py from data/catalogue.json: do not edit by hand. Paths are stems; add -s.jpg (card) or -m.jpg (large). */\nconst MOCKUPS = "
+    mj = os.path.join(ROOT, "js", "mockups.js")
+    if only and os.path.exists(mj):
+        cur = json.loads(open(mj).read().split("const MOCKUPS = ", 1)[1].rstrip().rstrip(";"))
+        cur.update(manifest); manifest = cur
+    # drop products that are no longer in the catalogue, and their photos
+    for pid in list(manifest):
+        if pid not in PRODUCTS:
+            del manifest[pid]
+            d = os.path.join(OUT, pid)
+            if os.path.isdir(d):
+                for f in os.listdir(d): os.remove(os.path.join(d, f))
+                os.rmdir(d)
+    open(mj, "w").write(head + json.dumps(manifest, indent=1) + ";\n")
+    print("wrote js/mockups.js")
     if not only:
-        js = "/* Generated by tools/mockups.py: do not edit by hand. Paths are stems; add -s.jpg (card) or -m.jpg (large). */\nconst MOCKUPS = " + json.dumps(manifest, indent=1) + ";\n"
-        open(os.path.join(ROOT, "js", "mockups.js"), "w").write(js)
-        print("wrote js/mockups.js")
-    else:
-        # merge into the existing manifest
-        mj = os.path.join(ROOT, "js", "mockups.js")
-        if os.path.exists(mj):
-            cur = json.loads(open(mj).read().split("const MOCKUPS = ", 1)[1].rstrip().rstrip(";"))
-            cur.update(manifest)
-            open(mj, "w").write("/* Generated by tools/mockups.py: do not edit by hand. Paths are stems; add -s.jpg (card) or -m.jpg (large). */\nconst MOCKUPS = " + json.dumps(cur, indent=1) + ";\n")
+        export_blanks()
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or None)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--blanks" in sys.argv: export_blanks()
+    else: main(args or None)

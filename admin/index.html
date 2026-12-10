@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Straight Goodz — Admin</title>
+<link rel="icon" href="../assets/logos/raccoon-red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="top-brand" href="../" title="Open the store"><img src="../assets/logos/raccoon-red.png" alt=""><span>Straight Goodz <b>Admin</b></span></a>
+  <nav class="tabs" id="tabs">
+    <button data-tab="products" class="is-on">Products</button>
+    <button data-tab="logos">Logos</button>
+    <button data-tab="colours">Colours</button>
+    <button data-tab="lookbook">Lookbook</button>
+    <button data-tab="site">Site &amp; checkout</button>
+    <button data-tab="publish">Publish</button>
+  </nav>
+  <div class="top-right">
+    <span class="status" id="status">Loading…</span>
+    <button class="btn btn-primary" id="saveTop" disabled>Save &amp; publish</button>
+  </div>
+</header>
+
+<main class="panels">
+
+  <!-- ===== PRODUCTS ===== -->
+  <section class="panel is-on" data-panel="products">
+    <aside class="list-col">
+      <div class="list-head">
+        <h2>Products <small id="productCount"></small></h2>
+        <button class="btn btn-sm" id="addProduct">+ New product</button>
+      </div>
+      <p class="hint">Drag to reorder. The order here is the order in the shop.</p>
+      <ol class="plist" id="plist"></ol>
+    </aside>
+
+    <div class="edit-col" id="productEditor">
+      <p class="hint big">Pick a product on the left, or add a new one.</p>
+    </div>
+  </section>
+
+  <!-- ===== LOGOS ===== -->
+  <section class="panel" data-panel="logos">
+    <div class="wide">
+      <div class="list-head">
+        <h2>Logos</h2>
+        <button class="btn btn-sm" id="addLogo">+ New logo</button>
+      </div>
+      <p class="hint">Each logo has a version for dark garments (white or red art) and one for light garments (black art). Drop a transparent PNG on a slot to replace it. The one-colour versions are used on red garments, where red art would vanish. Files are saved into <code>assets/logos/</code> when you publish.</p>
+      <div class="logo-grid" id="logoGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== COLOURS ===== -->
+  <section class="panel" data-panel="colours">
+    <div class="wide">
+      <div class="list-head">
+        <h2>Colours</h2>
+        <button class="btn btn-sm" id="addColour">+ New colour</button>
+      </div>
+      <p class="hint">A store colour is a swatch plus the matching colour of each blank. Leave a blank on “not available” if it does not come in that colour. “Ink” says whether the dark-garment or light-garment art goes on it; “one colour” forces the one-colour logo versions.</p>
+      <div class="table-wrap"><table class="ctable" id="ctable"></table></div>
+    </div>
+  </section>
+
+  <!-- ===== LOOKBOOK ===== -->
+  <section class="panel" data-panel="lookbook">
+    <div class="wide">
+      <div class="list-head">
+        <h2>Lookbook</h2>
+        <button class="btn btn-sm" id="addLook">+ Add tile</button>
+      </div>
+      <p class="hint">Three tiles look best. The garment is cut out of its photo and placed on the tile colour.</p>
+      <div class="looks" id="looks"></div>
+    </div>
+  </section>
+
+  <!-- ===== SITE ===== -->
+  <section class="panel" data-panel="site">
+    <div class="wide narrow" id="siteForm"></div>
+  </section>
+
+  <!-- ===== PUBLISH ===== -->
+  <section class="panel" data-panel="publish">
+    <div class="wide narrow">
+      <h2>Publish</h2>
+      <p class="hint">Saving writes one commit to GitHub. The repository then regenerates every product photo from the real blanks and redeploys the site. That takes a few minutes; the Actions page shows progress.</p>
+
+      <div class="card">
+        <h3>GitHub connection</h3>
+        <div class="grid2">
+          <label>Owner <input id="ghOwner" placeholder="PGoodz"></label>
+          <label>Repository <input id="ghRepo" placeholder="first"></label>
+          <label>Branch <input id="ghBranch" placeholder="main"></label>
+          <label>Personal access token <input id="ghToken" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+        </div>
+        <p class="hint">Make a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a> for this repository only, with <b>Contents: read and write</b>. It is kept in this browser only. Leave it blank to download the file instead of saving.</p>
+        <div class="row">
+          <button class="btn" id="ghTest">Test connection</button>
+          <button class="btn" id="ghReload">Reload latest from GitHub</button>
+          <span class="status" id="ghStatus"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Save</h3>
+        <ul class="checks" id="checks"></ul>
+        <div class="row">
+          <button class="btn btn-primary" id="saveMain" disabled>Save &amp; publish</button>
+          <button class="btn" id="download">Download catalogue.json</button>
+          <label class="btn">Import JSON <input type="file" id="importFile" accept="application/json" hidden></label>
+        </div>
+        <p class="status" id="saveStatus"></p>
+        <p class="hint" id="links"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<template id="logoSlotTpl"></template>
+<div class="toast" id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>

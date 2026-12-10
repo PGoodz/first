@@ -1,0 +1,2472 @@
+{
+ "hoodie": {
+  "name": "Bella + Canvas 4719 heavyweight hoodie",
+  "label": "Pullover hoodie",
+  "views": [
+   "front",
+   "back",
+   "side"
+  ],
+  "available": [
+   {
+    "name": "True Royal",
+    "hex": "#2353c4"
+   },
+   {
+    "name": "Vintage Heather Grey",
+    "hex": "#fff6e3"
+   },
+   {
+    "name": "Asphalt",
+    "hex": "#716b63"
+   },
+   {
+    "name": "Athletic Heather",
+    "hex": "#f2f2f2"
+   },
+   {
+    "name": "Black",
+    "hex": "#0e0b0b"
+   },
+   {
+    "name": "Dust",
+    "hex": "#f4e7d6"
+   },
+   {
+    "name": "Forest",
+    "hex": "#233c27"
+   },
+   {
+    "name": "Maroon",
+    "hex": "#621926"
+   },
+   {
+    "name": "Navy",
+    "hex": "#24283c"
+   },
+   {
+    "name": "Vintage Black",
+    "hex": "#161816"
+   },
+   {
+    "name": "Vintage Brown",
+    "hex": "#9e7551"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/hoodie/black-front.jpg",
+     "area": [
+      284.0,
+      156.8,
+      232.8,
+      232.8
+     ],
+     "ppc": 8.332,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/hoodie/black-back.jpg",
+     "area": [
+      270.4,
+      133.6,
+      253.6,
+      337.6
+     ],
+     "ppc": 8.311,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/hoodie/black-side.jpg",
+     "area": [
+      383.2,
+      256.8,
+      65.6,
+      262.4
+     ],
+     "ppc": 8.609,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/hoodie/white-front.jpg",
+     "area": [
+      284.0,
+      156.8,
+      232.8,
+      232.8
+     ],
+     "ppc": 8.332,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/hoodie/white-back.jpg",
+     "area": [
+      270.4,
+      133.6,
+      253.6,
+      337.6
+     ],
+     "ppc": 8.311,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/hoodie/white-side.jpg",
+     "area": [
+      383.2,
+      256.8,
+      65.6,
+      262.4
+     ],
+     "ppc": 8.609,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/hoodie/grey-front.jpg",
+     "area": [
+      284.0,
+      156.8,
+      232.8,
+      232.8
+     ],
+     "ppc": 8.332,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/hoodie/grey-back.jpg",
+     "area": [
+      270.4,
+      133.6,
+      253.6,
+      337.6
+     ],
+     "ppc": 8.311,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/hoodie/grey-side.jpg",
+     "area": [
+      383.2,
+      256.8,
+      65.6,
+      262.4
+     ],
+     "ppc": 8.609,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "forest": {
+    "front": {
+     "src": "assets/blanks/hoodie/forest-front.jpg",
+     "area": [
+      284.0,
+      156.8,
+      232.8,
+      232.8
+     ],
+     "ppc": 8.332,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/hoodie/forest-back.jpg",
+     "area": [
+      270.4,
+      133.6,
+      253.6,
+      337.6
+     ],
+     "ppc": 8.311,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/hoodie/forest-side.jpg",
+     "area": [
+      383.2,
+      256.8,
+      65.6,
+      262.4
+     ],
+     "ppc": 8.609,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "sand": {
+    "front": {
+     "src": "assets/blanks/hoodie/sand-front.jpg",
+     "area": [
+      284.0,
+      156.8,
+      232.8,
+      232.8
+     ],
+     "ppc": 8.332,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/hoodie/sand-back.jpg",
+     "area": [
+      270.4,
+      133.6,
+      253.6,
+      337.6
+     ],
+     "ppc": 8.311,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/hoodie/sand-side.jpg",
+     "area": [
+      383.2,
+      256.8,
+      65.6,
+      262.4
+     ],
+     "ppc": 8.609,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/hoodie/navy-front.jpg",
+     "area": [
+      284.0,
+      156.8,
+      232.8,
+      232.8
+     ],
+     "ppc": 8.332,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/hoodie/navy-back.jpg",
+     "area": [
+      270.4,
+      133.6,
+      253.6,
+      337.6
+     ],
+     "ppc": 8.311,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/hoodie/navy-side.jpg",
+     "area": [
+      383.2,
+      256.8,
+      65.6,
+      262.4
+     ],
+     "ppc": 8.609,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "crew": {
+  "name": "Bella + Canvas 4711 heavyweight crewneck",
+  "label": "Crewneck",
+  "views": [
+   "front",
+   "back",
+   "side"
+  ],
+  "available": [
+   {
+    "name": "Asphalt",
+    "hex": "#6b6660"
+   },
+   {
+    "name": "Forest",
+    "hex": "#293c2c"
+   },
+   {
+    "name": "Vintage Brown",
+    "hex": "#9e7551"
+   },
+   {
+    "name": "Athletic Heather",
+    "hex": "#f2f2f2"
+   },
+   {
+    "name": "Black",
+    "hex": "#0e0b0b"
+   },
+   {
+    "name": "Dust",
+    "hex": "#f4e7d6"
+   },
+   {
+    "name": "Maroon",
+    "hex": "#621926"
+   },
+   {
+    "name": "Navy",
+    "hex": "#24283c"
+   },
+   {
+    "name": "Vintage Black",
+    "hex": "#161816"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/crew/black-front.jpg",
+     "area": [
+      255.2,
+      100.0,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/crew/black-back.jpg",
+     "area": [
+      255.2,
+      66.4,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/crew/black-side.jpg",
+     "area": [
+      412.0,
+      199.2,
+      67.2,
+      268.8
+     ],
+     "ppc": 8.819,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/crew/white-front.jpg",
+     "area": [
+      255.2,
+      100.0,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/crew/white-back.jpg",
+     "area": [
+      255.2,
+      66.4,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/crew/white-side.jpg",
+     "area": [
+      412.0,
+      199.2,
+      67.2,
+      268.8
+     ],
+     "ppc": 8.819,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/crew/grey-front.jpg",
+     "area": [
+      255.2,
+      100.0,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/crew/grey-back.jpg",
+     "area": [
+      255.2,
+      66.4,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/crew/grey-side.jpg",
+     "area": [
+      412.0,
+      199.2,
+      67.2,
+      268.8
+     ],
+     "ppc": 8.819,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "forest": {
+    "front": {
+     "src": "assets/blanks/crew/forest-front.jpg",
+     "area": [
+      255.2,
+      100.0,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/crew/forest-back.jpg",
+     "area": [
+      255.2,
+      66.4,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/crew/forest-side.jpg",
+     "area": [
+      412.0,
+      199.2,
+      67.2,
+      268.8
+     ],
+     "ppc": 8.819,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "sand": {
+    "front": {
+     "src": "assets/blanks/crew/sand-front.jpg",
+     "area": [
+      255.2,
+      100.0,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/crew/sand-back.jpg",
+     "area": [
+      255.2,
+      66.4,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/crew/sand-side.jpg",
+     "area": [
+      412.0,
+      199.2,
+      67.2,
+      268.8
+     ],
+     "ppc": 8.819,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/crew/navy-front.jpg",
+     "area": [
+      255.2,
+      100.0,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/crew/navy-back.jpg",
+     "area": [
+      255.2,
+      66.4,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/crew/navy-side.jpg",
+     "area": [
+      412.0,
+      199.2,
+      67.2,
+      268.8
+     ],
+     "ppc": 8.819,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "zip": {
+  "name": "Gildan 18600 heavy blend zip hoodie",
+  "label": "Zip hoodie",
+  "views": [
+   "front",
+   "back",
+   "side"
+  ],
+  "available": [
+   {
+    "name": "Ash",
+    "hex": "#f8f8f8"
+   },
+   {
+    "name": "Black",
+    "hex": "#0b0b0b"
+   },
+   {
+    "name": "Cardinal Red",
+    "hex": "#aa1f31"
+   },
+   {
+    "name": "Carolina Blue",
+    "hex": "#9cc4ff"
+   },
+   {
+    "name": "Dark Chocolate",
+    "hex": "#483525"
+   },
+   {
+    "name": "Dark Heather",
+    "hex": "#3c3d44"
+   },
+   {
+    "name": "Forest Green",
+    "hex": "#304029"
+   },
+   {
+    "name": "Irish Green",
+    "hex": "#00c85e"
+   },
+   {
+    "name": "Navy",
+    "hex": "#15263c"
+   },
+   {
+    "name": "Purple",
+    "hex": "#643285"
+   },
+   {
+    "name": "Red",
+    "hex": "#e01221"
+   },
+   {
+    "name": "Royal",
+    "hex": "#1d57a5"
+   },
+   {
+    "name": "Sport Grey",
+    "hex": "#c0c1c5"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/zip/black-front.jpg",
+     "area": [
+      226.4,
+      215.2,
+      347.2,
+      231.2
+     ],
+     "ppc": 9.113,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/zip/black-back.jpg",
+     "area": [
+      262.4,
+      144.8,
+      274.4,
+      366.4
+     ],
+     "ppc": 9.011,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/zip/black-side.jpg",
+     "area": [
+      396.0,
+      289.6,
+      68.0,
+      271.2
+     ],
+     "ppc": 8.889,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/zip/white-front.jpg",
+     "area": [
+      226.4,
+      215.2,
+      347.2,
+      231.2
+     ],
+     "ppc": 9.113,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/zip/white-back.jpg",
+     "area": [
+      262.4,
+      144.8,
+      274.4,
+      366.4
+     ],
+     "ppc": 9.011,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/zip/white-side.jpg",
+     "area": [
+      396.0,
+      289.6,
+      68.0,
+      271.2
+     ],
+     "ppc": 8.889,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/zip/grey-front.jpg",
+     "area": [
+      226.4,
+      215.2,
+      347.2,
+      231.2
+     ],
+     "ppc": 9.113,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/zip/grey-back.jpg",
+     "area": [
+      262.4,
+      144.8,
+      274.4,
+      366.4
+     ],
+     "ppc": 9.011,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/zip/grey-side.jpg",
+     "area": [
+      396.0,
+      289.6,
+      68.0,
+      271.2
+     ],
+     "ppc": 8.889,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "forest": {
+    "front": {
+     "src": "assets/blanks/zip/forest-front.jpg",
+     "area": [
+      226.4,
+      215.2,
+      347.2,
+      231.2
+     ],
+     "ppc": 9.113,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/zip/forest-back.jpg",
+     "area": [
+      262.4,
+      144.8,
+      274.4,
+      366.4
+     ],
+     "ppc": 9.011,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/zip/forest-side.jpg",
+     "area": [
+      396.0,
+      289.6,
+      68.0,
+      271.2
+     ],
+     "ppc": 8.889,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "red": {
+    "front": {
+     "src": "assets/blanks/zip/red-front.jpg",
+     "area": [
+      226.4,
+      215.2,
+      347.2,
+      231.2
+     ],
+     "ppc": 9.113,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/zip/red-back.jpg",
+     "area": [
+      262.4,
+      144.8,
+      274.4,
+      366.4
+     ],
+     "ppc": 9.011,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/zip/red-side.jpg",
+     "area": [
+      396.0,
+      289.6,
+      68.0,
+      271.2
+     ],
+     "ppc": 8.889,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/zip/navy-front.jpg",
+     "area": [
+      226.4,
+      215.2,
+      347.2,
+      231.2
+     ],
+     "ppc": 9.113,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/zip/navy-back.jpg",
+     "area": [
+      262.4,
+      144.8,
+      274.4,
+      366.4
+     ],
+     "ppc": 9.011,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/zip/navy-side.jpg",
+     "area": [
+      396.0,
+      289.6,
+      68.0,
+      271.2
+     ],
+     "ppc": 8.889,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "tee": {
+  "name": "Shaka Wear max heavyweight tee",
+  "label": "Tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "available": [
+   {
+    "name": "Black",
+    "hex": "#000000"
+   },
+   {
+    "name": "Brown",
+    "hex": "#583028"
+   },
+   {
+    "name": "Burgundy",
+    "hex": "#732337"
+   },
+   {
+    "name": "Cardinal",
+    "hex": "#bc1137"
+   },
+   {
+    "name": "Charcoal Grey",
+    "hex": "#4e494d"
+   },
+   {
+    "name": "Dark Grey",
+    "hex": "#494949"
+   },
+   {
+    "name": "Gold",
+    "hex": "#f8b122"
+   },
+   {
+    "name": "Heather Grey",
+    "hex": "#c0bfc4"
+   },
+   {
+    "name": "Hunter Green",
+    "hex": "#3e3f2c"
+   },
+   {
+    "name": "Kelly Green",
+    "hex": "#007d4d"
+   },
+   {
+    "name": "Khaki",
+    "hex": "#d8aa7c"
+   },
+   {
+    "name": "Navy",
+    "hex": "#302e3c"
+   },
+   {
+    "name": "Olive",
+    "hex": "#746742"
+   },
+   {
+    "name": "Orange",
+    "hex": "#fe8c30"
+   },
+   {
+    "name": "Powder Blue",
+    "hex": "#c7ede4"
+   },
+   {
+    "name": "Powder Pink",
+    "hex": "#f4dce4"
+   },
+   {
+    "name": "Purple",
+    "hex": "#634288"
+   },
+   {
+    "name": "Red",
+    "hex": "#ef2944"
+   },
+   {
+    "name": "Royal",
+    "hex": "#2656ae"
+   },
+   {
+    "name": "Sky Blue",
+    "hex": "#8fc2e5"
+   },
+   {
+    "name": "Turquoise",
+    "hex": "#03aadd"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/tee/black-front.jpg",
+     "area": [
+      240.0,
+      221.6,
+      320.0,
+      360.0
+     ],
+     "ppc": 7.884,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/tee/black-back.jpg",
+     "area": [
+      243.2,
+      185.6,
+      316.8,
+      356.0
+     ],
+     "ppc": 7.786,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/tee/white-front.jpg",
+     "area": [
+      240.0,
+      221.6,
+      320.0,
+      360.0
+     ],
+     "ppc": 7.884,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/tee/white-back.jpg",
+     "area": [
+      243.2,
+      185.6,
+      316.8,
+      356.0
+     ],
+     "ppc": 7.786,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/tee/grey-front.jpg",
+     "area": [
+      240.0,
+      221.6,
+      320.0,
+      360.0
+     ],
+     "ppc": 7.884,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/tee/grey-back.jpg",
+     "area": [
+      243.2,
+      185.6,
+      316.8,
+      356.0
+     ],
+     "ppc": 7.786,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "forest": {
+    "front": {
+     "src": "assets/blanks/tee/forest-front.jpg",
+     "area": [
+      240.0,
+      221.6,
+      320.0,
+      360.0
+     ],
+     "ppc": 7.884,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/tee/forest-back.jpg",
+     "area": [
+      243.2,
+      185.6,
+      316.8,
+      356.0
+     ],
+     "ppc": 7.786,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "sand": {
+    "front": {
+     "src": "assets/blanks/tee/sand-front.jpg",
+     "area": [
+      240.0,
+      221.6,
+      320.0,
+      360.0
+     ],
+     "ppc": 7.884,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/tee/sand-back.jpg",
+     "area": [
+      243.2,
+      185.6,
+      316.8,
+      356.0
+     ],
+     "ppc": 7.786,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "red": {
+    "front": {
+     "src": "assets/blanks/tee/red-front.jpg",
+     "area": [
+      240.0,
+      221.6,
+      320.0,
+      360.0
+     ],
+     "ppc": 7.884,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/tee/red-back.jpg",
+     "area": [
+      243.2,
+      185.6,
+      316.8,
+      356.0
+     ],
+     "ppc": 7.786,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/tee/navy-front.jpg",
+     "area": [
+      240.0,
+      221.6,
+      320.0,
+      360.0
+     ],
+     "ppc": 7.884,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/tee/navy-back.jpg",
+     "area": [
+      243.2,
+      185.6,
+      316.8,
+      356.0
+     ],
+     "ppc": 7.786,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "longsleeve": {
+  "name": "Bella + Canvas 3501 long sleeve",
+  "label": "Longsleeve",
+  "views": [
+   "front",
+   "back",
+   "side"
+  ],
+  "available": [
+   {
+    "name": "Athletic Heather",
+    "hex": "#b5b4b4"
+   },
+   {
+    "name": "Black",
+    "hex": "#131313"
+   },
+   {
+    "name": "Black Heather",
+    "hex": "#0e0e0e"
+   },
+   {
+    "name": "Dark Grey Heather",
+    "hex": "#3e3c3d"
+   },
+   {
+    "name": "Gold",
+    "hex": "#ffa107"
+   },
+   {
+    "name": "Heather Deep Teal",
+    "hex": "#335c6b"
+   },
+   {
+    "name": "Heather Forest",
+    "hex": "#28332e"
+   },
+   {
+    "name": "Heather Mauve",
+    "hex": "#c4736c"
+   },
+   {
+    "name": "Heather Navy",
+    "hex": "#44495b"
+   },
+   {
+    "name": "Maroon",
+    "hex": "#590a1d"
+   },
+   {
+    "name": "Military Green",
+    "hex": "#68664d"
+   },
+   {
+    "name": "Navy",
+    "hex": "#161324"
+   },
+   {
+    "name": "Red",
+    "hex": "#b9091d"
+   },
+   {
+    "name": "Storm",
+    "hex": "#9f9393"
+   },
+   {
+    "name": "True Royal",
+    "hex": "#0a4690"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/longsleeve/black-front.jpg",
+     "area": [
+      256.8,
+      106.4,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/longsleeve/black-back.jpg",
+     "area": [
+      256.8,
+      60.8,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/longsleeve/black-side.jpg",
+     "area": [
+      373.6,
+      154.4,
+      69.6,
+      278.4
+     ],
+     "ppc": 9.169,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/longsleeve/white-front.jpg",
+     "area": [
+      256.8,
+      106.4,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/longsleeve/white-back.jpg",
+     "area": [
+      256.8,
+      60.8,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/longsleeve/white-side.jpg",
+     "area": [
+      373.6,
+      154.4,
+      69.6,
+      278.4
+     ],
+     "ppc": 9.169,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/longsleeve/grey-front.jpg",
+     "area": [
+      256.8,
+      106.4,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/longsleeve/grey-back.jpg",
+     "area": [
+      256.8,
+      60.8,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/longsleeve/grey-side.jpg",
+     "area": [
+      373.6,
+      154.4,
+      69.6,
+      278.4
+     ],
+     "ppc": 9.169,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "forest": {
+    "front": {
+     "src": "assets/blanks/longsleeve/forest-front.jpg",
+     "area": [
+      256.8,
+      106.4,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/longsleeve/forest-back.jpg",
+     "area": [
+      256.8,
+      60.8,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/longsleeve/forest-side.jpg",
+     "area": [
+      373.6,
+      154.4,
+      69.6,
+      278.4
+     ],
+     "ppc": 9.169,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "red": {
+    "front": {
+     "src": "assets/blanks/longsleeve/red-front.jpg",
+     "area": [
+      256.8,
+      106.4,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/longsleeve/red-back.jpg",
+     "area": [
+      256.8,
+      60.8,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/longsleeve/red-side.jpg",
+     "area": [
+      373.6,
+      154.4,
+      69.6,
+      278.4
+     ],
+     "ppc": 9.169,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/longsleeve/navy-front.jpg",
+     "area": [
+      256.8,
+      106.4,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/longsleeve/navy-back.jpg",
+     "area": [
+      256.8,
+      60.8,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/longsleeve/navy-side.jpg",
+     "area": [
+      373.6,
+      154.4,
+      69.6,
+      278.4
+     ],
+     "ppc": 9.169,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "windbreaker": {
+  "name": "Independent Trading EXP54LWZ windbreaker",
+  "label": "Windbreaker",
+  "views": [
+   "front",
+   "back"
+  ],
+  "available": [
+   {
+    "name": "Aqua/White Zipper",
+    "hex": "#ade0d9"
+   },
+   {
+    "name": "Black",
+    "hex": "#050100"
+   },
+   {
+    "name": "Black Camo",
+    "hex": "#4c4d4e"
+   },
+   {
+    "name": "Blush/White Zipper",
+    "hex": "#fdc8ab"
+   },
+   {
+    "name": "Classic Navy",
+    "hex": "#122427"
+   },
+   {
+    "name": "Forest Camo",
+    "hex": "#4a4428"
+   },
+   {
+    "name": "Graphite",
+    "hex": "#4d4b3f"
+   },
+   {
+    "name": "Maroon",
+    "hex": "#6f0d2d"
+   },
+   {
+    "name": "Red",
+    "hex": "#c81e12"
+   },
+   {
+    "name": "White Camo",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/windbreaker/black-front.jpg",
+     "area": [
+      228.0,
+      218.4,
+      357.6,
+      238.4
+     ],
+     "ppc": 9.386,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/windbreaker/black-back.jpg",
+     "area": [
+      228.8,
+      201.6,
+      346.4,
+      436.0
+     ],
+     "ppc": 8.798,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/windbreaker/grey-front.jpg",
+     "area": [
+      228.0,
+      218.4,
+      357.6,
+      238.4
+     ],
+     "ppc": 9.386,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/windbreaker/grey-back.jpg",
+     "area": [
+      228.8,
+      201.6,
+      346.4,
+      436.0
+     ],
+     "ppc": 8.798,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "red": {
+    "front": {
+     "src": "assets/blanks/windbreaker/red-front.jpg",
+     "area": [
+      228.0,
+      218.4,
+      357.6,
+      238.4
+     ],
+     "ppc": 9.386,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/windbreaker/red-back.jpg",
+     "area": [
+      228.8,
+      201.6,
+      346.4,
+      436.0
+     ],
+     "ppc": 8.798,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/windbreaker/navy-front.jpg",
+     "area": [
+      228.0,
+      218.4,
+      357.6,
+      238.4
+     ],
+     "ppc": 9.386,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/windbreaker/navy-back.jpg",
+     "area": [
+      228.8,
+      201.6,
+      346.4,
+      436.0
+     ],
+     "ppc": 8.798,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "varsity": {
+  "name": "AWDis JH043 letterman jacket",
+  "label": "Varsity jacket",
+  "views": [
+   "front",
+   "back",
+   "side"
+  ],
+  "available": [
+   {
+    "name": "Burgundy/Heather Grey",
+    "hex": "#c6c7c8"
+   },
+   {
+    "name": "Jet Black/Arctic White",
+    "hex": "#F9F9F9"
+   },
+   {
+    "name": "Jet Black/Fire Red",
+    "hex": "#c1103b"
+   },
+   {
+    "name": "Jet Black/Heather Grey",
+    "hex": "#c6c7c8"
+   },
+   {
+    "name": "Jet Black/Sun Yellow",
+    "hex": "#ffd900"
+   },
+   {
+    "name": "Oxford Navy/Arctic White",
+    "hex": "#F9F9F9"
+   },
+   {
+    "name": "Oxford Navy/Heather Grey",
+    "hex": "#c6c7c8"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/varsity/black-front.jpg",
+     "area": [
+      476.8,
+      354.4,
+      195.2,
+      195.2
+     ],
+     "ppc": 15.37,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/varsity/black-back.jpg",
+     "area": [
+      241.6,
+      156.0,
+      316.8,
+      362.4
+     ],
+     "ppc": 8.916,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/varsity/black-side.jpg",
+     "area": [
+      374.4,
+      294.4,
+      90.4,
+      314.4
+     ],
+     "ppc": 9.06,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/varsity/grey-front.jpg",
+     "area": [
+      476.8,
+      354.4,
+      195.2,
+      195.2
+     ],
+     "ppc": 15.37,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/varsity/grey-back.jpg",
+     "area": [
+      241.6,
+      156.0,
+      316.8,
+      362.4
+     ],
+     "ppc": 8.916,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/varsity/grey-side.jpg",
+     "area": [
+      374.4,
+      294.4,
+      90.4,
+      314.4
+     ],
+     "ppc": 9.06,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "red": {
+    "front": {
+     "src": "assets/blanks/varsity/red-front.jpg",
+     "area": [
+      476.8,
+      354.4,
+      195.2,
+      195.2
+     ],
+     "ppc": 15.37,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/varsity/red-back.jpg",
+     "area": [
+      241.6,
+      156.0,
+      316.8,
+      362.4
+     ],
+     "ppc": 8.916,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/varsity/red-side.jpg",
+     "area": [
+      374.4,
+      294.4,
+      90.4,
+      314.4
+     ],
+     "ppc": 9.06,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/varsity/navy-front.jpg",
+     "area": [
+      476.8,
+      354.4,
+      195.2,
+      195.2
+     ],
+     "ppc": 15.37,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/varsity/navy-back.jpg",
+     "area": [
+      241.6,
+      156.0,
+      316.8,
+      362.4
+     ],
+     "ppc": 8.916,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/varsity/navy-side.jpg",
+     "area": [
+      374.4,
+      294.4,
+      90.4,
+      314.4
+     ],
+     "ppc": 9.06,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "cap": {
+  "name": "Yupoong 6245CM dad hat",
+  "label": "Dad cap",
+  "views": [
+   "front",
+   "back"
+  ],
+  "available": [
+   {
+    "name": "Black",
+    "hex": "#181717"
+   },
+   {
+    "name": "Green Camo",
+    "hex": "#415446"
+   },
+   {
+    "name": "Khaki",
+    "hex": "#b49771"
+   },
+   {
+    "name": "Light Blue",
+    "hex": "#b5cbda"
+   },
+   {
+    "name": "Navy",
+    "hex": "#182031"
+   },
+   {
+    "name": "Pink",
+    "hex": "#fab2ba"
+   },
+   {
+    "name": "Spruce",
+    "hex": "#183a31"
+   },
+   {
+    "name": "Stone",
+    "hex": "#d6bdad"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "Cranberry",
+    "hex": "#a3001b"
+   },
+   {
+    "name": "Dark Grey",
+    "hex": "#39353a"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/cap/black-front.jpg",
+     "area": [
+      159.2,
+      226.4,
+      480.8,
+      175.2
+     ],
+     "ppc": 34.436,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/cap/black-back.jpg",
+     "area": [
+      308.8,
+      355.2,
+      182.4,
+      91.2
+     ],
+     "ppc": 35.853,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/cap/white-front.jpg",
+     "area": [
+      159.2,
+      226.4,
+      480.8,
+      175.2
+     ],
+     "ppc": 34.436,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/cap/white-back.jpg",
+     "area": [
+      308.8,
+      355.2,
+      182.4,
+      91.2
+     ],
+     "ppc": 35.853,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/cap/grey-front.jpg",
+     "area": [
+      159.2,
+      226.4,
+      480.8,
+      175.2
+     ],
+     "ppc": 34.436,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/cap/grey-back.jpg",
+     "area": [
+      308.8,
+      355.2,
+      182.4,
+      91.2
+     ],
+     "ppc": 35.853,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "forest": {
+    "front": {
+     "src": "assets/blanks/cap/forest-front.jpg",
+     "area": [
+      159.2,
+      226.4,
+      480.8,
+      175.2
+     ],
+     "ppc": 34.436,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/cap/forest-back.jpg",
+     "area": [
+      308.8,
+      355.2,
+      182.4,
+      91.2
+     ],
+     "ppc": 35.853,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "sand": {
+    "front": {
+     "src": "assets/blanks/cap/sand-front.jpg",
+     "area": [
+      159.2,
+      226.4,
+      480.8,
+      175.2
+     ],
+     "ppc": 34.436,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/cap/sand-back.jpg",
+     "area": [
+      308.8,
+      355.2,
+      182.4,
+      91.2
+     ],
+     "ppc": 35.853,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/cap/navy-front.jpg",
+     "area": [
+      159.2,
+      226.4,
+      480.8,
+      175.2
+     ],
+     "ppc": 34.436,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/cap/navy-back.jpg",
+     "area": [
+      308.8,
+      355.2,
+      182.4,
+      91.2
+     ],
+     "ppc": 35.853,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "beanie": {
+  "name": "Yupoong 1501KC cuffed beanie",
+  "label": "Beanie",
+  "views": [
+   "front"
+  ],
+  "available": [
+   {
+    "name": "Baby Pink",
+    "hex": "#ffc6cd"
+   },
+   {
+    "name": "Black",
+    "hex": "#0c0c0c"
+   },
+   {
+    "name": "Brown",
+    "hex": "#1f0a03"
+   },
+   {
+    "name": "Dark Grey",
+    "hex": "#2d2a2a"
+   },
+   {
+    "name": "Gold",
+    "hex": "#ffa913"
+   },
+   {
+    "name": "Heather Grey",
+    "hex": "#a19f9b"
+   },
+   {
+    "name": "Navy",
+    "hex": "#141323"
+   },
+   {
+    "name": "Olive",
+    "hex": "#41401d"
+   },
+   {
+    "name": "Red",
+    "hex": "#b91616"
+   },
+   {
+    "name": "Royal",
+    "hex": "#222985"
+   },
+   {
+    "name": "Spruce",
+    "hex": "#005234"
+   },
+   {
+    "name": "White",
+    "hex": "#FFFFFF"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/beanie/black-front.jpg",
+     "area": [
+      196.0,
+      541.6,
+      420.0,
+      147.2
+     ],
+     "ppc": 33.05,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/beanie/white-front.jpg",
+     "area": [
+      196.0,
+      541.6,
+      420.0,
+      147.2
+     ],
+     "ppc": 33.05,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "grey": {
+    "front": {
+     "src": "assets/blanks/beanie/grey-front.jpg",
+     "area": [
+      196.0,
+      541.6,
+      420.0,
+      147.2
+     ],
+     "ppc": 33.05,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "forest": {
+    "front": {
+     "src": "assets/blanks/beanie/forest-front.jpg",
+     "area": [
+      196.0,
+      541.6,
+      420.0,
+      147.2
+     ],
+     "ppc": 33.05,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "red": {
+    "front": {
+     "src": "assets/blanks/beanie/red-front.jpg",
+     "area": [
+      196.0,
+      541.6,
+      420.0,
+      147.2
+     ],
+     "ppc": 33.05,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "navy": {
+    "front": {
+     "src": "assets/blanks/beanie/navy-front.jpg",
+     "area": [
+      196.0,
+      541.6,
+      420.0,
+      147.2
+     ],
+     "ppc": 33.05,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "tote": {
+  "name": "AS Colour 1001 cotton tote",
+  "label": "Tote bag",
+  "views": [
+   "front"
+  ],
+  "available": [
+   {
+    "name": "Black",
+    "hex": "#0a0a0a"
+   },
+   {
+    "name": "Camel",
+    "hex": "#c48643"
+   },
+   {
+    "name": "Cream",
+    "hex": "#eee4da"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/tote/black-front.jpg",
+     "area": [
+      272.8,
+      397.6,
+      255.2,
+      255.2
+     ],
+     "ppc": 10.047,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "sand": {
+    "front": {
+     "src": "assets/blanks/tote/sand-front.jpg",
+     "area": [
+      272.8,
+      397.6,
+      255.2,
+      255.2
+     ],
+     "ppc": 10.047,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "sticker": {
+  "name": "Die-cut vinyl",
+  "label": "Sticker",
+  "views": [
+   "front"
+  ],
+  "available": [],
+  "colours": {}
+ }
+}

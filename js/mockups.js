@@ -460,5 +460,47 @@ const MOCKUPS = {
     "front": "assets/mockups/og-17-sticker/black-front"
    }
   }
+ },
+ "lfdg-hoodie": {
+  "blank": "Bella + Canvas 4719 heavyweight hoodie",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/lfdg-hoodie/black-front",
+    "back": "assets/mockups/lfdg-hoodie/black-back"
+   },
+   "grey": {
+    "front": "assets/mockups/lfdg-hoodie/grey-front",
+    "back": "assets/mockups/lfdg-hoodie/grey-back"
+   },
+   "forest": {
+    "front": "assets/mockups/lfdg-hoodie/forest-front",
+    "back": "assets/mockups/lfdg-hoodie/forest-back"
+   }
+  }
+ },
+ "lfdg-tee": {
+  "blank": "Shaka Wear max heavyweight tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/lfdg-tee/black-front",
+    "back": "assets/mockups/lfdg-tee/black-back"
+   },
+   "white": {
+    "front": "assets/mockups/lfdg-tee/white-front",
+    "back": "assets/mockups/lfdg-tee/white-back"
+   },
+   "red": {
+    "front": "assets/mockups/lfdg-tee/red-front",
+    "back": "assets/mockups/lfdg-tee/red-back"
+   }
+  }
  }
 };

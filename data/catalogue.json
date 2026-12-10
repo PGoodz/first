@@ -1,1094 +1,1179 @@
 {
- "settings": {
-  "currency": "CAD",
-  "checkoutUrl": "",
-  "orderContact": "",
-  "cartKey": "sg-cart-v2",
-  "instagram": "https://www.instagram.com/straightgoodz",
-  "shippingNote": "Free shipping in Canada over $120",
-  "productionNote": "Printed to order in Toronto, ships in 5 to 7 days",
-  "exchangeNote": "Exchanges within 30 days"
- },
- "copy": {
-  "heroKicker": "Raccoon drop · Winter 26 · Toronto",
-  "heroLines": [
-   "Live Fast",
-   "*Die* Goodz"
-  ],
-  "heroLede": "The raccoon is out. Heavyweight hoodies, crewnecks, windbreakers, varsity jackets, 7.5 oz tees. See every piece front and back, in every colour, before you buy.",
-  "lookbookTitle": "Winter 26",
-  "ogProduct": "og-eq-hoodie"
- },
- "categories": {
-  "hoodies": "Hoodies",
-  "sweaters": "Sweaters",
-  "jackets": "Jackets",
-  "tees": "Tees",
-  "accessories": "Accessories"
- },
- "collections": {
-  "raccoon": "Raccoon drop",
-  "archive": "OG archive"
- },
- "sizes": {
-  "apparel": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "XXL"
-  ]
- },
- "colours": {
-  "black": {
-   "label": "Black",
-   "hex": "#141416",
-   "ink": "light",
-   "mono": false,
-   "blanks": {
-    "hoodie": "Black",
-    "crew": "Black",
-    "zip": "Black",
-    "tee": "Black",
-    "longsleeve": "Black",
-    "windbreaker": "Black",
-    "varsity": "Jet Black/Arctic White",
-    "cap": "Black",
-    "beanie": "Black",
-    "tote": "Black"
-   }
+  "settings": {
+    "currency": "CAD",
+    "checkoutUrl": "",
+    "orderContact": "",
+    "cartKey": "sg-cart-v2",
+    "instagram": "https://www.instagram.com/straightgoodz",
+    "shippingNote": "Free shipping in Canada over $120",
+    "productionNote": "Printed to order in Toronto, ships in 5 to 7 days",
+    "exchangeNote": "Exchanges within 30 days"
   },
-  "white": {
-   "label": "Off white",
-   "hex": "#efefeb",
-   "ink": "dark",
-   "mono": false,
-   "blanks": {
-    "hoodie": "White",
-    "crew": "White",
-    "zip": "White",
-    "tee": "White",
-    "longsleeve": "White",
-    "cap": "White",
-    "beanie": "White"
-   }
-  },
-  "grey": {
-   "label": "Heather grey",
-   "hex": "#8d8d8a",
-   "ink": "dark",
-   "mono": false,
-   "blanks": {
-    "hoodie": "Athletic Heather",
-    "crew": "Athletic Heather",
-    "zip": "Sport Grey",
-    "tee": "Heather Grey",
-    "longsleeve": "Athletic Heather",
-    "windbreaker": "Graphite",
-    "varsity": "Jet Black/Heather Grey",
-    "cap": "Dark Grey",
-    "beanie": "Heather Grey"
-   }
-  },
-  "forest": {
-   "label": "Forest",
-   "hex": "#1f3a2a",
-   "ink": "light",
-   "mono": false,
-   "blanks": {
-    "hoodie": "Forest",
-    "crew": "Forest",
-    "zip": "Forest Green",
-    "tee": "Hunter Green",
-    "longsleeve": "Military Green",
-    "cap": "Spruce",
-    "beanie": "Olive"
-   }
-  },
-  "sand": {
-   "label": "Sand",
-   "hex": "#d9c9a6",
-   "ink": "dark",
-   "mono": false,
-   "blanks": {
-    "hoodie": "Dust",
-    "crew": "Dust",
-    "tee": "Khaki",
-    "cap": "Khaki",
-    "tote": "Camel"
-   }
-  },
-  "red": {
-   "label": "Raccoon red",
-   "hex": "#b3261a",
-   "ink": "light",
-   "mono": true,
-   "blanks": {
-    "zip": "Red",
-    "tee": "Red",
-    "longsleeve": "Red",
-    "windbreaker": "Maroon",
-    "varsity": "Jet Black/Fire Red",
-    "beanie": "Red"
-   }
-  },
-  "navy": {
-   "label": "Midnight",
-   "hex": "#1b2238",
-   "ink": "light",
-   "mono": false,
-   "blanks": {
-    "hoodie": "Navy",
-    "crew": "Navy",
-    "zip": "Navy",
-    "tee": "Navy",
-    "longsleeve": "Navy",
-    "windbreaker": "Classic Navy",
-    "varsity": "Oxford Navy/Arctic White",
-    "cap": "Navy",
-    "beanie": "Navy"
-   }
-  }
- },
- "logos": {
-  "raccoon": {
-   "label": "Raccoon head (red)",
-   "light": "raccoon-red.png",
-   "dark": "raccoon-red.png",
-   "monoLight": "raccoon.png",
-   "monoDark": "raccoon-black.png"
-  },
-  "raccoonMono": {
-   "label": "Raccoon head (one colour)",
-   "light": "raccoon.png",
-   "dark": "raccoon-black.png"
-  },
-  "lockup": {
-   "label": "Raccoon lockup (red)",
-   "light": "raccoon-lockup-red-white.png",
-   "dark": "raccoon-lockup-red-black.png",
-   "monoLight": "raccoon-lockup-white.png",
-   "monoDark": "raccoon-lockup-black.png"
-  },
-  "lockupMono": {
-   "label": "Raccoon lockup (one colour)",
-   "light": "raccoon-lockup-white.png",
-   "dark": "raccoon-lockup-black.png"
-  },
-  "stacked": {
-   "label": "Stacked wordmark",
-   "light": "sg-stacked-white.png",
-   "dark": "sg-stacked-black.png"
-  },
-  "sleeve": {
-   "label": "One-line wordmark (sleeves)",
-   "light": "sg-2024-white.png",
-   "dark": "sg-2024-black.png"
-  },
-  "box": {
-   "label": "Box logo",
-   "light": "box-logo.png",
-   "dark": "box-logo.png"
-  },
-  "eq": {
-   "label": "OG Entertainment (EQ)",
-   "light": "sg-entertainment-white.png",
-   "dark": "sg-entertainment-white.png"
-  },
-  "og17": {
-   "label": "2017 stacked wordmark",
-   "light": "sg-2017-stacked-white.png",
-   "dark": "sg-2017-stacked-black.png"
-  },
-  "tns": {
-   "label": "#TEAMNOSLEEP one line",
-   "light": "tns-white.png",
-   "dark": "tns-black.png"
-  },
-  "tnsStack": {
-   "label": "#TEAM / NO SLEEP stacked",
-   "light": "tns-stack-white.png",
-   "dark": "tns-stack-black.png"
-  }
- },
- "products": [
-  {
-   "id": "bigback-hoodie",
-   "name": "Big Back Hoodie",
-   "cat": "hoodies",
-   "collection": "raccoon",
-   "blank": "hoodie",
-   "price": 95,
-   "colours": [
-    "black",
-    "grey",
-    "forest"
-   ],
-   "sizes": "apparel",
-   "badge": "New",
-   "stage": "",
-   "placement": "Left chest raccoon · 14 in lockup across the back",
-   "desc": "10 oz heavyweight fleece, oversized drop shoulder, double-lined hood, flat drawcords. The raccoon sits small on the chest and the full lockup takes the whole back.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 9,
-      "x": 0.76,
-      "y": 1.5
-     }
+  "copy": {
+    "heroKicker": "Raccoon drop · Winter 26 · Toronto",
+    "heroLines": [
+      "We Got",
+      "*The* Goodz"
     ],
-    "back": [
-     {
-      "logo": "lockup",
-      "w": 30,
-      "x": 0.5,
-      "y": 7
-     }
+    "heroLede": "The raccoon is out. Heavyweight hoodies, crewnecks, windbreakers, varsity jackets, 7.5 oz tees. See every piece front and back, in every colour, before you buy.",
+    "lookbookTitle": "Winter 26",
+    "ogProduct": "og-eq-hoodie"
+  },
+  "categories": {
+    "hoodies": "Hoodies",
+    "sweaters": "Sweaters",
+    "jackets": "Jackets",
+    "tees": "Tees",
+    "accessories": "Accessories"
+  },
+  "collections": {
+    "raccoon": "Raccoon drop",
+    "archive": "OG archive"
+  },
+  "sizes": {
+    "apparel": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
     ]
-   }
   },
-  {
-   "id": "lockup-hoodie",
-   "name": "Lockup Hoodie",
-   "cat": "hoodies",
-   "collection": "raccoon",
-   "blank": "hoodie",
-   "price": 90,
-   "colours": [
-    "black",
-    "white",
-    "navy"
-   ],
-   "sizes": "apparel",
-   "badge": "New",
-   "stage": "Hoodie",
-   "placement": "Chest lockup · raccoon at the back neck",
-   "desc": "The flyer logo, front and centre on 10 oz heavyweight fleece. Kangaroo pocket, ribbed cuffs and hem.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "lockup",
-      "w": 24,
-      "x": 0.5,
-      "y": 1
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 4
-     }
-    ]
-   }
-  },
-  {
-   "id": "tns-hoodie",
-   "name": "Team No Sleep Hoodie",
-   "cat": "hoodies",
-   "collection": "raccoon",
-   "blank": "hoodie",
-   "price": 95,
-   "colours": [
-    "black",
-    "grey",
-    "navy"
-   ],
-   "sizes": "apparel",
-   "badge": "New",
-   "stage": "No Sleep",
-   "placement": "Left chest raccoon · #TEAMNOSLEEP down the sleeve · lockup across the back",
-   "desc": "The late-night hoodie. #TEAMNOSLEEP runs down the left sleeve, raccoon on the chest, full lockup across the back. 10 oz heavyweight fleece.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 9,
-      "x": 0.76,
-      "y": 1.5
-     }
-    ],
-    "back": [
-     {
-      "logo": "lockup",
-      "w": 30,
-      "x": 0.5,
-      "y": 7
-     }
-    ],
-    "side": [
-     {
-      "logo": "tns",
-      "w": 5.5,
-      "x": 0.5,
-      "y": 4,
-      "rot": -90,
-      "fit": "h"
-     }
-    ]
-   }
-  },
-  {
-   "id": "box-hoodie",
-   "name": "Box Logo Hoodie",
-   "cat": "hoodies",
-   "collection": "raccoon",
-   "blank": "hoodie",
-   "price": 90,
-   "colours": [
-    "black",
-    "grey",
-    "sand",
-    "navy"
-   ],
-   "sizes": "apparel",
-   "badge": "",
-   "stage": "",
-   "placement": "Red box logo, centre chest · raccoon at the back neck",
-   "desc": "A small red box with the stacked wordmark, centre chest. Clean, quiet, instantly Goodz.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "box",
-      "w": 13,
-      "x": 0.5,
-      "y": 4
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 4
-     }
-    ]
-   }
-  },
-  {
-   "id": "zip-hoodie",
-   "name": "Full Zip Hoodie",
-   "cat": "hoodies",
-   "collection": "raccoon",
-   "blank": "zip",
-   "price": 110,
-   "colours": [
-    "black",
-    "grey",
-    "forest"
-   ],
-   "sizes": "apparel",
-   "badge": "New",
-   "stage": "Zip",
-   "placement": "Left chest raccoon · wordmark down the sleeve · lockup on the back",
-   "desc": "Heavy blend zip hoodie with split pocket and double-lined hood. Raccoon on the chest, wordmark down the left sleeve, lockup on the back.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 9,
-      "x": 0.8,
-      "y": 1.5
-     }
-    ],
-    "back": [
-     {
-      "logo": "lockup",
-      "w": 30,
-      "x": 0.5,
-      "y": 7
-     }
-    ],
-    "side": [
-     {
-      "logo": "sleeve",
-      "w": 5,
-      "x": 0.5,
-      "y": 3,
-      "rot": -90,
-      "fit": "h"
-     }
-    ]
-   }
-  },
-  {
-   "id": "stacked-crew",
-   "name": "Stacked Crewneck",
-   "cat": "sweaters",
-   "collection": "raccoon",
-   "blank": "crew",
-   "price": 75,
-   "colours": [
-    "black",
-    "grey",
-    "forest",
-    "sand"
-   ],
-   "sizes": "apparel",
-   "badge": "",
-   "stage": "Crew",
-   "placement": "Stacked wordmark across the chest · wordmark on the sleeve",
-   "desc": "10 oz heavyweight fleece crewneck with wide ribbing. STRAIGHT over GOODZ across the chest, the one-line wordmark down the sleeve.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "stacked",
-      "w": 29,
-      "x": 0.5,
-      "y": 6
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 1
-     }
-    ],
-    "side": [
-     {
-      "logo": "sleeve",
-      "w": 5,
-      "x": 0.5,
-      "y": 3,
-      "rot": -90,
-      "fit": "h"
-     }
-    ]
-   }
-  },
-  {
-   "id": "tonal-crew",
-   "name": "Tonal Crewneck",
-   "cat": "sweaters",
-   "collection": "raccoon",
-   "blank": "crew",
-   "price": 80,
-   "colours": [
-    "black",
-    "navy"
-   ],
-   "sizes": "apparel",
-   "badge": "",
-   "stage": "",
-   "placement": "Black-on-black lockup, high-density print",
-   "desc": "The lockup printed tone on tone, raised high-density ink you feel before you see. Black on black.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "lockupMono",
-      "w": 24,
-      "x": 0.5,
-      "y": 5,
-      "opacity": 0.3
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 1,
-      "opacity": 0.4
-     }
-    ]
-   }
-  },
-  {
-   "id": "windbreaker",
-   "name": "Zip Windbreaker",
-   "cat": "jackets",
-   "collection": "raccoon",
-   "blank": "windbreaker",
-   "price": 140,
-   "colours": [
-    "black",
-    "grey",
-    "navy"
-   ],
-   "sizes": "apparel",
-   "badge": "New",
-   "stage": "Windbreaker",
-   "placement": "Left chest lockup · raccoon 13 in on the back",
-   "desc": "Water-resistant lightweight nylon windbreaker with hood, full zip and mesh lining. One-colour lockup on the chest, the big red raccoon on the back.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "lockupMono",
-      "w": 9,
-      "x": 0.78,
-      "y": 2
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoon",
-      "w": 32,
-      "x": 0.5,
-      "y": 6
-     }
-    ]
-   }
-  },
-  {
-   "id": "varsity-jacket",
-   "name": "Varsity Jacket",
-   "cat": "jackets",
-   "collection": "raccoon",
-   "blank": "varsity",
-   "price": 220,
-   "colours": [
-    "black",
-    "red"
-   ],
-   "sizes": "apparel",
-   "badge": "Limited",
-   "stage": "Varsity",
-   "placement": "Raccoon on the chest · lockup across the back · wordmark on the sleeve",
-   "desc": "Heavyweight letterman jacket with contrast sleeves, striped rib collar, cuffs and hem, and snap front. Raccoon on the chest, lockup across the back. Numbered run of 50.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 9,
-      "x": 0.5,
-      "y": 1.5
-     }
-    ],
-    "back": [
-     {
-      "logo": "lockup",
-      "w": 30,
-      "x": 0.5,
-      "y": 5
-     }
-    ],
-    "side": [
-     {
-      "logo": "sleeve",
-      "w": 6,
-      "x": 0.5,
-      "y": 5,
-      "rot": -90,
-      "fit": "h",
-      "ink": {
-       "black": "dark",
-       "red": "light"
+  "colours": {
+    "black": {
+      "label": "Black",
+      "hex": "#141416",
+      "ink": "light",
+      "mono": false,
+      "blanks": {
+        "hoodie": "Black",
+        "crew": "Black",
+        "zip": "Black",
+        "tee": "Black",
+        "longsleeve": "Black",
+        "windbreaker": "Black",
+        "varsity": "Jet Black/Arctic White",
+        "cap": "Black",
+        "beanie": "Black",
+        "tote": "Black"
       }
-     }
-    ]
-   }
+    },
+    "white": {
+      "label": "Off white",
+      "hex": "#efefeb",
+      "ink": "dark",
+      "mono": false,
+      "blanks": {
+        "hoodie": "White",
+        "crew": "White",
+        "zip": "White",
+        "tee": "White",
+        "longsleeve": "White",
+        "cap": "White",
+        "beanie": "White"
+      }
+    },
+    "grey": {
+      "label": "Heather grey",
+      "hex": "#8d8d8a",
+      "ink": "dark",
+      "mono": false,
+      "blanks": {
+        "hoodie": "Athletic Heather",
+        "crew": "Athletic Heather",
+        "zip": "Sport Grey",
+        "tee": "Heather Grey",
+        "longsleeve": "Athletic Heather",
+        "windbreaker": "Graphite",
+        "varsity": "Jet Black/Heather Grey",
+        "cap": "Dark Grey",
+        "beanie": "Heather Grey"
+      }
+    },
+    "forest": {
+      "label": "Forest",
+      "hex": "#1f3a2a",
+      "ink": "light",
+      "mono": false,
+      "blanks": {
+        "hoodie": "Forest",
+        "crew": "Forest",
+        "zip": "Forest Green",
+        "tee": "Hunter Green",
+        "longsleeve": "Military Green",
+        "cap": "Spruce",
+        "beanie": "Olive"
+      }
+    },
+    "sand": {
+      "label": "Sand",
+      "hex": "#d9c9a6",
+      "ink": "dark",
+      "mono": false,
+      "blanks": {
+        "hoodie": "Dust",
+        "crew": "Dust",
+        "tee": "Khaki",
+        "cap": "Khaki",
+        "tote": "Camel"
+      }
+    },
+    "red": {
+      "label": "Raccoon red",
+      "hex": "#b3261a",
+      "ink": "light",
+      "mono": true,
+      "blanks": {
+        "zip": "Red",
+        "tee": "Red",
+        "longsleeve": "Red",
+        "windbreaker": "Maroon",
+        "varsity": "Jet Black/Fire Red",
+        "beanie": "Red"
+      }
+    },
+    "navy": {
+      "label": "Midnight",
+      "hex": "#1b2238",
+      "ink": "light",
+      "mono": false,
+      "blanks": {
+        "hoodie": "Navy",
+        "crew": "Navy",
+        "zip": "Navy",
+        "tee": "Navy",
+        "longsleeve": "Navy",
+        "windbreaker": "Classic Navy",
+        "varsity": "Oxford Navy/Arctic White",
+        "cap": "Navy",
+        "beanie": "Navy"
+      }
+    }
   },
-  {
-   "id": "rac-tee",
-   "name": "Raccoon Tee",
-   "cat": "tees",
-   "collection": "raccoon",
-   "blank": "tee",
-   "price": 40,
-   "colours": [
-    "black",
-    "white",
-    "grey"
-   ],
-   "sizes": "apparel",
-   "badge": "New",
-   "stage": "Tee",
-   "placement": "Raccoon 10 in on the chest · small at the back neck",
-   "desc": "7.5 oz max heavyweight cotton, boxy cut. The red raccoon, big on the chest.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 25,
-      "x": 0.5,
-      "y": 4
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 1
-     }
-    ]
-   }
+  "logos": {
+    "raccoon": {
+      "label": "Raccoon head (red)",
+      "light": "raccoon-red.png",
+      "dark": "raccoon-red.png",
+      "monoLight": "raccoon.png",
+      "monoDark": "raccoon-black.png"
+    },
+    "raccoonMono": {
+      "label": "Raccoon head (one colour)",
+      "light": "raccoon.png",
+      "dark": "raccoon-black.png"
+    },
+    "lockup": {
+      "label": "Raccoon lockup (red)",
+      "light": "raccoon-lockup-red-white.png",
+      "dark": "raccoon-lockup-red-black.png",
+      "monoLight": "raccoon-lockup-white.png",
+      "monoDark": "raccoon-lockup-black.png"
+    },
+    "lockupMono": {
+      "label": "Raccoon lockup (one colour)",
+      "light": "raccoon-lockup-white.png",
+      "dark": "raccoon-lockup-black.png"
+    },
+    "stacked": {
+      "label": "Stacked wordmark",
+      "light": "sg-stacked-white.png",
+      "dark": "sg-stacked-black.png"
+    },
+    "sleeve": {
+      "label": "One-line wordmark (sleeves)",
+      "light": "sg-2024-white.png",
+      "dark": "sg-2024-black.png"
+    },
+    "box": {
+      "label": "Box logo",
+      "light": "box-logo.png",
+      "dark": "box-logo.png"
+    },
+    "eq": {
+      "label": "OG Entertainment (EQ)",
+      "light": "sg-entertainment-white.png",
+      "dark": "sg-entertainment-white.png"
+    },
+    "og17": {
+      "label": "2017 stacked wordmark",
+      "light": "sg-2017-stacked-white.png",
+      "dark": "sg-2017-stacked-black.png"
+    },
+    "tns": {
+      "label": "#TEAMNOSLEEP one line",
+      "light": "tns-white.png",
+      "dark": "tns-black.png"
+    },
+    "tnsStack": {
+      "label": "#TEAM / NO SLEEP stacked",
+      "light": "tns-stack-white.png",
+      "dark": "tns-stack-black.png"
+    },
+    "lfdg": {
+      "label": "LIVE FAST / DIE GOODZ stacked",
+      "light": "lfdg-white.png",
+      "dark": "lfdg-black.png"
+    },
+    "lfdgLine": {
+      "label": "LIVE FAST DIE GOODZ one line",
+      "light": "lfdg-line-white.png",
+      "dark": "lfdg-line-black.png"
+    }
   },
-  {
-   "id": "tns-tee",
-   "name": "Team No Sleep Tee",
-   "cat": "tees",
-   "collection": "raccoon",
-   "blank": "tee",
-   "price": 42,
-   "colours": [
-    "black",
-    "white",
-    "red"
-   ],
-   "sizes": "apparel",
-   "badge": "New",
-   "stage": "",
-   "placement": "#TEAMNOSLEEP stacked across the chest · raccoon at the back neck",
-   "desc": "For the ones still up at 4am. #TEAMNOSLEEP stacked big across the chest on 7.5 oz max heavyweight cotton. Raccoon at the back neck.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "tnsStack",
-      "w": 32,
-      "x": 0.5,
-      "y": 5
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 1
-     }
-    ]
-   }
-  },
-  {
-   "id": "lockup-tee",
-   "name": "Lockup Tee",
-   "cat": "tees",
-   "collection": "raccoon",
-   "blank": "tee",
-   "price": 42,
-   "colours": [
-    "black",
-    "white",
-    "forest"
-   ],
-   "sizes": "apparel",
-   "badge": "",
-   "stage": "",
-   "placement": "Flyer lockup on the chest",
-   "desc": "The raccoon locked over the stacked wordmark, exactly as it appears on the flyer.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "lockup",
-      "w": 26,
-      "x": 0.5,
-      "y": 3
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 1
-     }
-    ]
-   }
-  },
-  {
-   "id": "bigback-tee",
-   "name": "Big Back Tee",
-   "cat": "tees",
-   "collection": "raccoon",
-   "blank": "tee",
-   "price": 44,
-   "colours": [
-    "black",
-    "white",
-    "sand"
-   ],
-   "sizes": "apparel",
-   "badge": "",
-   "stage": "",
-   "placement": "Left chest raccoon · 14 in lockup on the back",
-   "desc": "Small on the front, huge on the back. The one people read from across the room.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 9,
-      "x": 0.76,
-      "y": 2
-     }
-    ],
-    "back": [
-     {
-      "logo": "lockup",
-      "w": 34,
-      "x": 0.5,
-      "y": 4
-     }
-    ]
-   }
-  },
-  {
-   "id": "stacked-tee",
-   "name": "Stacked Tee",
-   "cat": "tees",
-   "collection": "raccoon",
-   "blank": "tee",
-   "price": 38,
-   "colours": [
-    "black",
-    "white",
-    "red"
-   ],
-   "sizes": "apparel",
-   "badge": "",
-   "stage": "",
-   "placement": "Stacked wordmark across the chest",
-   "desc": "STRAIGHT over GOODZ, the current wordmark on its own. 7.5 oz max heavyweight cotton.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "stacked",
-      "w": 32,
-      "x": 0.5,
-      "y": 5
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 1
-     }
-    ]
-   }
-  },
-  {
-   "id": "longsleeve",
-   "name": "Longsleeve",
-   "cat": "tees",
-   "collection": "raccoon",
-   "blank": "longsleeve",
-   "price": 55,
-   "colours": [
-    "black",
-    "white"
-   ],
-   "sizes": "apparel",
-   "badge": "",
-   "stage": "",
-   "placement": "Left chest raccoon · wordmark down the sleeve · lockup on the back",
-   "desc": "Heavyweight longsleeve with the wordmark printed down the left arm.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 9,
-      "x": 0.76,
-      "y": 2
-     }
-    ],
-    "back": [
-     {
-      "logo": "lockup",
-      "w": 30,
-      "x": 0.5,
-      "y": 4
-     }
-    ],
-    "side": [
-     {
-      "logo": "sleeve",
-      "w": 5,
-      "x": 0.5,
-      "y": 3,
-      "rot": -90,
-      "fit": "h"
-     }
-    ]
-   }
-  },
-  {
-   "id": "og-eq-tee",
-   "name": "OG Entertainment Tee",
-   "cat": "tees",
-   "collection": "archive",
-   "blank": "tee",
-   "price": 38,
-   "colours": [
-    "black"
-   ],
-   "sizes": "apparel",
-   "badge": "OG",
-   "stage": "",
-   "placement": "Original EQ logo on the chest",
-   "desc": "The original 2012 Straight Goodz Entertainment mark with the equalizer bars. Black only. Printed big.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "eq",
-      "w": 28,
-      "x": 0.5,
-      "y": 3
-     }
-    ],
-    "back": [
-     {
-      "logo": "raccoonMono",
-      "w": 7,
-      "x": 0.5,
-      "y": 1
-     }
-    ]
-   }
-  },
-  {
-   "id": "og-eq-hoodie",
-   "name": "OG Entertainment Hoodie",
-   "cat": "hoodies",
-   "collection": "archive",
-   "blank": "hoodie",
-   "price": 90,
-   "colours": [
-    "black"
-   ],
-   "sizes": "apparel",
-   "badge": "OG",
-   "stage": "",
-   "placement": "EQ logo on the chest · stacked wordmark at the back neck",
-   "desc": "The EQ logo on 10 oz heavyweight fleece. Stacked wordmark at the back neck so you know it's current stock.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "eq",
-      "w": 24,
-      "x": 0.5,
-      "y": 0.5
-     }
-    ],
-    "back": [
-     {
-      "logo": "stacked",
-      "w": 9,
-      "x": 0.5,
-      "y": 4
-     }
-    ]
-   }
-  },
-  {
-   "id": "og-17-tee",
-   "name": "'17 Stacked Tee",
-   "cat": "tees",
-   "collection": "archive",
-   "blank": "tee",
-   "price": 38,
-   "colours": [
-    "white",
-    "black",
-    "sand"
-   ],
-   "sizes": "apparel",
-   "badge": "OG",
-   "stage": "",
-   "placement": "2017 stacked wordmark on the chest",
-   "desc": "The 2017 stacked wordmark from the Instagram days. Clean and simple.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "og17",
-      "w": 24,
-      "x": 0.5,
-      "y": 4
-     }
-    ],
-    "back": []
-   }
-  },
-  {
-   "id": "dad-cap",
-   "name": "Raccoon Dad Cap",
-   "cat": "accessories",
-   "collection": "raccoon",
-   "blank": "cap",
-   "price": 35,
-   "colours": [
-    "black",
-    "sand",
-    "forest"
-   ],
-   "sizes": "none",
-   "badge": "",
-   "stage": "",
-   "placement": "Embroidered raccoon, front panel",
-   "desc": "Unstructured six-panel cap with brass buckle. Raccoon embroidered up front. One size.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 6,
-      "x": 0.5,
-      "y": 0,
-      "fit": "h"
-     }
-    ],
-    "back": []
-   }
-  },
-  {
-   "id": "beanie",
-   "name": "Cuffed Beanie",
-   "cat": "accessories",
-   "collection": "raccoon",
-   "blank": "beanie",
-   "price": 30,
-   "colours": [
-    "black",
-    "red",
-    "grey"
-   ],
-   "sizes": "none",
-   "badge": "New",
-   "stage": "",
-   "placement": "Stacked wordmark embroidered on the cuff",
-   "desc": "Rib knit cuffed beanie with the stacked wordmark embroidered on the cuff.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "stacked",
-      "w": 4,
-      "x": 0.5,
-      "y": 0.2,
-      "fit": "h"
-     }
-    ]
-   }
-  },
-  {
-   "id": "tote",
-   "name": "Lockup Tote",
-   "cat": "accessories",
-   "collection": "raccoon",
-   "blank": "tote",
-   "price": 25,
-   "colours": [
-    "black",
-    "sand"
-   ],
-   "sizes": "none",
-   "badge": "",
-   "stage": "",
-   "placement": "Lockup, one side",
-   "desc": "Cotton canvas tote with long handles. Fits records.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "lockup",
-      "w": 24,
-      "x": 0.5,
-      "y": 1
-     }
-    ]
-   }
-  },
-  {
-   "id": "sticker-pack",
-   "name": "Raccoon Sticker 3-pack",
-   "cat": "accessories",
-   "collection": "raccoon",
-   "blank": "sticker",
-   "price": 8,
-   "colours": [
-    "white",
-    "black"
-   ],
-   "sizes": "none",
-   "badge": "",
-   "stage": "",
-   "placement": "Die-cut vinyl",
-   "desc": "Weatherproof vinyl. Three per pack for laptops, cases and poles.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "raccoon",
-      "w": 0,
-      "x": 0.5,
-      "y": null
-     }
-    ]
-   }
-  },
-  {
-   "id": "og-17-sticker",
-   "name": "'17 Stacked Sticker",
-   "cat": "accessories",
-   "collection": "archive",
-   "blank": "sticker",
-   "price": 5,
-   "colours": [
-    "white",
-    "black"
-   ],
-   "sizes": "none",
-   "badge": "OG",
-   "stage": "",
-   "placement": "Die-cut vinyl",
-   "desc": "3-inch die-cut vinyl sticker.",
-   "paymentLink": "",
-   "prints": {
-    "front": [
-     {
-      "logo": "og17",
-      "w": 0,
-      "x": 0.5,
-      "y": null
-     }
-    ]
-   }
-  }
- ],
- "lookbook": [
-  {
-   "id": "bigback-hoodie",
-   "colour": "black",
-   "face": "back",
-   "bg": "#d9321f",
-   "title": "Big back energy"
-  },
-  {
-   "id": "varsity-jacket",
-   "colour": "red",
-   "face": "back",
-   "bg": "#efe9dc",
-   "title": "Numbered run of 50"
-  },
-  {
-   "id": "windbreaker",
-   "colour": "grey",
-   "face": "back",
-   "bg": "#0f0f11",
-   "title": "Built for the walk home"
-  }
- ]
+  "products": [
+    {
+      "id": "bigback-hoodie",
+      "name": "Big Back Hoodie",
+      "cat": "hoodies",
+      "collection": "raccoon",
+      "blank": "hoodie",
+      "price": 95,
+      "colours": [
+        "black",
+        "grey",
+        "forest"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "",
+      "placement": "Left chest raccoon · 14 in lockup across the back",
+      "desc": "10 oz heavyweight fleece, oversized drop shoulder, double-lined hood, flat drawcords. The raccoon sits small on the chest and the full lockup takes the whole back.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 9,
+            "x": 0.76,
+            "y": 1.5
+          }
+        ],
+        "back": [
+          {
+            "logo": "lockup",
+            "w": 30,
+            "x": 0.5,
+            "y": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "lockup-hoodie",
+      "name": "Lockup Hoodie",
+      "cat": "hoodies",
+      "collection": "raccoon",
+      "blank": "hoodie",
+      "price": 90,
+      "colours": [
+        "black",
+        "white",
+        "navy"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "Hoodie",
+      "placement": "Chest lockup · raccoon at the back neck",
+      "desc": "The flyer logo, front and centre on 10 oz heavyweight fleece. Kangaroo pocket, ribbed cuffs and hem.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "lockup",
+            "w": 24,
+            "x": 0.5,
+            "y": 1
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "lfdg-hoodie",
+      "name": "Live Fast Die Goodz Hoodie",
+      "cat": "hoodies",
+      "collection": "raccoon",
+      "blank": "hoodie",
+      "price": 95,
+      "colours": [
+        "black",
+        "grey",
+        "forest"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "Live Fast",
+      "placement": "Left chest raccoon · LIVE FAST DIE GOODZ across the back",
+      "desc": "Raccoon on the left chest, LIVE FAST DIE GOODZ stacked big across the back. 10 oz oversized heavyweight fleece.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 9,
+            "x": 0.76,
+            "y": 1.5
+          }
+        ],
+        "back": [
+          {
+            "logo": "lfdg",
+            "w": 32,
+            "x": 0.5,
+            "y": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "tns-hoodie",
+      "name": "Team No Sleep Hoodie",
+      "cat": "hoodies",
+      "collection": "raccoon",
+      "blank": "hoodie",
+      "price": 95,
+      "colours": [
+        "black",
+        "grey",
+        "navy"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "No Sleep",
+      "placement": "Left chest raccoon · #TEAMNOSLEEP down the sleeve · lockup across the back",
+      "desc": "The late-night hoodie. #TEAMNOSLEEP runs down the left sleeve, raccoon on the chest, full lockup across the back. 10 oz heavyweight fleece.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 9,
+            "x": 0.76,
+            "y": 1.5
+          }
+        ],
+        "back": [
+          {
+            "logo": "lockup",
+            "w": 30,
+            "x": 0.5,
+            "y": 7
+          }
+        ],
+        "side": [
+          {
+            "logo": "tns",
+            "w": 5.5,
+            "x": 0.5,
+            "y": 4,
+            "rot": -90,
+            "fit": "h"
+          }
+        ]
+      }
+    },
+    {
+      "id": "box-hoodie",
+      "name": "Box Logo Hoodie",
+      "cat": "hoodies",
+      "collection": "raccoon",
+      "blank": "hoodie",
+      "price": 90,
+      "colours": [
+        "black",
+        "grey",
+        "sand",
+        "navy"
+      ],
+      "sizes": "apparel",
+      "badge": "",
+      "stage": "",
+      "placement": "Red box logo, centre chest · raccoon at the back neck",
+      "desc": "A small red box with the stacked wordmark, centre chest. Clean, quiet, instantly Goodz.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "box",
+            "w": 13,
+            "x": 0.5,
+            "y": 4
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "zip-hoodie",
+      "name": "Full Zip Hoodie",
+      "cat": "hoodies",
+      "collection": "raccoon",
+      "blank": "zip",
+      "price": 110,
+      "colours": [
+        "black",
+        "grey",
+        "forest"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "Zip",
+      "placement": "Left chest raccoon · wordmark down the sleeve · lockup on the back",
+      "desc": "Heavy blend zip hoodie with split pocket and double-lined hood. Raccoon on the chest, wordmark down the left sleeve, lockup on the back.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 9,
+            "x": 0.8,
+            "y": 1.5
+          }
+        ],
+        "back": [
+          {
+            "logo": "lockup",
+            "w": 30,
+            "x": 0.5,
+            "y": 7
+          }
+        ],
+        "side": [
+          {
+            "logo": "sleeve",
+            "w": 5,
+            "x": 0.5,
+            "y": 3,
+            "rot": -90,
+            "fit": "h"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stacked-crew",
+      "name": "Stacked Crewneck",
+      "cat": "sweaters",
+      "collection": "raccoon",
+      "blank": "crew",
+      "price": 75,
+      "colours": [
+        "black",
+        "grey",
+        "forest",
+        "sand"
+      ],
+      "sizes": "apparel",
+      "badge": "",
+      "stage": "Crew",
+      "placement": "Stacked wordmark across the chest · wordmark on the sleeve",
+      "desc": "10 oz heavyweight fleece crewneck with wide ribbing. STRAIGHT over GOODZ across the chest, the one-line wordmark down the sleeve.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "stacked",
+            "w": 29,
+            "x": 0.5,
+            "y": 6
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1
+          }
+        ],
+        "side": [
+          {
+            "logo": "sleeve",
+            "w": 5,
+            "x": 0.5,
+            "y": 3,
+            "rot": -90,
+            "fit": "h"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tonal-crew",
+      "name": "Tonal Crewneck",
+      "cat": "sweaters",
+      "collection": "raccoon",
+      "blank": "crew",
+      "price": 80,
+      "colours": [
+        "black",
+        "navy"
+      ],
+      "sizes": "apparel",
+      "badge": "",
+      "stage": "",
+      "placement": "Black-on-black lockup, high-density print",
+      "desc": "The lockup printed tone on tone, raised high-density ink you feel before you see. Black on black.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "lockupMono",
+            "w": 24,
+            "x": 0.5,
+            "y": 5,
+            "opacity": 0.3
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1,
+            "opacity": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "id": "windbreaker",
+      "name": "Zip Windbreaker",
+      "cat": "jackets",
+      "collection": "raccoon",
+      "blank": "windbreaker",
+      "price": 140,
+      "colours": [
+        "black",
+        "grey",
+        "navy"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "Windbreaker",
+      "placement": "Left chest lockup · raccoon 13 in on the back",
+      "desc": "Water-resistant lightweight nylon windbreaker with hood, full zip and mesh lining. One-colour lockup on the chest, the big red raccoon on the back.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "lockupMono",
+            "w": 9,
+            "x": 0.78,
+            "y": 2
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoon",
+            "w": 32,
+            "x": 0.5,
+            "y": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "varsity-jacket",
+      "name": "Varsity Jacket",
+      "cat": "jackets",
+      "collection": "raccoon",
+      "blank": "varsity",
+      "price": 220,
+      "colours": [
+        "black",
+        "red"
+      ],
+      "sizes": "apparel",
+      "badge": "Limited",
+      "stage": "Varsity",
+      "placement": "Raccoon on the chest · lockup across the back · wordmark on the sleeve",
+      "desc": "Heavyweight letterman jacket with contrast sleeves, striped rib collar, cuffs and hem, and snap front. Raccoon on the chest, lockup across the back. Numbered run of 50.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 9,
+            "x": 0.5,
+            "y": 1.5
+          }
+        ],
+        "back": [
+          {
+            "logo": "lockup",
+            "w": 30,
+            "x": 0.5,
+            "y": 5
+          }
+        ],
+        "side": [
+          {
+            "logo": "sleeve",
+            "w": 6,
+            "x": 0.5,
+            "y": 5,
+            "rot": -90,
+            "fit": "h",
+            "ink": {
+              "black": "dark",
+              "red": "light"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rac-tee",
+      "name": "Raccoon Tee",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "tee",
+      "price": 40,
+      "colours": [
+        "black",
+        "white",
+        "grey"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "Tee",
+      "placement": "Raccoon 10 in on the chest · small at the back neck",
+      "desc": "7.5 oz max heavyweight cotton, boxy cut. The red raccoon, big on the chest.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 25,
+            "x": 0.5,
+            "y": 4
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "lfdg-tee",
+      "name": "Live Fast Die Goodz Tee",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "tee",
+      "price": 42,
+      "colours": [
+        "black",
+        "white",
+        "red"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "",
+      "placement": "LIVE FAST DIE GOODZ stacked across the chest · raccoon at the back neck",
+      "desc": "The motto, stacked big across the chest in condensed black type on 7.5 oz max heavyweight cotton. Raccoon at the back neck.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "lfdg",
+            "w": 32,
+            "x": 0.5,
+            "y": 5
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "tns-tee",
+      "name": "Team No Sleep Tee",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "tee",
+      "price": 42,
+      "colours": [
+        "black",
+        "white",
+        "red"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "",
+      "placement": "#TEAMNOSLEEP stacked across the chest · raccoon at the back neck",
+      "desc": "For the ones still up at 4am. #TEAMNOSLEEP stacked big across the chest on 7.5 oz max heavyweight cotton. Raccoon at the back neck.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "tnsStack",
+            "w": 32,
+            "x": 0.5,
+            "y": 5
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "lockup-tee",
+      "name": "Lockup Tee",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "tee",
+      "price": 42,
+      "colours": [
+        "black",
+        "white",
+        "forest"
+      ],
+      "sizes": "apparel",
+      "badge": "",
+      "stage": "",
+      "placement": "Flyer lockup on the chest",
+      "desc": "The raccoon locked over the stacked wordmark, exactly as it appears on the flyer.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "lockup",
+            "w": 26,
+            "x": 0.5,
+            "y": 3
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "bigback-tee",
+      "name": "Big Back Tee",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "tee",
+      "price": 44,
+      "colours": [
+        "black",
+        "white",
+        "sand"
+      ],
+      "sizes": "apparel",
+      "badge": "",
+      "stage": "",
+      "placement": "Left chest raccoon · 14 in lockup on the back",
+      "desc": "Small on the front, huge on the back. The one people read from across the room.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 9,
+            "x": 0.76,
+            "y": 2
+          }
+        ],
+        "back": [
+          {
+            "logo": "lockup",
+            "w": 34,
+            "x": 0.5,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "stacked-tee",
+      "name": "Stacked Tee",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "tee",
+      "price": 38,
+      "colours": [
+        "black",
+        "white",
+        "red"
+      ],
+      "sizes": "apparel",
+      "badge": "",
+      "stage": "",
+      "placement": "Stacked wordmark across the chest",
+      "desc": "STRAIGHT over GOODZ, the current wordmark on its own. 7.5 oz max heavyweight cotton.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "stacked",
+            "w": 32,
+            "x": 0.5,
+            "y": 5
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "longsleeve",
+      "name": "Longsleeve",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "longsleeve",
+      "price": 55,
+      "colours": [
+        "black",
+        "white"
+      ],
+      "sizes": "apparel",
+      "badge": "",
+      "stage": "",
+      "placement": "Left chest raccoon · wordmark down the sleeve · lockup on the back",
+      "desc": "Heavyweight longsleeve with the wordmark printed down the left arm.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 9,
+            "x": 0.76,
+            "y": 2
+          }
+        ],
+        "back": [
+          {
+            "logo": "lockup",
+            "w": 30,
+            "x": 0.5,
+            "y": 4
+          }
+        ],
+        "side": [
+          {
+            "logo": "sleeve",
+            "w": 5,
+            "x": 0.5,
+            "y": 3,
+            "rot": -90,
+            "fit": "h"
+          }
+        ]
+      }
+    },
+    {
+      "id": "og-eq-tee",
+      "name": "OG Entertainment Tee",
+      "cat": "tees",
+      "collection": "archive",
+      "blank": "tee",
+      "price": 38,
+      "colours": [
+        "black"
+      ],
+      "sizes": "apparel",
+      "badge": "OG",
+      "stage": "",
+      "placement": "Original EQ logo on the chest",
+      "desc": "The original 2012 Straight Goodz Entertainment mark with the equalizer bars. Black only. Printed big.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "eq",
+            "w": 28,
+            "x": 0.5,
+            "y": 3
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 7,
+            "x": 0.5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "og-eq-hoodie",
+      "name": "OG Entertainment Hoodie",
+      "cat": "hoodies",
+      "collection": "archive",
+      "blank": "hoodie",
+      "price": 90,
+      "colours": [
+        "black"
+      ],
+      "sizes": "apparel",
+      "badge": "OG",
+      "stage": "",
+      "placement": "EQ logo on the chest · stacked wordmark at the back neck",
+      "desc": "The EQ logo on 10 oz heavyweight fleece. Stacked wordmark at the back neck so you know it's current stock.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "eq",
+            "w": 24,
+            "x": 0.5,
+            "y": 0.5
+          }
+        ],
+        "back": [
+          {
+            "logo": "stacked",
+            "w": 9,
+            "x": 0.5,
+            "y": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "og-17-tee",
+      "name": "'17 Stacked Tee",
+      "cat": "tees",
+      "collection": "archive",
+      "blank": "tee",
+      "price": 38,
+      "colours": [
+        "white",
+        "black",
+        "sand"
+      ],
+      "sizes": "apparel",
+      "badge": "OG",
+      "stage": "",
+      "placement": "2017 stacked wordmark on the chest",
+      "desc": "The 2017 stacked wordmark from the Instagram days. Clean and simple.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "og17",
+            "w": 24,
+            "x": 0.5,
+            "y": 4
+          }
+        ],
+        "back": []
+      }
+    },
+    {
+      "id": "dad-cap",
+      "name": "Raccoon Dad Cap",
+      "cat": "accessories",
+      "collection": "raccoon",
+      "blank": "cap",
+      "price": 35,
+      "colours": [
+        "black",
+        "sand",
+        "forest"
+      ],
+      "sizes": "none",
+      "badge": "",
+      "stage": "",
+      "placement": "Embroidered raccoon, front panel",
+      "desc": "Unstructured six-panel cap with brass buckle. Raccoon embroidered up front. One size.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 6,
+            "x": 0.5,
+            "y": 0,
+            "fit": "h"
+          }
+        ],
+        "back": []
+      }
+    },
+    {
+      "id": "beanie",
+      "name": "Cuffed Beanie",
+      "cat": "accessories",
+      "collection": "raccoon",
+      "blank": "beanie",
+      "price": 30,
+      "colours": [
+        "black",
+        "red",
+        "grey"
+      ],
+      "sizes": "none",
+      "badge": "New",
+      "stage": "",
+      "placement": "Stacked wordmark embroidered on the cuff",
+      "desc": "Rib knit cuffed beanie with the stacked wordmark embroidered on the cuff.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "stacked",
+            "w": 4,
+            "x": 0.5,
+            "y": 0.2,
+            "fit": "h"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tote",
+      "name": "Lockup Tote",
+      "cat": "accessories",
+      "collection": "raccoon",
+      "blank": "tote",
+      "price": 25,
+      "colours": [
+        "black",
+        "sand"
+      ],
+      "sizes": "none",
+      "badge": "",
+      "stage": "",
+      "placement": "Lockup, one side",
+      "desc": "Cotton canvas tote with long handles. Fits records.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "lockup",
+            "w": 24,
+            "x": 0.5,
+            "y": 1
+          }
+        ]
+      },
+      "hidden": true
+    },
+    {
+      "id": "sticker-pack",
+      "name": "Raccoon Sticker 3-pack",
+      "cat": "accessories",
+      "collection": "raccoon",
+      "blank": "sticker",
+      "price": 8,
+      "colours": [
+        "white",
+        "black"
+      ],
+      "sizes": "none",
+      "badge": "",
+      "stage": "",
+      "placement": "Die-cut vinyl",
+      "desc": "Weatherproof vinyl. Three per pack for laptops, cases and poles.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 0,
+            "x": 0.5,
+            "y": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "og-17-sticker",
+      "name": "'17 Stacked Sticker",
+      "cat": "accessories",
+      "collection": "archive",
+      "blank": "sticker",
+      "price": 5,
+      "colours": [
+        "white",
+        "black"
+      ],
+      "sizes": "none",
+      "badge": "OG",
+      "stage": "",
+      "placement": "Die-cut vinyl",
+      "desc": "3-inch die-cut vinyl sticker.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "og17",
+            "w": 0,
+            "x": 0.5,
+            "y": null
+          }
+        ]
+      }
+    }
+  ],
+  "lookbook": [
+    {
+      "id": "bigback-hoodie",
+      "colour": "black",
+      "face": "back",
+      "bg": "#d9321f",
+      "title": "Big back energy"
+    },
+    {
+      "id": "varsity-jacket",
+      "colour": "red",
+      "face": "back",
+      "bg": "#efe9dc",
+      "title": "Numbered run of 50"
+    },
+    {
+      "id": "windbreaker",
+      "colour": "grey",
+      "face": "back",
+      "bg": "#0f0f11",
+      "title": "Built for the walk home"
+    }
+  ]
 }

@@ -29,6 +29,7 @@ assets/mockups/       generated product photos, one folder per product
 assets/blanks/        generated unprinted blank photos, used by the admin's print editor
 assets/logos/         logo files
 tools/mockups.py      the photo generator (see "Product photos")
+tools/printful_sync.py   pushes the catalogue into a Printful store (see "Fulfilment with Printful")
 .github/workflows/build.yml   regenerates photos and deploys on every push to main
 ```
 
@@ -81,6 +82,26 @@ Set one of these in `CONFIG` at the top of `js/store.js`:
 1. **One checkout page.** Put a Square Online or Stripe checkout URL in `checkoutUrl`. The cart button sends shoppers there.
 2. **Payment links per product.** Fill `paymentLink` on each product with a Square or Stripe payment link. Checkout lists one link per cart line.
 3. **Nothing.** Shoppers copy their order as text and send it to `orderContact`. You reply with a payment link.
+
+## Fulfilment with Printful
+
+The product photos are composited on Printful's own studio shots of each blank, so what Printful ships is what the site shows. `tools/printful_sync.py` pushes the whole catalogue into a Printful store: one Printful product per catalogue product and colour, with every size, the retail price, and the print files positioned in the printfile's pixels by the same centimetre rules the photos use.
+
+1. In the Printful dashboard add a store of type **Manual order platform / API** (Stores > Add store). The token on file is for the account, so it works for the new store too; note the store id from the store's URL.
+2. Push `main` so `assets/print/` and `assets/mockups/` are public (Printful fetches print files by URL).
+3. Run:
+
+```
+PRINTFUL_TOKEN=... PRINTFUL_STORE_ID=... python3 tools/printful_sync.py --dry-run   # look first
+PRINTFUL_TOKEN=... PRINTFUL_STORE_ID=... python3 tools/printful_sync.py             # create or replace everything
+python3 tools/printful_sync.py --check                                              # stock by region, base cost, margin
+```
+
+Products are matched by external id (`<product>--<colour>`), so re-running after a catalogue change replaces them in place. Stickers have no Printful blank and are skipped. Caps and beanies are set up as embroidery with white or black thread; Printful charges a one-time digitising fee per embroidery file.
+
+Known limits from `--check` at the time of writing: Printful's Canadian facility stocks only the longsleeve, cap and beanie. The hoodies, crewnecks, zip, tees and windbreaker ship from the US. The Shaka Wear tee, the windbreaker and the varsity jacket are not offered to Canadian addresses at all, and the AS Colour tote is out of stock everywhere (it is hidden in the catalogue). Base costs in `--check` cover one print placement; Printful adds a few dollars for each extra placement (back, sleeve) and shipping is on top.
+
+Orders: with a Manual order / API store, orders placed on the site arrive as the order email from checkout and are entered in Printful by hand (Orders > New order, pick the synced product), or a small webhook service can create them automatically from a payment provider's event. The admin's checkout settings are unchanged either way.
 
 ## Going live
 

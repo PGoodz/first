@@ -58,6 +58,9 @@ BLANKS = {
                     "flatten": {"front": ["front"]}},   # positioning windows baked into the front photo: rebuild the fabric under them
     "varsity":     {"pid": 1465, "name": "AWDis JH043 letterman jacket", "label": "Varsity jacket",
                     "views": {"front": "chest_left_dtf", "back": "back_dtf", "side": "long_sleeve_left_dtf"}},
+    "aop":         {"pid": 1482, "name": "All-over print oversized cotton tee", "label": "All-over tee",
+                    "views": {"front": "front_dtfabric", "back": "back_dtfabric", "side": "sleeve_left_dtfabric"},
+                    "flat_views": ["side"]},
     "cap":         {"pid": 206,  "name": "Yupoong 6245CM dad hat", "label": "Dad cap",
                     "views": {"front": "embroidery_front_large", "back": "embroidery_back"}},
     "beanie":      {"pid": 266,  "name": "Yupoong 1501KC cuffed beanie", "label": "Beanie",

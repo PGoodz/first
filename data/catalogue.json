@@ -59,7 +59,8 @@
         "varsity": "Jet Black/Arctic White",
         "cap": "Black",
         "beanie": "Black",
-        "tote": "Black"
+        "tote": "Black",
+        "aop": "White"
       }
     },
     "white": {
@@ -74,7 +75,8 @@
         "tee": "White",
         "longsleeve": "White",
         "cap": "White",
-        "beanie": "White"
+        "beanie": "White",
+        "aop": "White"
       }
     },
     "grey": {
@@ -223,6 +225,36 @@
       "label": "LIVE FAST DIE GOODZ one line",
       "light": "lfdg-line-white.png",
       "dark": "lfdg-line-black.png"
+    },
+    "aopRedWhite": {
+      "label": "All-over raccoons, red on white",
+      "light": "aop-red-white.png",
+      "dark": "aop-red-white.png"
+    },
+    "aopRedWhiteSleeve": {
+      "label": "All-over raccoons sleeve, red on white",
+      "light": "aop-red-white-sleeve.png",
+      "dark": "aop-red-white-sleeve.png"
+    },
+    "aopWhiteBlack": {
+      "label": "All-over raccoons, white on black",
+      "light": "aop-white-black.png",
+      "dark": "aop-white-black.png"
+    },
+    "aopWhiteBlackSleeve": {
+      "label": "All-over raccoons sleeve, white on black",
+      "light": "aop-white-black-sleeve.png",
+      "dark": "aop-white-black-sleeve.png"
+    },
+    "aopRedBlack": {
+      "label": "All-over raccoons, red on black",
+      "light": "aop-red-black.png",
+      "dark": "aop-red-black.png"
+    },
+    "aopRedBlackSleeve": {
+      "label": "All-over raccoons sleeve, red on black",
+      "light": "aop-red-black-sleeve.png",
+      "dark": "aop-red-black-sleeve.png"
     }
   },
   "products": [
@@ -445,8 +477,8 @@
           {
             "logo": "raccoon",
             "w": 9,
-            "x": 0.84,
-            "y": 7
+            "x": 0.72,
+            "y": 4
           }
         ],
         "back": [
@@ -720,6 +752,156 @@
             "w": 7,
             "x": 0.5,
             "y": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "aop-tee-red-black",
+      "name": "All-Over Raccoon Tee · Black/Red",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "aop",
+      "price": 68,
+      "colours": [
+        "black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": "All-over",
+      "stage": "",
+      "placement": "Hand-painted raccoons printed edge to edge, front, back and sleeves",
+      "desc": "Raccoons at every size, painted on with a dry brush and printed edge to edge on an oversized cotton tee. Red on black. Cut and sewn to order, so the pattern runs over the seams.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "aopRedBlack",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "back": [
+          {
+            "logo": "aopRedBlack",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "side": [
+          {
+            "logo": "aopRedBlackSleeve",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "aop-tee-white-black",
+      "name": "All-Over Raccoon Tee · Black",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "aop",
+      "price": 68,
+      "colours": [
+        "black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": "All-over",
+      "stage": "",
+      "placement": "Hand-painted raccoons printed edge to edge, front, back and sleeves",
+      "desc": "Raccoons at every size, painted on with a dry brush and printed edge to edge on an oversized cotton tee. White on black. Cut and sewn to order, so the pattern runs over the seams.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "aopWhiteBlack",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "back": [
+          {
+            "logo": "aopWhiteBlack",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "side": [
+          {
+            "logo": "aopWhiteBlackSleeve",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "aop-tee-red-white",
+      "name": "All-Over Raccoon Tee · White",
+      "cat": "tees",
+      "collection": "raccoon",
+      "blank": "aop",
+      "price": 68,
+      "colours": [
+        "white"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": "All-over",
+      "stage": "",
+      "placement": "Hand-painted raccoons printed edge to edge, front, back and sleeves",
+      "desc": "Raccoons at every size, painted on with a dry brush and printed edge to edge on an oversized cotton tee. Red on white. Cut and sewn to order, so the pattern runs over the seams.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "aopRedWhite",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "back": [
+          {
+            "logo": "aopRedWhite",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "side": [
+          {
+            "logo": "aopRedWhiteSleeve",
+            "w": 89,
+            "x": 0.5,
+            "y": 0
           }
         ]
       }

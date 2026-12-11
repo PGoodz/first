@@ -79,7 +79,7 @@ def scatter(size, rng, big=3, mid=7, small=22, margin=-0.18):
         w = int(W * frac); h = int(w * HEAD_ALPHA.height / HEAD_ALPHA.width)
         for _ in range(400):
             x = rng.uniform(margin * w, W - (1 + margin) * w); y = rng.uniform(margin * h, H - (1 + margin) * h)
-            box = (x + w * 0.12, y + h * 0.12, x + w * 0.88, y + h * 0.88)
+            box = (x + w * 0.2, y + h * 0.2, x + w * 0.8, y + h * 0.8)   # boxes shrunk so heads overlap at the edges like paint
             if all(box[2] < p[0] or box[0] > p[2] or box[3] < p[1] or box[1] > p[3] for p in placed):
                 placed.append(box); yield (int(x), int(y), w, rng.uniform(-22, 22))
                 break
@@ -93,14 +93,14 @@ def panel(size, ink, bg, seed, counts):
         m = painted_head(w, rng).rotate(rot, expand=True, resample=Image.BICUBIC)
         layer = Image.new("RGBA", m.size, ink + (0,)); layer.putalpha(m)
         out.alpha_composite(layer, (x - (m.width - w) // 2, y - (m.height - int(w * HEAD_ALPHA.height / HEAD_ALPHA.width)) // 2))
-    return out.resize(size, Image.LANCZOS).convert("RGB")
+    return out.resize(size, Image.LANCZOS).convert("RGB").quantize(colors=48, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
 
 
 def main():
     ways = [("aop-red-white", RED, WHITE), ("aop-white-black", WHITE, BLACK), ("aop-red-black", RED, BLACK)]
     for name, ink, bg in ways:
-        panel(PANEL, ink, bg, 7, (3, 7, 22)).save(os.path.join(LOGOS, f"{name}.png"), optimize=True)
-        panel(SLEEVE, ink, bg, 11, (1, 3, 9)).save(os.path.join(LOGOS, f"{name}-sleeve.png"), optimize=True)
+        panel(PANEL, ink, bg, 7, (4, 11, 46)).save(os.path.join(LOGOS, f"{name}.png"), optimize=True)
+        panel(SLEEVE, ink, bg, 11, (2, 5, 16)).save(os.path.join(LOGOS, f"{name}-sleeve.png"), optimize=True)
         print("wrote", name)
 
 

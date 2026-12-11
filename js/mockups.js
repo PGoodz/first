@@ -523,5 +523,44 @@ const MOCKUPS = {
     "front": "assets/mockups/og-17-sticker/black-front"
    }
   }
+ },
+ "aop-tee-red-black": {
+  "blank": "All-over print oversized cotton tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/aop-tee-red-black/black-front",
+    "back": "assets/mockups/aop-tee-red-black/black-back"
+   }
+  }
+ },
+ "aop-tee-white-black": {
+  "blank": "All-over print oversized cotton tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/aop-tee-white-black/black-front",
+    "back": "assets/mockups/aop-tee-white-black/black-back"
+   }
+  }
+ },
+ "aop-tee-red-white": {
+  "blank": "All-over print oversized cotton tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "white": {
+    "front": "assets/mockups/aop-tee-red-white/white-front",
+    "back": "assets/mockups/aop-tee-red-white/white-back"
+   }
+  }
  }
 };

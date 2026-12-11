@@ -1,6 +1,6 @@
 """
-Bats & Subs all-over pattern for the yoga shorts: bats, kettlebells on skulls, skulls, dumbbells, plates,
-chains, pentagrams, moons, sparkles, the Goodz raccoon and subwoofers. Bone white and red on black.
+Bats & Subs all-over pattern for the yoga shorts: bats, headphones on skulls, skulls, plates, chains,
+CN Towers, bass clefs, pentagrams, moons, sparkles, the Goodz raccoon and subwoofers. Bone white and red on black.
 Each motif is drawn as SVG and rendered with the headless Chromium that ships with Playwright, then
 scattered with Pillow at Printful's print-file sizes:
 
@@ -43,13 +43,6 @@ def bat(up=False):
     # fur lines on body
     for y in (200,215,230,245): b.append(f'<path d="M{200-20+ (y-200)//4},{y} L{200+20-(y-200)//4},{y}" stroke="{BLACK}" stroke-width="2" opacity=".5"/>')
     return "".join(b)
-def barbell(y, x0=40, x1=360, col=BONE):
-    g=[f'<rect x="{x0}" y="{y-7}" width="{x1-x0}" height="14" rx="4" fill="{col}"/>']
-    for x in (x0+8, x1-8-26):
-        g.append(f'<rect x="{x}" y="{y-42}" width="26" height="84" rx="6" fill="{col}"/>')
-        g.append(f'<rect x="{x+(30 if x<200 else -18)}" y="{y-30}" width="18" height="60" rx="5" fill="{col}"/>')
-        g.append(f'<rect x="{x+6}" y="{y-26}" width="4" height="52" rx="2" fill="{BLACK}" opacity=".6"/>')
-    return "".join(g)
 def skull(cx=200, cy=200, k=1.0, col=BONE):
     g=f'<g transform="translate({cx},{cy}) scale({k}) translate(-200,-200)">'
     g+=f'<circle cx="200" cy="170" r="92" fill="{col}"/>'
@@ -61,15 +54,37 @@ def skull(cx=200, cy=200, k=1.0, col=BONE):
     g+=f'<path d="M170,95 L182,122 L172,140" fill="none" stroke="{BLACK}" stroke-width="3"/>'   # crack
     return g+'</g>'
 SYM={}
+def bass_clef(col=RED, dots=None):
+    """The F clef: a head, a curl up and over, a long tail, and the two dots."""
+    dots = dots or col
+    return (f'<path d="M108,122 C125,85 165,68 205,68 C270,68 305,112 305,170 C305,262 220,330 98,374 L90,356 '
+            f'C195,312 252,250 252,172 C252,124 232,96 200,96 C172,96 150,110 142,128 Z" fill="{col}"/>'
+            f'<circle cx="128" cy="150" r="40" fill="{col}"/><circle cx="342" cy="125" r="20" fill="{dots}"/><circle cx="342" cy="215" r="20" fill="{dots}"/>')
+def cn_tower(body=BONE, band=RED):
+    """Toronto's CN Tower: antenna with its red light, the SkyPod, the main pod with its window band, the tapering shaft."""
+    return (f'<polygon points="197,14 203,14 205,112 195,112" fill="{body}"/><circle cx="200" cy="12" r="6" fill="{RED}"/>'
+            f'<ellipse cx="200" cy="118" rx="15" ry="7" fill="{body}"/><polygon points="194,118 206,118 205,152 195,152" fill="{body}"/>'
+            f'<ellipse cx="200" cy="158" rx="34" ry="9" fill="{body}"/><rect x="150" y="160" width="100" height="24" rx="11" fill="{body}"/>'
+            f'<rect x="156" y="167" width="88" height="8" rx="4" fill="{band}"/><polygon points="152,182 248,182 222,202 178,202" fill="{body}"/>'
+            f'<polygon points="190,202 210,202 228,378 172,378" fill="{body}"/><line x1="200" y1="210" x2="200" y2="376" stroke="{BLACK}" stroke-width="3" opacity=".55"/>'
+            f'<rect x="160" y="377" width="80" height="11" rx="3" fill="{body}"/>')
 SYM["bat"]=bat()
-SYM["bat_lift"]=bat(up=True)+barbell(78)
+SYM["bat_lift"]=bat(up=True)+f'<g transform="translate(140,-8) scale(0.3)">{bass_clef(BONE, RED)}</g>'   # a bat holding up a bass clef
+SYM["bassclef"]=bass_clef(RED)
+SYM["bassclef_bone"]=bass_clef(BONE, RED)
+SYM["cntower"]=cn_tower(BONE, RED)
+SYM["cntower_red"]=cn_tower(RED, BONE)
 SYM["skull"]=skull()
-SYM["kettlebell"]=(f'<path d="M118,180 C118,60 282,60 282,180" fill="none" stroke="{BONE}" stroke-width="30" stroke-linecap="round"/>'
-    f'<path d="M118,180 C118,60 282,60 282,180" fill="none" stroke="{BLACK}" stroke-width="8" stroke-linecap="round" opacity=".45"/>'
-    f'<circle cx="200" cy="245" r="108" fill="{RED}" stroke="{BONE}" stroke-width="7"/>'
-    + pentagram(200,245,60,BONE,6)
-    + skull(120,350,.42)+skull(200,372,.46)+skull(282,350,.42)+skull(158,392,.34)+skull(245,394,.34))
-SYM["dumbbell"]=barbell(200, 50, 350)
+def cup(x):
+    return (f'<rect x="{x}" y="186" width="86" height="118" rx="30" fill="{RED}" stroke="{BONE}" stroke-width="8"/>'
+            f'<rect x="{x + 14}" y="200" width="58" height="90" rx="20" fill="none" stroke="{BLACK}" stroke-width="4" opacity=".35"/>'
+            + pentagram(x + 43, 245, 26, BONE, 4))
+SYM["headphones"]=(f'<path d="M100,214 C96,66 304,66 300,214" fill="none" stroke="{BONE}" stroke-width="28" stroke-linecap="round"/>'
+    f'<path d="M100,214 C96,66 304,66 300,214" fill="none" stroke="{BLACK}" stroke-width="8" stroke-linecap="round" opacity=".45"/>'
+    f'<rect x="84" y="166" width="32" height="40" rx="8" fill="{BONE}"/><rect x="284" y="166" width="32" height="40" rx="8" fill="{BONE}"/>'
+    + cup(56) + cup(258)
+    + f'<path d="M99,304 C110,340 150,330 160,352" fill="none" stroke="{BONE}" stroke-width="6" stroke-linecap="round"/>'   # the cable, coiling into the skulls
+    + skull(118,352,.4)+skull(200,372,.44)+skull(284,352,.4)+skull(158,394,.32)+skull(244,396,.32))   # DJ headphones resting on a pile of skulls
 SYM["plate"]=(f'<circle cx="200" cy="200" r="150" fill="{BONE}"/><circle cx="200" cy="200" r="122" fill="none" stroke="{BLACK}" stroke-width="6"/>'
     f'<circle cx="200" cy="200" r="58" fill="{RED}" stroke="{BLACK}" stroke-width="6"/><circle cx="200" cy="200" r="26" fill="{BLACK}"/>'
     + "".join(f'<circle cx="{200+math.cos(a)*92:.1f}" cy="{200+math.sin(a)*92:.1f}" r="6" fill="{BLACK}"/>' for a in [i*math.tau/6 for i in range(6)]))
@@ -119,18 +134,19 @@ def scatter(size, seed, scale=1.0):
                 placed.append(b); out.alpha_composite(im,(int(x),int(y))); return True
         return False
     area=W*H/(7050*2700)
-    hero=["kettlebell","sub","raccoon","bat_lift","plate","sub_stack","bat_sub","raccoon","kettlebell","sub","raccoon_red","bat_lift","plate","raccoon","sub","kettlebell","bat_sub","sub_stack","raccoon","bat_lift","plate","raccoon_red"]
-    mid=["bat","skull","dumbbell","chain","pentagram","bat","raccoon","sub","skull","chain","bat","dumbbell","pentagram","bat","raccoon","skull","chain","bat","dumbbell","sub","bat","pentagram","skull","raccoon","chain","bat","dumbbell","bat","skull","raccoon_red"]
+    hero=["headphones","sub","raccoon","bat_lift","plate","sub_stack","bat_sub","raccoon","headphones","sub","raccoon_red","bat_lift","plate","raccoon","sub","headphones","bat_sub","sub_stack","raccoon","bat_lift","plate","raccoon_red"]
+    mid=["bat","skull","cntower","chain","pentagram","bat","raccoon","sub","skull","chain","bat","bassclef","pentagram","bat","raccoon","skull","chain","bat","cntower_red","sub","bat","pentagram","skull","raccoon","chain","bat","bassclef_bone","bat","skull","raccoon_red"]
     small=["sparkle","moon","sparkle","pentagram","sparkle","moon","sparkle","bat","sparkle_bone","sparkle","moon","sparkle","pentagram","sparkle","skull","sparkle","moon","sparkle","sparkle_bone"]
     n_hero=round(len(hero)*area); n_mid=round(len(mid)*2*area); n_small=round(len(small)*9*area)
-    sizes={"kettlebell":(560,660),"sub":(430,520),"sub_stack":(380,440),"raccoon":(520,680),"raccoon_red":(480,600),"bat_lift":(560,680),"plate":(380,440),"bat_sub":(520,600)}
+    sizes={"headphones":(560,660),"sub":(430,520),"sub_stack":(380,440),"raccoon":(520,680),"raccoon_red":(480,600),"bat_lift":(560,680),"plate":(380,440),"bat_sub":(520,600)}
     for i in range(n_hero):
         n=hero[i%len(hero)]; lo,hi=sizes[n]
         put(n, rng.uniform(lo,hi)*scale, rng.uniform(-22,22), shrink=0.1)
-    msizes={"bat":(300,400),"skull":(230,300),"dumbbell":(340,440),"chain":(380,520),"pentagram":(200,280),"raccoon":(260,360),"sub":(220,290),"raccoon_red":(240,320)}
+    msizes={"bat":(300,400),"skull":(230,300),"cntower":(130,165),"cntower_red":(120,150),"bassclef":(240,300),"bassclef_bone":(220,280),"chain":(380,520),"pentagram":(200,280),"raccoon":(260,360),"sub":(220,290),"raccoon_red":(240,320)}
     for i in range(n_mid):
         n=mid[i%len(mid)]; lo,hi=msizes[n]
-        put(n, rng.uniform(lo,hi)*scale, rng.uniform(-30,30) if n!="chain" else rng.uniform(-70,70), shrink=0.06)
+        rot = rng.uniform(-70,70) if n=="chain" else rng.uniform(-9,9) if n.startswith("cntower") else rng.uniform(-30,30)   # towers stay nearly upright
+        put(n, rng.uniform(lo,hi)*scale, rot, shrink=0.06)
     ssizes={"sparkle":(60,130),"sparkle_bone":(50,90),"moon":(110,170),"pentagram":(90,150),"bat":(120,180),"skull":(100,140)}
     for i in range(n_small):
         n=small[i%len(small)]; lo,hi=ssizes[n]

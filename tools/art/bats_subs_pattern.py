@@ -6,6 +6,8 @@ scattered with Pillow at Printful's print-file sizes:
 
     assets/logos/bats-subs.png        7050 x 2700, the legs (printfile 131 of the all-over yoga shorts)
     assets/logos/bats-subs-belt.png   3000 x 1050, the waistband
+    assets/logos/bats-subs-trunks.png 7650 x 4050, the men's swim trunks (front and back panels)
+    assets/logos/bats-subs-pocket.png 600 x 1725, the trunks' pocket
 
     python3 tools/art/bats_subs_pattern.py
 """
@@ -158,3 +160,6 @@ if __name__=="__main__":
     q=lambda im: im.convert("RGB").quantize(colors=64, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
     q(scatter((7050,2700),7)).save(os.path.join(LOGOS,"bats-subs.png"),optimize=True); print("wrote bats-subs.png")
     q(scatter((3000,1050),11,scale=0.62)).save(os.path.join(LOGOS,"bats-subs-belt.png"),optimize=True); print("wrote bats-subs-belt.png")
+    # men's swim trunks (Printful 571): one print file for the front and back panels, one for the pocket
+    q(scatter((7650,4050),15,scale=1.1)).save(os.path.join(LOGOS,"bats-subs-trunks.png"),optimize=True); print("wrote bats-subs-trunks.png")
+    q(scatter((600,1725),19,scale=0.55)).save(os.path.join(LOGOS,"bats-subs-pocket.png"),optimize=True); print("wrote bats-subs-pocket.png")

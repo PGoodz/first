@@ -19,7 +19,8 @@ BG = 12           # the black of the fabric
 INK = (30, 46)    # tones for the darkest and the lightest parts of the art
 
 PAIRS = [("aop-white-black.png", "aop-blackout.png"), ("aop-white-black-sleeve.png", "aop-blackout-sleeve.png"),
-         ("bats-subs.png", "bats-subs-blackout.png"), ("bats-subs-belt.png", "bats-subs-belt-blackout.png")]
+         ("bats-subs.png", "bats-subs-blackout.png"), ("bats-subs-belt.png", "bats-subs-belt-blackout.png"),
+         ("bats-subs-trunks.png", "bats-subs-trunks-blackout.png"), ("bats-subs-pocket.png", "bats-subs-pocket-blackout.png")]
 
 
 def tonal(src):

@@ -16,7 +16,9 @@ Each image costs about 25 cents, so it only runs the shots you name:
     OPENAI_API_KEY=... python3 tools/model_shots.py bigback-subs            # one shot
     OPENAI_API_KEY=... python3 tools/model_shots.py bigback-subs --n 2      # two takes
     python3 tools/model_shots.py --import moth-boy-fit file1.png file2.png  # add photos made elsewhere
+    python3 tools/model_shots.py --edit assets/models/moth-boy-fit-1 "Replace only ..." ref.jpg   # change one detail
 
+A shot can name "identity": a photo (e.g. assets/models/moth-boy-fit-1.jpg) of the person to keep across a series.
 Look at every take before publishing it: the model can misdraw a print. Delete a bad take's files
 and its entry under the product's "models".
 """
@@ -33,8 +35,11 @@ KEY = os.environ.get("OPENAI_API_KEY", "proxy-injected")
 
 def prompt_for(shot):
     views = " and ".join(shot["views"])
-    return (f"{SHOTS['style']}\n\n{shot['scene']}\n\nThe model is {shot['person']}. {shot['pose']}\n\n"
-            f"They wear {shot['garment']}. The reference photos show that exact garment ({views} views): "
+    who = (f"The model is the same person as in the first reference photo: keep their face, hair, skin tone and build "
+           f"exactly, but not that photo's clothes, pose or background. ({shot['person']}.)") if shot.get("identity") else f"The model is {shot['person']}."
+    refs = "The other reference photos" if shot.get("identity") else "The reference photos"
+    return (f"{SHOTS['style']}\n\n{shot['scene']}\n\n{who} {shot['pose']}\n\n"
+            f"They wear {shot['garment']}. {refs} show that exact garment ({views} views): "
             "reproduce its artwork exactly, with the same design, colours, size and position on the garment, "
             "printed flat on the fabric and following its folds. Do not invent other logos, text or graphics, "
             "and do not change the print. No watermark.")
@@ -67,6 +72,8 @@ def next_n(shot_id):
 
 def generate(shot, takes=1):
     refs = []
+    if shot.get("identity"):   # a photo of the model to keep the same person across a series
+        refs.append(os.path.join(ROOT, shot["identity"]))
     for pid in shot["products"]:
         for v in shot["views"]:
             f = os.path.join(ROOT, "assets", "mockups", pid, f"{shot['colour']}-{v}-m.jpg")
@@ -88,9 +95,33 @@ def generate(shot, takes=1):
             print(f"  {stem}  ({d.get('usage', {}).get('total_tokens', '?')} tokens)")
 
 
+def edit(stem, instruction, refs):
+    """Change one thing in an existing model photo (say, a print that was redesigned) and keep the rest:
+    the photo is sent first, the references after it. The photo is replaced under the same name."""
+    src = os.path.join(ROOT, stem + ".jpg")
+    with tempfile.TemporaryDirectory() as tmp:
+        png = os.path.join(tmp, "in.png"); Image.open(src).convert("RGB").save(png)
+        pf = os.path.join(tmp, "prompt.txt")
+        open(pf, "w").write("Edit the first image. Keep the person, face, hair, pose, expression, every other garment, the background, "
+                            "the lighting, the framing and the camera angle exactly the same. " + instruction + " No watermark.")
+        out = os.path.join(tmp, "out.json")
+        cmd = ["curl", "-s", "-m", "600", "https://api.openai.com/v1/images/edits", "-H", f"Authorization: Bearer {KEY}",
+               "-F", f"model={MODEL}", "-F", f"image[]=@{png}"] + sum((["-F", f"image[]=@{os.path.join(ROOT, r)}"] for r in refs), []) + \
+              ["-F", f"prompt=<{pf}", "-F", "size=1024x1536", "-F", "quality=high", "-F", "n=1", "-o", out]
+        subprocess.run(cmd, check=True)
+        d = json.load(open(out))
+        if "data" not in d: sys.exit(f"{stem}: {d.get('error', d)}")
+        res = os.path.join(tmp, "res.png"); open(res, "wb").write(base64.b64decode(d["data"][0]["b64_json"]))
+        web_sizes(res, os.path.basename(stem))
+        print(f"  edited {stem}  ({d.get('usage', {}).get('total_tokens', '?')} tokens)")
+
+
 def main():
     args = sys.argv[1:]
     os.makedirs(OUT, exist_ok=True)
+    if args and args[0] == "--edit":
+        stem, instruction, *refs = args[1:]
+        return edit(stem, instruction, refs)
     shots = {s["id"]: s for s in SHOTS["shots"]}
     if args and args[0] == "--import":
         shot = shots[args[1]]

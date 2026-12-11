@@ -34,16 +34,16 @@ def noise(w, h, rng, cell, stretch=1.0, angle=0.0):
     return np.asarray(n.crop((x, y, x + w, y + h))).astype(np.float32) / 255.0
 
 
-def crack(draw, rnd, w, h, x, y, ang, length, width):
+def crack(draws, rnd, w, h, x, y, ang, length, width):
     """A break: a jagged random walk that thins out as it runs, with the odd forked hairline."""
     steps = int(length / 14)
     for i in range(steps):
         ang += rnd.uniform(-0.45, 0.45)
         nx, ny = x + math.cos(ang) * 14, y + math.sin(ang) * 14
         wd = max(1, int(width * (1 - i / steps) + rnd.uniform(-1, 1)))
-        draw.line((x, y, nx, ny), fill=0, width=wd)
+        for draw, fill in draws: draw.line((x, y, nx, ny), fill=fill, width=wd)
         if rnd.random() < 0.06:
-            crack(draw, rnd, w, h, x, y, ang + rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.2), length * 0.25, max(1, wd // 2))
+            crack(draws, rnd, w, h, x, y, ang + rnd.choice((-1, 1)) * rnd.uniform(0.6, 1.2), length * 0.25, max(1, wd // 2))
         x, y = nx, ny
 
 
@@ -74,6 +74,9 @@ def paint():
 
     m = Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "L")
     dr = ImageDraw.Draw(m)
+    # everything the paint lost: on a backed print the cuts go through the backing too, down to the garment
+    cuts = Image.fromarray(np.where(gaps, 235, 0).astype("uint8"), "L")
+    dc = ImageDraw.Draw(cuts)
     # 3. scratches: long thin cuts, most running one way like a blade dragged across
     for _ in range(170):
         ang = math.radians(rnd.gauss(-30, 16) if rnd.random() < 0.8 else rnd.uniform(0, 180))
@@ -83,10 +86,11 @@ def paint():
         for _ in range(4):
             x += math.cos(ang) * L / 4 + rnd.uniform(-3, 3); y += math.sin(ang) * L / 4 + rnd.uniform(-3, 3)
             pts.append((x, y))
-        dr.line(pts, fill=0, width=rnd.choice((2, 2, 3, 3, 4, 6)))
+        wd = rnd.choice((2, 2, 3, 3, 4, 6))
+        dr.line(pts, fill=0, width=wd); dc.line(pts, fill=255, width=wd)
     # 4. breaks: a handful of cracks right through the raccoon and the letters
     for _ in range(9):
-        crack(dr, rnd, W, H, rnd.uniform(0.1, 0.9) * W, rnd.uniform(0.1, 0.9) * H, rnd.uniform(0, math.tau), rnd.uniform(0.25, 0.6) * W, rnd.uniform(7, 15))
+        crack(((dr, 0), (dc, 255)), rnd, W, H, rnd.uniform(0.1, 0.9) * W, rnd.uniform(0.1, 0.9) * H, rnd.uniform(0, math.tau), rnd.uniform(0.25, 0.6) * W, rnd.uniform(7, 15))
     # 5. paint flicks and drips around the mark
     for _ in range(140):
         r = rnd.uniform(2, 11) if rnd.random() < 0.85 else rnd.uniform(12, 20)
@@ -101,7 +105,7 @@ def paint():
         y0 = ys.max(); L = rnd.uniform(18, 70); wd = rnd.uniform(5, 9)
         dr.rounded_rectangle((x - wd / 2, y0 - 4, x + wd / 2, min(H - 2, y0 + L)), radius=wd / 2, fill=235)
 
-    return m.filter(ImageFilter.GaussianBlur(0.6)), base
+    return m.filter(ImageFilter.GaussianBlur(0.6)), base, cuts.filter(ImageFilter.GaussianBlur(0.6))
 
 
 def backing(base, rng):
@@ -149,14 +153,19 @@ def layered(layers, size):
 # The painted print in a few colourways. The plain red reads as a raccoon only on dark garments: its
 # dark mask is the garment showing through, so on grey the mask goes light and the face changes.
 BLACK, WHITE = (18, 18, 20), (244, 241, 234)
-def variants(m, base, rng):
+def cut(layer, cuts):
+    """Take the scratches, breaks and dry-brush gaps out of a layer, so the garment shows through them."""
+    return Image.fromarray((np.asarray(layer).astype(np.float32) * (1 - np.asarray(cuts).astype(np.float32) / 255)).astype("uint8"), "L")
+
+
+def variants(m, base, rng, cuts):
     size = m.size
-    back = backing(base, rng)
+    back = cut(backing(base, rng), cuts)
     clean = base.filter(ImageFilter.MinFilter(3))
-    key = Image.fromarray(np.clip(np.asarray(back.filter(ImageFilter.MaxFilter(17))).astype(int) - np.asarray(back).astype(int), 0, 255).astype("uint8"))
+    key = cut(Image.fromarray(np.clip(np.asarray(back.filter(ImageFilter.MaxFilter(17))).astype(int) - np.asarray(back).astype(int), 0, 255).astype("uint8")), cuts)
     return {
         "raccoon-lockup-painted-red.png":           layered([(m, RED)], size),                          # dark garments
-        "raccoon-lockup-painted-red-black.png":     layered([(back, BLACK), (m, RED)], size),           # red on a black backing: any garment
+        "raccoon-lockup-painted-red-black.png":     layered([(back, BLACK), (m, RED)], size),           # red on a black backing (the raccoon's mask); scratches cut through to the garment
         "raccoon-lockup-painted-red-white.png":     layered([(clean, WHITE), (m, RED)], size),          # red painted over white: the scratches show white
         "raccoon-lockup-painted-white.png":         layered([(m, WHITE)], size),                        # one colour, light: grey and colours
         "raccoon-lockup-painted-red-black-key.png": layered([(key, WHITE), (back, BLACK), (m, RED)], size),   # black backing with a white keyline
@@ -165,8 +174,8 @@ def variants(m, base, rng):
 
 def main(names=None):
     rng = np.random.default_rng(SEED + 1)
-    m, base = paint()
-    for name, im in variants(m, base, rng).items():
+    m, base, cuts = paint()
+    for name, im in variants(m, base, rng, cuts).items():
         if names and name not in names: continue
         im.save(os.path.join(LOGOS, name), optimize=True)
         print("wrote", name, im.size)

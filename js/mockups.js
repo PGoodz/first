@@ -12,6 +12,10 @@ const MOCKUPS = {
     "back": "assets/mockups/bigback-hoodie/black-back",
     "backCut": "assets/mockups/bigback-hoodie/black-back-cut.png"
    },
+   "blackout": {
+    "front": "assets/mockups/bigback-hoodie/blackout-front",
+    "back": "assets/mockups/bigback-hoodie/blackout-back"
+   },
    "grey": {
     "front": "assets/mockups/bigback-hoodie/grey-front",
     "back": "assets/mockups/bigback-hoodie/grey-back"
@@ -20,7 +24,8 @@ const MOCKUPS = {
     "front": "assets/mockups/bigback-hoodie/forest-front",
     "back": "assets/mockups/bigback-hoodie/forest-back"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "lockup-hoodie": {
   "blank": "Bella + Canvas 4719 heavyweight hoodie",
@@ -33,6 +38,10 @@ const MOCKUPS = {
     "front": "assets/mockups/lockup-hoodie/black-front",
     "back": "assets/mockups/lockup-hoodie/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/lockup-hoodie/blackout-front",
+    "back": "assets/mockups/lockup-hoodie/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/lockup-hoodie/white-front",
     "back": "assets/mockups/lockup-hoodie/white-back"
@@ -41,7 +50,8 @@ const MOCKUPS = {
     "front": "assets/mockups/lockup-hoodie/navy-front",
     "back": "assets/mockups/lockup-hoodie/navy-back"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "lfdg-hoodie": {
   "blank": "Bella + Canvas 4719 heavyweight hoodie",
@@ -54,6 +64,10 @@ const MOCKUPS = {
     "front": "assets/mockups/lfdg-hoodie/black-front",
     "back": "assets/mockups/lfdg-hoodie/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/lfdg-hoodie/blackout-front",
+    "back": "assets/mockups/lfdg-hoodie/blackout-back"
+   },
    "grey": {
     "front": "assets/mockups/lfdg-hoodie/grey-front",
     "back": "assets/mockups/lfdg-hoodie/grey-back"
@@ -62,7 +76,8 @@ const MOCKUPS = {
     "front": "assets/mockups/lfdg-hoodie/forest-front",
     "back": "assets/mockups/lfdg-hoodie/forest-back"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "tns-hoodie": {
   "blank": "Bella + Canvas 4719 heavyweight hoodie",
@@ -78,6 +93,11 @@ const MOCKUPS = {
     "back": "assets/mockups/tns-hoodie/black-back",
     "side": "assets/mockups/tns-hoodie/black-side"
    },
+   "blackout": {
+    "front": "assets/mockups/tns-hoodie/blackout-front",
+    "back": "assets/mockups/tns-hoodie/blackout-back",
+    "side": "assets/mockups/tns-hoodie/blackout-side"
+   },
    "grey": {
     "front": "assets/mockups/tns-hoodie/grey-front",
     "back": "assets/mockups/tns-hoodie/grey-back",
@@ -88,7 +108,8 @@ const MOCKUPS = {
     "back": "assets/mockups/tns-hoodie/navy-back",
     "side": "assets/mockups/tns-hoodie/navy-side"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "box-hoodie": {
   "blank": "Bella + Canvas 4719 heavyweight hoodie",
@@ -100,6 +121,10 @@ const MOCKUPS = {
    "black": {
     "front": "assets/mockups/box-hoodie/black-front",
     "back": "assets/mockups/box-hoodie/black-back"
+   },
+   "blackout": {
+    "front": "assets/mockups/box-hoodie/blackout-front",
+    "back": "assets/mockups/box-hoodie/blackout-back"
    },
    "grey": {
     "front": "assets/mockups/box-hoodie/grey-front",
@@ -113,7 +138,8 @@ const MOCKUPS = {
     "front": "assets/mockups/box-hoodie/navy-front",
     "back": "assets/mockups/box-hoodie/navy-back"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "zip-hoodie": {
   "blank": "Gildan 18600 heavy blend zip hoodie",
@@ -128,6 +154,11 @@ const MOCKUPS = {
     "back": "assets/mockups/zip-hoodie/black-back",
     "side": "assets/mockups/zip-hoodie/black-side"
    },
+   "blackout": {
+    "front": "assets/mockups/zip-hoodie/blackout-front",
+    "back": "assets/mockups/zip-hoodie/blackout-back",
+    "side": "assets/mockups/zip-hoodie/blackout-side"
+   },
    "grey": {
     "front": "assets/mockups/zip-hoodie/grey-front",
     "back": "assets/mockups/zip-hoodie/grey-back",
@@ -138,7 +169,8 @@ const MOCKUPS = {
     "back": "assets/mockups/zip-hoodie/forest-back",
     "side": "assets/mockups/zip-hoodie/forest-side"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "stacked-crew": {
   "blank": "Bella + Canvas 4711 heavyweight crewneck",
@@ -152,6 +184,11 @@ const MOCKUPS = {
     "front": "assets/mockups/stacked-crew/black-front",
     "back": "assets/mockups/stacked-crew/black-back",
     "side": "assets/mockups/stacked-crew/black-side"
+   },
+   "blackout": {
+    "front": "assets/mockups/stacked-crew/blackout-front",
+    "back": "assets/mockups/stacked-crew/blackout-back",
+    "side": "assets/mockups/stacked-crew/blackout-side"
    },
    "grey": {
     "front": "assets/mockups/stacked-crew/grey-front",
@@ -168,7 +205,8 @@ const MOCKUPS = {
     "back": "assets/mockups/stacked-crew/sand-back",
     "side": "assets/mockups/stacked-crew/sand-side"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "tonal-crew": {
   "blank": "Bella + Canvas 4711 heavyweight crewneck",
@@ -181,11 +219,16 @@ const MOCKUPS = {
     "front": "assets/mockups/tonal-crew/black-front",
     "back": "assets/mockups/tonal-crew/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/tonal-crew/blackout-front",
+    "back": "assets/mockups/tonal-crew/blackout-back"
+   },
    "navy": {
     "front": "assets/mockups/tonal-crew/navy-front",
     "back": "assets/mockups/tonal-crew/navy-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "windbreaker": {
   "blank": "Independent Trading EXP54LWZ windbreaker",
@@ -199,6 +242,10 @@ const MOCKUPS = {
     "back": "assets/mockups/windbreaker/black-back",
     "backCut": "assets/mockups/windbreaker/black-back-cut.png"
    },
+   "blackout": {
+    "front": "assets/mockups/windbreaker/blackout-front",
+    "back": "assets/mockups/windbreaker/blackout-back"
+   },
    "grey": {
     "front": "assets/mockups/windbreaker/grey-front",
     "back": "assets/mockups/windbreaker/grey-back"
@@ -207,7 +254,8 @@ const MOCKUPS = {
     "front": "assets/mockups/windbreaker/navy-front",
     "back": "assets/mockups/windbreaker/navy-back"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "varsity-jacket": {
   "blank": "AWDis JH043 letterman jacket",
@@ -241,6 +289,10 @@ const MOCKUPS = {
     "front": "assets/mockups/rac-tee/black-front",
     "back": "assets/mockups/rac-tee/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/rac-tee/blackout-front",
+    "back": "assets/mockups/rac-tee/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/rac-tee/white-front",
     "back": "assets/mockups/rac-tee/white-back"
@@ -249,7 +301,8 @@ const MOCKUPS = {
     "front": "assets/mockups/rac-tee/grey-front",
     "back": "assets/mockups/rac-tee/grey-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "rac-big-tee": {
   "blank": "Shaka Wear max heavyweight tee",
@@ -262,6 +315,10 @@ const MOCKUPS = {
     "front": "assets/mockups/rac-big-tee/black-front",
     "back": "assets/mockups/rac-big-tee/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/rac-big-tee/blackout-front",
+    "back": "assets/mockups/rac-big-tee/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/rac-big-tee/white-front",
     "back": "assets/mockups/rac-big-tee/white-back"
@@ -270,7 +327,8 @@ const MOCKUPS = {
     "front": "assets/mockups/rac-big-tee/grey-front",
     "back": "assets/mockups/rac-big-tee/grey-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "lfdg-tee": {
   "blank": "Shaka Wear max heavyweight tee",
@@ -284,6 +342,10 @@ const MOCKUPS = {
     "frontCut": "assets/mockups/lfdg-tee/black-front-cut.png",
     "back": "assets/mockups/lfdg-tee/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/lfdg-tee/blackout-front",
+    "back": "assets/mockups/lfdg-tee/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/lfdg-tee/white-front",
     "back": "assets/mockups/lfdg-tee/white-back"
@@ -292,7 +354,8 @@ const MOCKUPS = {
     "front": "assets/mockups/lfdg-tee/red-front",
     "back": "assets/mockups/lfdg-tee/red-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "tns-tee": {
   "blank": "Shaka Wear max heavyweight tee",
@@ -305,6 +368,10 @@ const MOCKUPS = {
     "front": "assets/mockups/tns-tee/black-front",
     "back": "assets/mockups/tns-tee/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/tns-tee/blackout-front",
+    "back": "assets/mockups/tns-tee/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/tns-tee/white-front",
     "back": "assets/mockups/tns-tee/white-back"
@@ -313,7 +380,8 @@ const MOCKUPS = {
     "front": "assets/mockups/tns-tee/red-front",
     "back": "assets/mockups/tns-tee/red-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "lockup-tee": {
   "blank": "Shaka Wear max heavyweight tee",
@@ -326,6 +394,10 @@ const MOCKUPS = {
     "front": "assets/mockups/lockup-tee/black-front",
     "back": "assets/mockups/lockup-tee/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/lockup-tee/blackout-front",
+    "back": "assets/mockups/lockup-tee/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/lockup-tee/white-front",
     "back": "assets/mockups/lockup-tee/white-back"
@@ -334,7 +406,8 @@ const MOCKUPS = {
     "front": "assets/mockups/lockup-tee/forest-front",
     "back": "assets/mockups/lockup-tee/forest-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "bigback-tee": {
   "blank": "Shaka Wear max heavyweight tee",
@@ -347,6 +420,10 @@ const MOCKUPS = {
     "front": "assets/mockups/bigback-tee/black-front",
     "back": "assets/mockups/bigback-tee/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/bigback-tee/blackout-front",
+    "back": "assets/mockups/bigback-tee/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/bigback-tee/white-front",
     "back": "assets/mockups/bigback-tee/white-back"
@@ -355,7 +432,8 @@ const MOCKUPS = {
     "front": "assets/mockups/bigback-tee/sand-front",
     "back": "assets/mockups/bigback-tee/sand-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "stacked-tee": {
   "blank": "Shaka Wear max heavyweight tee",
@@ -368,6 +446,10 @@ const MOCKUPS = {
     "front": "assets/mockups/stacked-tee/black-front",
     "back": "assets/mockups/stacked-tee/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/stacked-tee/blackout-front",
+    "back": "assets/mockups/stacked-tee/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/stacked-tee/white-front",
     "back": "assets/mockups/stacked-tee/white-back"
@@ -376,7 +458,8 @@ const MOCKUPS = {
     "front": "assets/mockups/stacked-tee/red-front",
     "back": "assets/mockups/stacked-tee/red-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "longsleeve": {
   "blank": "Bella + Canvas 3501 long sleeve",
@@ -391,12 +474,18 @@ const MOCKUPS = {
     "back": "assets/mockups/longsleeve/black-back",
     "side": "assets/mockups/longsleeve/black-side"
    },
+   "blackout": {
+    "front": "assets/mockups/longsleeve/blackout-front",
+    "back": "assets/mockups/longsleeve/blackout-back",
+    "side": "assets/mockups/longsleeve/blackout-side"
+   },
    "white": {
     "front": "assets/mockups/longsleeve/white-front",
     "back": "assets/mockups/longsleeve/white-back",
     "side": "assets/mockups/longsleeve/white-side"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "og-eq-tee": {
   "blank": "Shaka Wear max heavyweight tee",
@@ -408,8 +497,13 @@ const MOCKUPS = {
    "black": {
     "front": "assets/mockups/og-eq-tee/black-front",
     "back": "assets/mockups/og-eq-tee/black-back"
+   },
+   "blackout": {
+    "front": "assets/mockups/og-eq-tee/blackout-front",
+    "back": "assets/mockups/og-eq-tee/blackout-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "og-eq-hoodie": {
   "blank": "Bella + Canvas 4719 heavyweight hoodie",
@@ -422,8 +516,13 @@ const MOCKUPS = {
     "front": "assets/mockups/og-eq-hoodie/black-front",
     "frontCut": "assets/mockups/og-eq-hoodie/black-front-cut.png",
     "back": "assets/mockups/og-eq-hoodie/black-back"
+   },
+   "blackout": {
+    "front": "assets/mockups/og-eq-hoodie/blackout-front",
+    "back": "assets/mockups/og-eq-hoodie/blackout-back"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "og-17-tee": {
   "blank": "Shaka Wear max heavyweight tee",
@@ -440,11 +539,16 @@ const MOCKUPS = {
     "front": "assets/mockups/og-17-tee/black-front",
     "back": "assets/mockups/og-17-tee/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/og-17-tee/blackout-front",
+    "back": "assets/mockups/og-17-tee/blackout-back"
+   },
    "sand": {
     "front": "assets/mockups/og-17-tee/sand-front",
     "back": "assets/mockups/og-17-tee/sand-back"
    }
-  }
+  },
+  "blackout": "Tonal black print, matte"
  },
  "dad-cap": {
   "blank": "Yupoong 6245CM dad hat",
@@ -457,6 +561,10 @@ const MOCKUPS = {
     "front": "assets/mockups/dad-cap/black-front",
     "back": "assets/mockups/dad-cap/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/dad-cap/blackout-front",
+    "back": "assets/mockups/dad-cap/blackout-back"
+   },
    "sand": {
     "front": "assets/mockups/dad-cap/sand-front",
     "back": "assets/mockups/dad-cap/sand-back"
@@ -465,7 +573,8 @@ const MOCKUPS = {
     "front": "assets/mockups/dad-cap/forest-front",
     "back": "assets/mockups/dad-cap/forest-back"
    }
-  }
+  },
+  "blackout": "Black embroidery"
  },
  "beanie": {
   "blank": "Yupoong 1501KC cuffed beanie",
@@ -476,13 +585,17 @@ const MOCKUPS = {
    "black": {
     "front": "assets/mockups/beanie/black-front"
    },
+   "blackout": {
+    "front": "assets/mockups/beanie/blackout-front"
+   },
    "red": {
     "front": "assets/mockups/beanie/red-front"
    },
    "grey": {
     "front": "assets/mockups/beanie/grey-front"
    }
-  }
+  },
+  "blackout": "Black embroidery"
  },
  "tote": {
   "blank": "AS Colour 1001 cotton tote",
@@ -549,8 +662,13 @@ const MOCKUPS = {
    "black": {
     "front": "assets/mockups/aop-tee-white-black/black-front",
     "back": "assets/mockups/aop-tee-white-black/black-back"
+   },
+   "blackout": {
+    "front": "assets/mockups/aop-tee-white-black/blackout-front",
+    "back": "assets/mockups/aop-tee-white-black/blackout-back"
    }
-  }
+  },
+  "blackout": "Tonal black pattern, matte"
  },
  "aop-tee-red-white": {
   "blank": "All-over print oversized cotton tee",
@@ -577,11 +695,16 @@ const MOCKUPS = {
     "frontCut": "assets/mockups/moth-boy-crop/black-front-cut.png",
     "back": "assets/mockups/moth-boy-crop/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/moth-boy-crop/blackout-front",
+    "back": "assets/mockups/moth-boy-crop/blackout-back"
+   },
    "white": {
     "front": "assets/mockups/moth-boy-crop/white-front",
     "back": "assets/mockups/moth-boy-crop/white-back"
    }
-  }
+  },
+  "blackout": "Gloss black DTF print"
  },
  "bats-subs-shorts": {
   "blank": "All-over print yoga shorts",
@@ -591,8 +714,12 @@ const MOCKUPS = {
   "colours": {
    "black": {
     "front": "assets/mockups/bats-subs-shorts/black-front"
+   },
+   "blackout": {
+    "front": "assets/mockups/bats-subs-shorts/blackout-front"
    }
-  }
+  },
+  "blackout": "Tonal black pattern, matte"
  },
  "painted-hoodie": {
   "blank": "Bella + Canvas 4719 heavyweight hoodie",
@@ -605,6 +732,14 @@ const MOCKUPS = {
     "front": "assets/mockups/painted-hoodie/black-front",
     "back": "assets/mockups/painted-hoodie/black-back"
    },
+   "blackout": {
+    "front": "assets/mockups/painted-hoodie/blackout-front",
+    "back": "assets/mockups/painted-hoodie/blackout-back"
+   },
+   "vblack": {
+    "front": "assets/mockups/painted-hoodie/vblack-front",
+    "back": "assets/mockups/painted-hoodie/vblack-back"
+   },
    "grey": {
     "front": "assets/mockups/painted-hoodie/grey-front",
     "back": "assets/mockups/painted-hoodie/grey-back"
@@ -612,6 +747,20 @@ const MOCKUPS = {
    "forest": {
     "front": "assets/mockups/painted-hoodie/forest-front",
     "back": "assets/mockups/painted-hoodie/forest-back"
+   }
+  },
+  "blackout": "Gloss black DTF print"
+ },
+ "painted-white-hoodie": {
+  "blank": "Bella + Canvas 4719 heavyweight hoodie",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "grey": {
+    "front": "assets/mockups/painted-white-hoodie/grey-front",
+    "back": "assets/mockups/painted-white-hoodie/grey-back"
    }
   }
  }

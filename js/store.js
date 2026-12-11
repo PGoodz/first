@@ -150,7 +150,7 @@ const cardColour = p => (F.colours.size && p.colours.find(c => F.colours.has(c))
 function cardHTML(p, i) {
   const colour = cardColour(p);
   const badge = p.badge ? `<span class="badge ${p.badge === "OG" ? "badge--og" : p.badge === "Limited" ? "badge--ltd" : ""}">${esc(p.badge)}</span>` : "";
-  const sw = p.colours.map(k => `<span class="swatch ${k === colour ? "is-on" : ""}" style="background:${COLOURS[k].hex}" title="${esc(COLOURS[k].label)}"></span>`).join("");
+  const sw = p.colours.map(k => `<span class="swatch dot--${k} ${k === colour ? "is-on" : ""}" style="background:${COLOURS[k].hex}" title="${esc(COLOURS[k].label)}"></span>`).join("");
   const pair = `<button class="sl-slide card-pair ${hasBack(p) ? "" : "card-pair--single"}" data-open="${p.id}" data-colour="${colour}" aria-label="Quick view ${esc(p.name)}">
       <span class="card-face"><img src="${photo(p.id, colour, "front", "s")}" alt="${esc(photoAlt(p, colour, "front"))}" loading="lazy" decoding="async"><span class="face-tag">Front</span></span>
       ${hasBack(p) ? `<span class="card-face"><img src="${photo(p.id, colour, "back", "s")}" alt="${esc(photoAlt(p, colour, "back"))}" loading="lazy" decoding="async"><span class="face-tag">Back</span></span>` : ""}
@@ -217,7 +217,7 @@ function renderPanel() {
     </div>
     <div class="fgroup"><h4>Length</h4><div class="fchips">${Object.entries(LENGTHS).map(([k, v]) => chip("length", k, k, v)).join("")}</div></div>
     <div class="fgroup"><h4>Width · cut</h4><div class="fchips">${Object.entries(CUTS).map(([k, v]) => chip("cut", k, k, v)).join("")}</div></div>
-    <div class="fgroup"><h4>Colour</h4><div class="fchips">${colourKeys.map(k => chip("colours", k, `<span class="dot" style="background:${COLOURS[k].hex}"></span>${esc(COLOURS[k].label)}`)).join("")}</div></div>
+    <div class="fgroup"><h4>Colour</h4><div class="fchips">${colourKeys.map(k => chip("colours", k, `<span class="dot dot--${k}" style="background:${COLOURS[k].hex}"></span>${esc(COLOURS[k].label)}`)).join("")}</div></div>
     <div class="fgroup"><h4>Drop</h4><div class="fchips">${Object.entries(COLLECTIONS).map(([k, v]) => chip("collections", k, esc(v))).join("")}</div></div>
     <div class="fgroup"><h4>Price</h4><div class="fchips">${Object.entries(PRICE).map(([k, v]) => chip("price", k, v[2])).join("")}</div></div>`;
 }
@@ -231,8 +231,9 @@ function clearFilters() { ["sizes", "length", "cut", "colours", "collections", "
 
 /* ---------- option pickers (shared by stage + modal) ---------- */
 function colourPicker(p, current, attr) {
-  return `<span class="opt-label">Colour · ${esc(COLOURS[current].label)}</span>` +
-    p.colours.map(k => `<button type="button" class="sw ${k === current ? "is-on" : ""}" data-${attr}="${k}" aria-label="${esc(COLOURS[k].label)}" title="${esc(COLOURS[k].label)}"><span class="dot" style="background:${COLOURS[k].hex}"></span></button>`).join("");
+  const how = COLOURS[current].finish === "blackout" && MOCKUPS[p.id] && MOCKUPS[p.id].blackout;
+  return `<span class="opt-label">Colour · ${esc(COLOURS[current].label)}${how ? ` <span class="finish">${esc(how)}</span>` : ""}</span>` +
+    p.colours.map(k => `<button type="button" class="sw ${k === current ? "is-on" : ""}" data-${attr}="${k}" aria-label="${esc(COLOURS[k].label)}" title="${esc(COLOURS[k].label)}"><span class="dot dot--${k}" style="background:${COLOURS[k].hex}"></span></button>`).join("");
 }
 function sizePicker(p, current, attr) {
   if (!p.sizes) return `<span class="opt-label">One size <button type="button" class="link" data-sizeguide>Fit guide</button></span>`;

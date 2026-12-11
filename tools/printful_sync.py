@@ -46,19 +46,24 @@ def call(method, path, body=None):
 
 # ---------------------------------------------------------------- print files
 def print_file(logo_key, colour, ink=None, rot=0):
-    """A print-ready PNG (cropped to the artwork, rotated if the print is) under assets/print/, and its public URL."""
+    """A print-ready PNG (cropped to the artwork, rotated if the print is) under assets/print/, and its public URL.
+    On black on black it is the artwork in solid black ink (the light parts of the art; the parts drawn in black stay
+    unprinted), which Printful prints as DTF film or black thread where the blank allows it."""
     spec = M.LOGO[logo_key]
+    name = M.logo_name(logo_key, colour, ink)
     if isinstance(ink, dict): ink = ink.get(colour)
     ink = ink or M.INK[colour]
-    name = spec.get("light" if ink == "light" else "dark")
-    if colour in M.MONO and spec.get("monoLight"):
-        name = spec["monoLight"] if ink == "light" else spec.get("monoDark", spec["monoLight"])
-    stem = os.path.splitext(name)[0] + (f"-rot{int(rot)}" if rot else "") + ".png"
+    black = M.finish(colour) == "blackout" and not spec.get("blackout")
+    stem = os.path.splitext(name)[0] + ("-blackout" if black else "") + (f"-rot{int(rot)}" if rot else "") + ".png"
     out = os.path.join(PRINT_DIR, stem)
     if not os.path.exists(out):
         os.makedirs(PRINT_DIR, exist_ok=True)
         im = Image.open(os.path.join(M.LOGOS, name)).convert("RGBA")
         im = im.crop(im.getbbox())
+        if black:
+            import numpy as np
+            w = M.blackout_weight(im)
+            im = Image.fromarray(np.dstack([np.zeros(w.shape + (3,)), w * 255]).astype("uint8"), "RGBA")
         if rot: im = im.rotate(rot, expand=True, resample=Image.BICUBIC)
         im.save(out, optimize=True)
     im = Image.open(out)
@@ -121,9 +126,12 @@ def build(spec, colour):
     # files are the same for every size: build them from the first variant's printfiles
     placements = vpf[chosen[0][1]["id"]]
     files, warnings = [], []
+    blackout = M.finish(colour) == "blackout"
     for view, prints in spec.get("prints", {}).items():
         placement = blank["views"].get(view) or (view if view in blank.get("extra_placements", []) else None)
         if not placement or not prints: continue
+        if blackout and M.GLOSS.get(spec["blank"]) == "dtf" and placement + "_dtf" in placements:
+            placement += "_dtf"          # black on black prints as DTF film, which has a slight sheen
         if len(prints) > 1:
             warnings.append(f"{view}: {len(prints)} prints on one placement; Printful takes one file per placement, using the first")
         pr = dict(M.PRINT_DEFAULTS); pr.update(prints[0])
@@ -131,7 +139,7 @@ def build(spec, colour):
         url, size_px, ink = print_file(pr["logo"], colour, pr.get("ink"), pr["rot"])
         f = {"type": placement, "url": url, "position": position(pr, pf, size_px, pr["rot"])}
         if placement.startswith("embroidery"):
-            f["options"] = [{"id": "thread_colors", "value": [THREAD[ink]]}]
+            f["options"] = [{"id": "thread_colors", "value": ["#000000" if blackout else THREAD[ink]]}]
         files.append(f)
     label = M.COLOURS[colour]["label"]
     thumb = FILE_BASE + f"assets/mockups/{spec['id']}/{colour}-front-m.jpg"

@@ -37,6 +37,7 @@ assets/logos/         logo files
 tools/mockups.py      the photo generator (see "Product photos")
 tools/printful_sync.py   pushes the catalogue into a Printful store (see "Fulfilment with Printful")
 tools/model_shots.py  generates model photos with OpenAI's image model (see "Model photos")
+tools/art/blackout_patterns.py  tonal black versions of the all-over patterns
 tools/size_data.py    writes data/sizes.json from Printful's size tables (see "Sizes and filters")
 tools/art/            drawn artwork: the Moth Boy print and the Bats & Subs pattern (see "Drawn artwork")
 assets/print/         print-ready files, cropped, that Printful fetches for sync and model photos
@@ -170,7 +171,20 @@ If you print with Printful, these are the exact products to order on. If you pri
 
 Cut-and-sew blanks (`aop`, `yogashorts`) are rendered by Printful's mockup generator from the print files, which it fetches from the public repo: set `PRINT_FILE_BASE` to the raw URL of the branch you pushed when you run the generator somewhere other than `main`. A blank can name `mockup_groups` to pick Printful's shot style (the shorts use `Flat`, to match the ghost photos) and `extra_placements` for print files that are not a view, like the shorts' waistband (`belt_front`, `belt_back` in the product's `prints`).
 
-### Model photos
+### Black on black
+
+The colour "Black on black" (`"finish": "blackout"` in `colours`) puts a black print on the black blank, on every product that comes in black (not the varsity jacket, which Printful only makes with contrast sleeves). How it is made depends on what Printful offers for the blank, and the photos and the shop say which:
+
+| Blank | Made as | In the photos |
+| --- | --- | --- |
+| Hoodie, zip, longsleeve, crop tee, windbreaker | DTF: a printed black film, slightly glossy (`front_dtf`, `back_dtf` placements) | gloss, a reflected band and lit edges |
+| Cap, beanie | black thread embroidery | gloss |
+| Crewneck, tee | DTG black ink: matte, tonal (these blanks have no DTF) | flat, tonal |
+| All-over tee, shorts | the pattern dyed in charcoal tones (`tools/art/blackout_patterns.py`) | tonal |
+
+`tools/mockups.py` draws the gloss (`blackout_art`); `tools/printful_sync.py` sends the artwork in solid black, switches to the DTF placement where there is one, and uses black thread for embroidery. Light parts of an artwork print and the parts drawn in black stay unprinted, so the Moth Boy panel keeps its moth. A logo can name its own `"blackout"` file (the all-over patterns do).
+
+## Model photos
 
 ```
 python3 tools/mockups.py --campaign moth-boy-crop bats-subs-shorts

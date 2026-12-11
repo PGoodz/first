@@ -76,6 +76,14 @@ BLANKS = {
     "sticker":     {"pid": None, "name": "Die-cut vinyl", "label": "Sticker", "views": {"front": None}},
 }
 
+# Black on black (a colour whose "finish" is "blackout"): a black print on the black blank. Where Printful
+# can print it with a sheen the photos show gloss: DTF (a printed film, slightly glossy) on these blanks,
+# or black thread on the embroidered ones. Everywhere else it is a matte tonal print.
+GLOSS = {"hoodie": "dtf", "zip": "dtf", "longsleeve": "dtf", "croptee": "dtf", "windbreaker": "dtf", "varsity": "dtf",
+         "cap": "embroidery", "beanie": "embroidery"}
+FINISH_LABEL = {"dtf": "Gloss black DTF print", "embroidery": "Black embroidery", None: "Tonal black print, matte"}
+CUT_SEW_LABEL = "Tonal black pattern, matte"
+
 # ---------------------------------------------------------------- catalogue
 CATALOGUE = json.load(open(os.path.join(ROOT, "data", "catalogue.json"), encoding="utf-8"))
 COLOURS = CATALOGUE["colours"]
@@ -89,12 +97,14 @@ def blank_colour(blank, colour):
     return COLOURS.get(colour, {}).get("blanks", {}).get(blank)
 
 PRINT_DEFAULTS = {"x": 0.5, "y": None, "rot": 0, "opacity": 1.0, "fit": "w", "ink": None}
+def finish(colour):
+    return COLOURS.get(colour, {}).get("finish")
 def prints_for(spec, view):
     """The product's prints for a view, with defaults filled in and the placement resolved from the blank."""
     blank = BLANKS[spec["blank"]]
     out = []
     for pr in spec.get("prints", {}).get(view, []) or []:
-        e = dict(PRINT_DEFAULTS); e.update(pr); e["placement"] = blank["views"][view]; out.append(e)
+        e = dict(PRINT_DEFAULTS); e.update(pr); e["placement"] = blank["views"][view]; e["blank"] = spec["blank"]; out.append(e)
     return out
 
 # transparent cutouts (garment only): lookbook tiles and the OG section
@@ -123,19 +133,64 @@ def fetch_image(url):
     return Image.open(f).convert("RGBA")
 
 _logo_cache = {}
-def logo_image(key, colour, ink=None):
+def logo_name(key, colour, ink=None):
+    """The logo file for a colour: the light or dark version, the one-colour version on mono colours, or the
+    logo's own "blackout" file (all-over patterns) on black on black."""
     spec = LOGO[key]
+    if finish(colour) == "blackout" and spec.get("blackout"): return spec["blackout"]
     if isinstance(ink, dict): ink = ink.get(colour)
     ink = ink or INK[colour]
     name = spec.get("light" if ink == "light" else "dark")
     if colour in MONO and spec.get("monoLight"):
         name = spec["monoLight"] if ink == "light" else spec.get("monoDark", spec["monoLight"])
+    return name
+
+def blackout_weight(im):
+    """How much black ink each pixel of a logo gets: its coverage, scaled by its brightness, so the light
+    parts of an artwork print and the parts drawn in black (the garment showing, in effect) stay unprinted."""
+    import numpy as np
+    a = np.asarray(im).astype(np.float32)
+    alpha = a[..., 3] / 255.0
+    lum = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]) / 255.0
+    solid = lum[alpha > 0.5]
+    ref = max(0.2, float(np.percentile(solid, 90))) if solid.size else 1.0
+    return alpha * np.clip((lum - 0.07) / max(0.05, ref - 0.07), 0, 1)
+
+def blackout_art(im, gloss):
+    """The logo as a black print on a black garment: a glossy one (bevelled highlights where the raised ink
+    catches the light from the top left, and a soft diagonal sheen) or a matte tonal one."""
+    import numpy as np
+    w = blackout_weight(im); H, W = w.shape
+    if not gloss:
+        v = np.full((H, W), 30.0)
+        out = np.dstack([v, v, v + 2, w * 242])
+        return Image.fromarray(np.clip(out, 0, 255).astype("uint8"), "RGBA")
+    sig = max(2.0, W / 420)
+    h = np.asarray(Image.fromarray((w * 255).astype("uint8"), "L").filter(ImageFilter.GaussianBlur(sig))).astype(np.float32) / 255.0
+    gy, gx = np.gradient(h)
+    light = gx + gy                                  # edges facing the top left catch the light
+    light = np.clip(light / (np.percentile(np.abs(light[w > 0.1]), 98) + 1e-6 if (w > 0.1).any() else 1), -1, 1)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    u = (xx / W + yy / H) / 2
+    band = 0.9 * np.exp(-((u - 0.32) / 0.13) ** 2) + 0.45 * np.exp(-((u - 0.7) / 0.07) ** 2)
+    grain = np.asarray(Image.effect_noise((W, H), 18).filter(ImageFilter.GaussianBlur(1))).astype(np.float32) / 255.0 - 0.5
+    v = 24 + 115 * np.maximum(light, 0) - 8 * np.maximum(-light, 0) + 62 * band + 6 * grain   # glossy ink: a bright reflected band across the fill
+    out = np.dstack([v, v, v + 4, w * 255])
+    return Image.fromarray(np.clip(out, 0, 255).astype("uint8"), "RGBA")
+
+def logo_image(key, colour, ink=None, blank=None):
+    name = logo_name(key, colour, ink)
     f = os.path.join(LOGOS, name)
-    if f not in _logo_cache:
+    mode = None
+    if finish(colour) == "blackout" and not LOGO[key].get("blackout"):
+        mode = "gloss" if GLOSS.get(blank) else "tonal"
+    ck = (f, mode)
+    if ck not in _logo_cache:
         im = Image.open(f).convert("RGBA")
         im = im.crop(im.getbbox())
-        _logo_cache[f] = im
-    return _logo_cache[f]
+        if mode: im = blackout_art(im, mode == "gloss")
+        _logo_cache[ck] = im
+    return _logo_cache[ck]
 
 def blank_data(blank):
     b = BLANKS[blank]
@@ -192,7 +247,7 @@ def shaded_print(canvas, layer, box):
     out = layer.copy(); out.paste(lp, (x0, y0)); return out
 
 def place_print(canvas, pr, t, pfs, scale, colour, overlay_shading):
-    logo = logo_image(pr["logo"], colour, pr.get("ink"))
+    logo = logo_image(pr["logo"], colour, pr.get("ink"), pr.get("blank"))
     if pr["rot"]:
         logo = logo.rotate(pr["rot"], expand=True, resample=Image.BICUBIC)
     ax, ay, aw, ah = area_px(t, scale)
@@ -341,9 +396,10 @@ def task_files(pid, colour):
         if not placement or not prints or placement not in vpf: continue
         pf = printfiles[vpf[placement]]
         if blank.get("mockup_api"):
-            lg = LOGO[prints[0]["logo"]]; fname = lg.get("light" if INK[colour] == "light" else "dark")
+            fname = logo_name(prints[0]["logo"], colour)
             pos = {"area_width": pf["width"], "area_height": pf["height"], "width": pf["width"], "height": pf["height"], "top": 0, "left": 0}
-            url = PRINT_FILE_BASE + "assets/logos/" + fname
+            body = open(os.path.join(LOGOS, fname), "rb").read()
+            url = PRINT_FILE_BASE + "assets/logos/" + fname + "?v=" + hashlib.sha1(body).hexdigest()[:10]   # a new file is a new render, never a cached one
         else:
             import printful_sync as PS
             pr = dict(PRINT_DEFAULTS); pr.update(prints[0])
@@ -500,6 +556,8 @@ def main(only=None):
         blank = BLANKS[spec["blank"]]
         views = product_views(spec)
         manifest[pid] = {"blank": blank["name"], "views": views, "colours": {}}
+        if any(finish(c) == "blackout" for c in spec["colours"]):
+            manifest[pid]["blackout"] = CUT_SEW_LABEL if blank.get("mockup_api") else FINISH_LABEL[GLOSS.get(spec["blank"])]
         d = os.path.join(OUT, pid); os.makedirs(d, exist_ok=True)
         for colour in spec["colours"]:
             if spec["blank"] != "sticker" and not blank_colour(spec["blank"], colour):

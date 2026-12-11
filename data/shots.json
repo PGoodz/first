@@ -42,6 +42,36 @@
       "garment": "the black heavyweight pullover hoodie in the reference photos, worn with the hood down, its back print hand-painted red with scratches, breaks and drips exactly as shown"
     },
     {
+      "id": "painted-white-sound",
+      "products": [
+        "painted-white-hoodie"
+      ],
+      "colour": "grey",
+      "views": [
+        "back",
+        "front"
+      ],
+      "person": "a woman in her twenties with long black braids and silver rings",
+      "scene": "At a sound system soundcheck in an empty warehouse in daytime, grey concrete, light from high windows, speaker stacks behind her.",
+      "pose": "Turned away from camera so the large white painted print across the back is fully visible, glancing back, black wide-leg trousers.",
+      "garment": "the heather grey heavyweight pullover hoodie in the reference photos, hood down; its back print is the white painted raccoon and wordmark with scratches and drips exactly as shown"
+    },
+    {
+      "id": "painted-grey-subs",
+      "products": [
+        "painted-hoodie"
+      ],
+      "colour": "grey",
+      "views": [
+        "back",
+        "front"
+      ],
+      "person": "a Black man in his twenties with short twists and a thin gold chain",
+      "scene": "Inside a dark warehouse rave in front of a wall of sound-system speaker cabinets, haze and a single red beam.",
+      "pose": "Three-quarter from behind so the large painted print across the back of the hoodie is clearly visible, looking back over one shoulder, black trousers.",
+      "garment": "the heather grey heavyweight pullover hoodie in the reference photos, hood down; its back print is the red painted raccoon and wordmark over a black backing, scratched and broken exactly as shown"
+    },
+    {
       "id": "varsity-backstage",
       "products": [
         "varsity-jacket"
@@ -145,6 +175,198 @@
       "scene": "In a record shop, digging through a crate of vinyl in a section labelled DUBSTEP / DNB, warm shop lighting.",
       "pose": "Holding up a plain matte black record sleeve with no text, logo or artwork on it, beside his face; the chest print fully visible and not covered, waist-up framing. No real artist names or record labels anywhere in the photo.",
       "garment": "the black heavyweight t-shirt in the reference photos"
+    },
+    {
+      "id": "aop-w-redblack-front",
+      "products": [
+        "aop-tee-red-black"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/moth-boy-fit-1.jpg",
+      "person": "a blonde woman with long wavy hair in a high ponytail, blue eyes and dark smoky eyeshadow, athletic build",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Standing facing camera, weight on one hip, one hand resting on her hip, looking straight at camera, full front of the shirt visible, knee-up framing. Wearing high-waisted black biker shorts and black boots.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, black with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-w-redblack-back",
+      "products": [
+        "aop-tee-red-black"
+      ],
+      "colour": "black",
+      "views": [
+        "back",
+        "front"
+      ],
+      "identity": "assets/models/moth-boy-fit-1.jpg",
+      "person": "a blonde woman with long wavy hair in a high ponytail, blue eyes and dark smoky eyeshadow, athletic build",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Turned away from camera so the whole back of the shirt is visible, looking back over her shoulder, knee-up framing. Wearing high-waisted black biker shorts and black boots.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, black with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-w-whiteblack-front",
+      "products": [
+        "aop-tee-white-black"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/moth-boy-fit-1.jpg",
+      "person": "a blonde woman with long wavy hair in a high ponytail, blue eyes and dark smoky eyeshadow, athletic build",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Sitting on the speaker cabinet facing camera, forearms resting on her knees, leaning slightly forward, looking at camera, the front of the shirt visible. Wearing high-waisted black biker shorts and black boots.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, black with white painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-w-whiteblack-back",
+      "products": [
+        "aop-tee-white-black"
+      ],
+      "colour": "black",
+      "views": [
+        "back",
+        "front"
+      ],
+      "identity": "assets/models/moth-boy-fit-1.jpg",
+      "person": "a blonde woman with long wavy hair in a high ponytail, blue eyes and dark smoky eyeshadow, athletic build",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Walking away from camera, mid-step, glancing back over her shoulder, the back of the shirt fully visible, full-length framing. Wearing high-waisted black biker shorts and black boots.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, black with white painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-w-redwhite-front",
+      "products": [
+        "aop-tee-red-white"
+      ],
+      "colour": "white",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/moth-boy-fit-1.jpg",
+      "person": "a blonde woman with long wavy hair in a high ponytail, blue eyes and dark smoky eyeshadow, athletic build",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Leaning back against the concrete wall facing camera, one hand raised to her ponytail, the front of the shirt fully visible, thigh-up framing. Wearing high-waisted black biker shorts and black boots.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, white with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-w-redwhite-back",
+      "products": [
+        "aop-tee-red-white"
+      ],
+      "colour": "white",
+      "views": [
+        "back",
+        "front"
+      ],
+      "identity": "assets/models/moth-boy-fit-1.jpg",
+      "person": "a blonde woman with long wavy hair in a high ponytail, blue eyes and dark smoky eyeshadow, athletic build",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Back to camera, both hands lifting her ponytail, the back of the shirt fully visible, waist-up framing. Wearing high-waisted black biker shorts and black boots.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, white with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-m-redblack-front",
+      "products": [
+        "aop-tee-red-black"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/aop-floor-1.jpg",
+      "person": "a Latino man in his twenties with a skin fade and a thin silver chain",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Standing square to camera, hands in his pockets, chin slightly raised, the front of the shirt fully visible, knee-up framing. Wearing black cargo pants and black sneakers.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, black with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-m-redblack-back",
+      "products": [
+        "aop-tee-red-black"
+      ],
+      "colour": "black",
+      "views": [
+        "back",
+        "front"
+      ],
+      "identity": "assets/models/aop-floor-1.jpg",
+      "person": "a Latino man in his twenties with a skin fade and a thin silver chain",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Back to camera, head turned in profile, arms relaxed, the back of the shirt fully visible, knee-up framing. Wearing black cargo pants and black sneakers.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, black with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-m-whiteblack-front",
+      "products": [
+        "aop-tee-white-black"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/aop-floor-1.jpg",
+      "person": "a Latino man in his twenties with a skin fade and a thin silver chain",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Crouching low on the balls of his feet facing camera, forearms on his knees, looking at camera, the front of the shirt visible. Wearing black cargo pants and black sneakers.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, black with white painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-m-whiteblack-back",
+      "products": [
+        "aop-tee-white-black"
+      ],
+      "colour": "black",
+      "views": [
+        "back",
+        "front"
+      ],
+      "identity": "assets/models/aop-floor-1.jpg",
+      "person": "a Latino man in his twenties with a skin fade and a thin silver chain",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Leaning one shoulder on the speaker cabinet with his back to camera, looking down and away, the back of the shirt fully visible. Wearing black cargo pants and black sneakers.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, black with white painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-m-redwhite-front",
+      "products": [
+        "aop-tee-red-white"
+      ],
+      "colour": "white",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/aop-floor-1.jpg",
+      "person": "a Latino man in his twenties with a skin fade and a thin silver chain",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Mid-stride walking toward camera, one hand adjusting his chain, the front of the shirt fully visible, full-length framing. Wearing black cargo pants and black sneakers.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, white with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "aop-m-redwhite-back",
+      "products": [
+        "aop-tee-red-white"
+      ],
+      "colour": "white",
+      "views": [
+        "back",
+        "front"
+      ],
+      "identity": "assets/models/aop-floor-1.jpg",
+      "person": "a Latino man in his twenties with a skin fade and a thin silver chain",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
+      "pose": "Seen from behind standing with arms folded behind his head, the back of the shirt fully visible, waist-up framing. Wearing black cargo pants and black sneakers.",
+      "garment": "the oversized all-over-print cotton t-shirt in the reference photos, white with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
     }
   ]
 }

@@ -275,6 +275,11 @@
       "label": "Bats & Subs all-over, waistband",
       "light": "bats-subs-belt.png",
       "dark": "bats-subs-belt.png"
+    },
+    "lockupPainted": {
+      "label": "Raccoon lockup, painted (all red)",
+      "light": "raccoon-lockup-painted-red.png",
+      "dark": "raccoon-lockup-painted-red.png"
     }
   },
   "products": [
@@ -318,6 +323,50 @@
       "models": [
         {
           "src": "assets/models/bigback-subs-1",
+          "colour": "black"
+        }
+      ]
+    },
+    {
+      "id": "painted-hoodie",
+      "name": "Painted Big Back Hoodie",
+      "cat": "hoodies",
+      "fit": "unisex",
+      "collection": "raccoon",
+      "blank": "hoodie",
+      "price": 95,
+      "colours": [
+        "black",
+        "grey",
+        "forest"
+      ],
+      "sizes": "apparel",
+      "badge": "New",
+      "stage": "",
+      "placement": "Left chest raccoon · 14 in painted lockup across the back",
+      "desc": "The big back lockup gone all red and worked over by hand: raccoon and wordmark in one red, with dry-brush streaks, scratches and breaks through the paint and a few drips and flicks around it, so it looks custom painted on. 10 oz heavyweight fleece, oversized drop shoulder, double-lined hood.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "raccoon",
+            "w": 9,
+            "x": 0.84,
+            "y": 7
+          }
+        ],
+        "back": [
+          {
+            "logo": "lockupPainted",
+            "w": 30,
+            "x": 0.5,
+            "y": 7
+          }
+        ]
+      },
+      "models": [
+        {
+          "src": "assets/models/painted-subs-1",
           "colour": "black"
         }
       ]

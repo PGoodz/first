@@ -203,4 +203,6 @@ Two prints are drawn by scripts in `tools/art/`, as SVG rendered with the headle
 - `moth_boy.py` writes `assets/logos/moth-boy-on-black.png` and `moth-boy-on-white.png`: the MOTH BOY headline, a red panel with the moth (feathered antennae, glowing eyes, eyespots on the wings) and the stacked wordmark. Black, white and red.
 - `bats_subs_pattern.py` writes `assets/logos/bats-subs.png` (7050 × 2700, the shorts' legs) and `bats-subs-belt.png` (3000 × 1050, the waistband): bats, kettlebells on skulls, skulls, dumbbells, plates, chains, pentagrams, moons and sparkles, with the raccoon and subwoofers. Bone white and red on black. Change the motif lists or counts in `scatter()` to re-mix it; the seeds keep a run reproducible.
 
-Run either script and commit the PNGs; the workflow does not re-draw them.
+- `painted_lockup.py` writes `assets/logos/raccoon-lockup-painted-red.png`: the raccoon lockup all in one red, worked over with dry-brush streaks, chewed edges, scratches, breaks, drips and flicks so it looks custom painted (the Painted Big Back Hoodie). Change `SEED` for a different set of scratches.
+
+Run any of these scripts and commit the PNGs; the workflow does not re-draw them.

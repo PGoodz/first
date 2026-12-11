@@ -593,5 +593,26 @@ const MOCKUPS = {
     "front": "assets/mockups/bats-subs-shorts/black-front"
    }
   }
+ },
+ "painted-hoodie": {
+  "blank": "Bella + Canvas 4719 heavyweight hoodie",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/painted-hoodie/black-front",
+    "back": "assets/mockups/painted-hoodie/black-back"
+   },
+   "grey": {
+    "front": "assets/mockups/painted-hoodie/grey-front",
+    "back": "assets/mockups/painted-hoodie/grey-back"
+   },
+   "forest": {
+    "front": "assets/mockups/painted-hoodie/forest-front",
+    "back": "assets/mockups/painted-hoodie/forest-back"
+   }
+  }
  }
 };

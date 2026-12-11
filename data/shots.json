@@ -27,6 +27,21 @@
       "garment": "the black heavyweight pullover hoodie in the reference photos, worn with the hood down"
     },
     {
+      "id": "painted-subs",
+      "products": [
+        "painted-hoodie"
+      ],
+      "colour": "black",
+      "views": [
+        "back",
+        "front"
+      ],
+      "person": "a woman in her twenties with a buzz cut bleached platinum and a septum ring",
+      "scene": "Inside a dark warehouse rave, facing a towering stack of black sound-system speaker cabinets and subwoofers, red light cutting through haze.",
+      "pose": "Shot from behind so the large painted print across the back of the hoodie is fully visible and flat to camera, looking back over one shoulder, black cargo pants.",
+      "garment": "the black heavyweight pullover hoodie in the reference photos, worn with the hood down, its back print hand-painted red with scratches, breaks and drips exactly as shown"
+    },
+    {
       "id": "varsity-backstage",
       "products": [
         "varsity-jacket"

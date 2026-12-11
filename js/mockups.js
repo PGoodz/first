@@ -43,6 +43,27 @@ const MOCKUPS = {
    }
   }
  },
+ "lfdg-hoodie": {
+  "blank": "Bella + Canvas 4719 heavyweight hoodie",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/lfdg-hoodie/black-front",
+    "back": "assets/mockups/lfdg-hoodie/black-back"
+   },
+   "grey": {
+    "front": "assets/mockups/lfdg-hoodie/grey-front",
+    "back": "assets/mockups/lfdg-hoodie/grey-back"
+   },
+   "forest": {
+    "front": "assets/mockups/lfdg-hoodie/forest-front",
+    "back": "assets/mockups/lfdg-hoodie/forest-back"
+   }
+  }
+ },
  "tns-hoodie": {
   "blank": "Bella + Canvas 4719 heavyweight hoodie",
   "views": [
@@ -226,6 +247,48 @@ const MOCKUPS = {
    "grey": {
     "front": "assets/mockups/rac-tee/grey-front",
     "back": "assets/mockups/rac-tee/grey-back"
+   }
+  }
+ },
+ "rac-big-tee": {
+  "blank": "Shaka Wear max heavyweight tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/rac-big-tee/black-front",
+    "back": "assets/mockups/rac-big-tee/black-back"
+   },
+   "white": {
+    "front": "assets/mockups/rac-big-tee/white-front",
+    "back": "assets/mockups/rac-big-tee/white-back"
+   },
+   "grey": {
+    "front": "assets/mockups/rac-big-tee/grey-front",
+    "back": "assets/mockups/rac-big-tee/grey-back"
+   }
+  }
+ },
+ "lfdg-tee": {
+  "blank": "Shaka Wear max heavyweight tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/lfdg-tee/black-front",
+    "back": "assets/mockups/lfdg-tee/black-back"
+   },
+   "white": {
+    "front": "assets/mockups/lfdg-tee/white-front",
+    "back": "assets/mockups/lfdg-tee/white-back"
+   },
+   "red": {
+    "front": "assets/mockups/lfdg-tee/red-front",
+    "back": "assets/mockups/lfdg-tee/red-back"
    }
   }
  },
@@ -458,69 +521,6 @@ const MOCKUPS = {
    },
    "black": {
     "front": "assets/mockups/og-17-sticker/black-front"
-   }
-  }
- },
- "lfdg-hoodie": {
-  "blank": "Bella + Canvas 4719 heavyweight hoodie",
-  "views": [
-   "front",
-   "back"
-  ],
-  "colours": {
-   "black": {
-    "front": "assets/mockups/lfdg-hoodie/black-front",
-    "back": "assets/mockups/lfdg-hoodie/black-back"
-   },
-   "grey": {
-    "front": "assets/mockups/lfdg-hoodie/grey-front",
-    "back": "assets/mockups/lfdg-hoodie/grey-back"
-   },
-   "forest": {
-    "front": "assets/mockups/lfdg-hoodie/forest-front",
-    "back": "assets/mockups/lfdg-hoodie/forest-back"
-   }
-  }
- },
- "lfdg-tee": {
-  "blank": "Shaka Wear max heavyweight tee",
-  "views": [
-   "front",
-   "back"
-  ],
-  "colours": {
-   "black": {
-    "front": "assets/mockups/lfdg-tee/black-front",
-    "back": "assets/mockups/lfdg-tee/black-back"
-   },
-   "white": {
-    "front": "assets/mockups/lfdg-tee/white-front",
-    "back": "assets/mockups/lfdg-tee/white-back"
-   },
-   "red": {
-    "front": "assets/mockups/lfdg-tee/red-front",
-    "back": "assets/mockups/lfdg-tee/red-back"
-   }
-  }
- },
- "rac-big-tee": {
-  "blank": "Shaka Wear max heavyweight tee",
-  "views": [
-   "front",
-   "back"
-  ],
-  "colours": {
-   "black": {
-    "front": "assets/mockups/rac-big-tee/black-front",
-    "back": "assets/mockups/rac-big-tee/black-back"
-   },
-   "white": {
-    "front": "assets/mockups/rac-big-tee/white-front",
-    "back": "assets/mockups/rac-big-tee/white-back"
-   },
-   "grey": {
-    "front": "assets/mockups/rac-big-tee/grey-front",
-    "back": "assets/mockups/rac-big-tee/grey-back"
    }
   }
  }

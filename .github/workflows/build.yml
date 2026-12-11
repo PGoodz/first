@@ -64,6 +64,8 @@ jobs:
           fi
 
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true   # turns GitHub Pages on for the repo the first time
 
       - uses: actions/upload-pages-artifact@v3
         with:

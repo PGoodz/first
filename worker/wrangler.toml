@@ -5,7 +5,7 @@ compatibility_date = "2025-04-01"
 # Plain settings. Secrets (SQUARE_ACCESS_TOKEN, SQUARE_WEBHOOK_SIGNATURE_KEY, PRINTFUL_TOKEN) are set
 # with `wrangler secret put NAME`, never written here.
 [vars]
-SITE_URL = "https://merch.straightgoodz.ca"
+SITE_URL = "https://pgoodz.github.io/first"   # switch to https://merch.straightgoodz.ca once the domain is live
 # origins allowed to call /checkout (comma separated); add the github.io address while the domain is pending
 ALLOWED_ORIGINS = "https://merch.straightgoodz.ca,https://pgoodz.github.io"
 SQUARE_ENV = "production"          # "sandbox" while testing with a sandbox token

@@ -19,7 +19,12 @@ function serve(handler) {
   });
 }
 
-const site = await serve((m, u) => u === "/data/catalogue.json" ? { body: cat } : { status: 404, body: {} });
+const pfMap = { store_id: "14218236", variants: {
+  "rac-tee--black--L": { variant_id: 51645, retail_price: "40.00", files: [{ type: "front", url: "https://x/rac.png" }] },
+  "lfdg-hoodie--grey--M": { variant_id: 22959, retail_price: "95.00", files: [{ type: "front", url: "https://x/rac.png" }, { type: "back", url: "https://x/lfdg.png" }] },
+  "sticker-pack--black--one": { variant_id: 99999, retail_price: "12.00", files: [{ type: "front", url: "https://x/s.png" }] },
+} };
+const site = await serve((m, u) => u === "/data/catalogue.json" ? { body: cat } : u === "/data/printful.json" ? { body: pfMap } : { status: 404, body: {} });
 const squareOrders = {};
 const sq = await serve((m, u, b) => {
   calls.push(["square", m, u]);
@@ -85,7 +90,7 @@ j = await r.json();
 check("completed payment creates a Printful order", r.status === 200 && j.printful_order, JSON.stringify(j));
 const po = printfulOrders["sq-" + order.id];
 check("Printful order has the recipient", po && po.recipient.name === "Pat Goodman" && po.recipient.city === "Toronto" && po.recipient.zip === "M5J 2X4" && po.recipient.email === "pat@example.com");
-check("Printful items use external variant ids", po.items.length === 2 && po.items[0].external_variant_id === "rac-tee--black--L" && po.items[0].quantity === 2);
+check("Printful items use catalog variant ids and files", po.items.length === 2 && po.items[0].variant_id === 51645 && po.items[0].quantity === 2 && Array.isArray(po.items[0].files));
 check("draft until auto-confirm is on", po.status === "draft");
 r = await worker.fetch(new Request(env.WEBHOOK_URL, { method: "POST", headers: { "x-square-hmacsha256-signature": sign(event) }, body: event }), env, ctx);
 j = await r.json();

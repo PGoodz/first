@@ -103,6 +103,7 @@ async function webhook(request, env, ctx) {
   const payment = event?.data?.object?.payment;
   const relevant = (event.type === "payment.updated" || event.type === "payment.created") && payment?.status === "COMPLETED" && payment.order_id;
   if (!relevant) return json({ ok: true, ignored: event.type });
+  if (!env.PRINTFUL_TOKEN) return json({ ok: true, skipped: "no printful token; order recorded in Square only" });
   try {
     const result = await forwardToPrintful(env, payment);
     return json({ ok: true, ...result });
@@ -122,12 +123,21 @@ async function forwardToPrintful(env, payment) {
   const existing = await printful(env, "GET", `/orders/@${externalId}`).catch(e => (e.status === 404 ? null : Promise.reject(e)));
   if (existing?.result?.id) return { skipped: "already created", printful_order: existing.result.id };
 
-  const items = (order.line_items || []).filter(li => li.metadata?.sku).map(li => ({
-    external_variant_id: li.metadata.sku,
-    quantity: parseInt(li.quantity, 10) || 1,
-    retail_price: ((li.base_price_money?.amount || 0) / 100).toFixed(2),
-  }));
-  if (!items.length) return { skipped: "no catalogue items" };
+  // data/printful.json maps each cart sku to its Printful catalog variant id and positioned print files,
+  // so an order is created straight from the catalogue — no per-store sync products needed.
+  const map = (await printfulMap(env)).variants || {};
+  const items = [];
+  for (const li of order.line_items || []) {
+    const entry = li.metadata?.sku && map[li.metadata.sku];
+    if (!entry) continue;
+    items.push({
+      variant_id: entry.variant_id,
+      quantity: parseInt(li.quantity, 10) || 1,
+      retail_price: ((li.base_price_money?.amount || 0) / 100).toFixed(2),
+      files: entry.files,
+    });
+  }
+  if (!items.length) return { skipped: "no fulfillable items" };
 
   const rcpt = order.fulfillments?.find(f => f.shipment_details?.recipient)?.shipment_details?.recipient;
   const addr = rcpt?.address || payment.shipping_address || payment.billing_address;
@@ -150,6 +160,16 @@ async function forwardToPrintful(env, payment) {
     retail_costs: { currency: order.total_money?.currency || "CAD" },
   });
   return { printful_order: created.result?.id, status: created.result?.status, confirmed: confirm };
+}
+
+let _mapCache = null, _mapAt = 0;
+async function printfulMap(env) {
+  if (_mapCache && Date.now() - _mapAt < 60000) return _mapCache;
+  const src = `${(env.SITE_URL || "").replace(/\/$/, "")}/data/printful.json`;
+  const r = await fetch(src, { cf: { cacheTtl: 60, cacheEverything: true } });
+  if (!r.ok) throw err(502, `Printful map unavailable (${r.status})`);
+  _mapCache = await r.json(); _mapAt = Date.now();
+  return _mapCache;
 }
 
 async function validSignature(key, notifyUrl, body, header) {

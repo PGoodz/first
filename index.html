@@ -14,6 +14,18 @@
 <link rel="stylesheet" href="css/store.css">
 </head>
 <body>
+<div class="gate" id="gate" hidden>
+  <div class="gate-bg" aria-hidden="true"></div>
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <img src="assets/logos/raccoon-red.png" alt="" class="gate-logo">
+    <img src="assets/logos/sg-stacked-white.png" alt="Straight Goodz" class="gate-word">
+    <p class="gate-kicker">Private preview · Raccoon drop</p>
+    <h1 class="gate-title">Say the <em>word</em></h1>
+    <label class="gate-field"><span>Password</span><input type="password" id="gatePass" placeholder="••••••" required autofocus></label>
+    <button class="btn btn-primary btn-wide" type="submit">Enter</button>
+    <p class="gate-err" id="gateErr" hidden>Not it. Try again.</p>
+  </form>
+</div>
 
 <a class="skip" href="#shop">Skip to shop</a>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>

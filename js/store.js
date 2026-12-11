@@ -303,6 +303,31 @@ function afterPayment() {
   setTimeout(() => toast("Paid. Thank you. Your order is being made and you will get an email when it ships."), 600);
 }
 
+/* ---------- entry gate (soft password while the store is in preview) ---------- */
+async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function gate() {
+  const hash = CONFIG.gateHash;
+  const el = $("#gate");
+  if (!hash || !el || !window.crypto?.subtle) return;
+  if (localStorage.getItem("sg-gate") === hash) return;
+  el.hidden = false; document.body.classList.add("is-locked");
+  setTimeout(() => $("#gatePass")?.focus(), 50);
+  $("#gateForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const h = await sha256($("#gatePass").value.trim().toLowerCase());
+    if (h === hash) {
+      localStorage.setItem("sg-gate", hash);
+      el.hidden = true; document.body.classList.remove("is-locked");
+    } else {
+      $("#gateErr").hidden = false; $("#gatePass").value = "";
+      el.classList.remove("is-shake"); void el.offsetWidth; el.classList.add("is-shake");
+    }
+  });
+}
+
 async function boot() {
   $("#year").textContent = new Date().getFullYear();
   try {
@@ -314,6 +339,7 @@ async function boot() {
     return;
   }
   applyCopy();
+  gate();
   afterPayment();
   loadCart();
   initStage();

@@ -7,7 +7,7 @@ compatibility_date = "2025-04-01"
 [vars]
 SITE_URL = "https://pgoodz.github.io/first"   # switch to https://merch.straightgoodz.ca once the domain is live
 # origins allowed to call /checkout (comma separated); add the github.io address while the domain is pending
-ALLOWED_ORIGINS = "https://merch.straightgoodz.ca,https://pgoodz.github.io"
+ALLOWED_ORIGINS = "https://merch.straightgoodz.ca,https://store.straightgoodz.ca,https://pgoodz.github.io"
 SQUARE_ENV = "production"          # "sandbox" while testing with a sandbox token
 SQUARE_VERSION = "2025-04-16"
 SQUARE_LOCATION_ID = ""            # Square dashboard > Locations, or set-up script fills it in

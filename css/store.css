@@ -374,3 +374,23 @@ section{position:relative}
   .lin{transition:none}
   [data-parallax]{transform:none !important}
 }
+
+/* ---------- entry gate ---------- */
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:var(--pad);background:var(--bg)}
+.gate-bg{position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 70% 30%,rgba(217,50,31,.22),transparent 70%),
+  repeating-linear-gradient(135deg,transparent 0 28px,rgba(255,255,255,.025) 28px 29px)}
+.gate-card{position:relative;width:min(440px,100%);padding:38px 34px 32px;background:var(--bg-2);border:1px solid var(--line-2);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%);text-align:center}
+.gate-logo{width:96px;margin:0 auto 10px;filter:drop-shadow(0 0 24px rgba(255,59,36,.45))}
+.gate-word{width:150px;margin:0 auto 22px}
+.gate-kicker{margin:0 0 6px;font:600 12px/1 var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--ink-3)}
+.gate-title{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:52px;line-height:.9;letter-spacing:-.01em;margin:0 0 22px}
+.gate-title em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--red-2)}
+.gate-field{display:block;text-align:left;margin:0 0 14px}
+.gate-field span{display:block;font:600 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+.gate-field input{width:100%;padding:14px 16px;background:var(--bg-3);border:1px solid var(--line-2);color:var(--ink);font:500 18px/1 var(--body);letter-spacing:.2em;outline:none}
+.gate-field input:focus{border-color:var(--red)}
+.gate-err{margin:14px 0 0;color:var(--red-2);font-size:14px}
+.gate.is-shake .gate-card{animation:gateShake .4s var(--ease)}
+@keyframes gateShake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}

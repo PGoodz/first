@@ -533,6 +533,9 @@ function renderSite() {
     </div></div>
     <h2>Checkout</h2>
     <div class="card"><div class="fields">
+      <label>Entry password (visitors must type it once before they see the store; leave empty for no gate). Currently: <strong>${s.gateHash ? "set" : "not set"}</strong>
+        <input type="text" id="gatePassword" placeholder="type a new password, or leave blank to keep the current one" autocomplete="off"></label>
+      <label><input type="checkbox" id="gateClear"> Remove the entry password</label>
       ${f("Currency (ISO code)", "s", "currency", "input", 'maxlength="3"')}
       ${f("Checkout worker URL (Square checkout + Printful orders, see worker/README.md). If set, the cart checks out through Square.", "s", "checkoutApi", "input", 'placeholder="https://straightgoodz-checkout.<you>.workers.dev"')}
       ${f("Flat shipping charge at checkout", "s", "shippingFlat", "input", 'type="number" min="0" step="0.5"')}
@@ -544,6 +547,9 @@ function renderSite() {
       ${f("Exchange note", "s", "exchangeNote")}
     </div></div>
     <p class="hint">Categories and collections are edited in the JSON file (keys <code>categories</code> and <code>collections</code>).</p>`;
+  const hashText = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, "0")).join("");
+  $("#gatePassword").addEventListener("input", async e => { const v = e.target.value.trim().toLowerCase(); if (v) { s.gateHash = await hashText(v); $("#gateClear").checked = false; markDirty(); } });
+  $("#gateClear").addEventListener("change", e => { if (e.target.checked) { delete s.gateHash; $("#gatePassword").value = ""; markDirty(); } });
   $$("#siteForm [data-k]").forEach(el => el.addEventListener("input", () => {
     const obj = el.dataset.o === "s" ? s : c; const k = el.dataset.k;
     obj[k] = k === "heroLines" ? el.value.split("\n").map(l => l.trim()).filter(Boolean) : el.value; markDirty();

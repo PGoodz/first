@@ -10,7 +10,8 @@
     "exchangeNote": "Exchanges within 30 days",
     "checkoutApi": "",
     "shippingFlat": 12,
-    "freeShippingOver": 120
+    "freeShippingOver": 120,
+    "gateHash": "b2f81038025432a55f0e224776297721f528bb3c1bfa099ddd7afa3d80bf1a38"
   },
   "copy": {
     "heroKicker": "Raccoon drop · Winter 26 · Toronto",

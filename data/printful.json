@@ -1,5 +1,5 @@
 {
- "store_id": "14218236",
+ "store_id": "",
  "variants": {
   "bigback-hoodie--black--S": {
    "variant_id": 22958,
@@ -149,6 +149,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-hoodie--blackout--S": {
+   "variant_id": 22958,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-hoodie--blackout--M": {
+   "variant_id": 22960,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-hoodie--blackout--L": {
+   "variant_id": 22962,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-hoodie--blackout--XL": {
+   "variant_id": 22964,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-hoodie--blackout--XXL": {
+   "variant_id": 22966,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
      "position": {
       "area_width": 1800,
       "area_height": 2400,
@@ -481,6 +641,966 @@
     }
    ]
   },
+  "painted-hoodie--black--S": {
+   "variant_id": 22958,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--black--M": {
+   "variant_id": 22960,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--black--L": {
+   "variant_id": 22962,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--black--XL": {
+   "variant_id": 22964,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--black--XXL": {
+   "variant_id": 22966,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--blackout--S": {
+   "variant_id": 22958,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--blackout--M": {
+   "variant_id": 22960,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--blackout--L": {
+   "variant_id": 22962,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--blackout--XL": {
+   "variant_id": 22964,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--blackout--XXL": {
+   "variant_id": 22966,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--vblack--S": {
+   "variant_id": 22993,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--vblack--M": {
+   "variant_id": 22994,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--vblack--L": {
+   "variant_id": 22995,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--vblack--XL": {
+   "variant_id": 22996,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--vblack--XXL": {
+   "variant_id": 22997,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--grey--S": {
+   "variant_id": 22957,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-black.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--grey--M": {
+   "variant_id": 22959,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-black.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--grey--L": {
+   "variant_id": 22961,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-black.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--grey--XL": {
+   "variant_id": 22963,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-black.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--grey--XXL": {
+   "variant_id": 22965,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red-black.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--forest--S": {
+   "variant_id": 22970,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--forest--M": {
+   "variant_id": 22972,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--forest--L": {
+   "variant_id": 22974,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--forest--XL": {
+   "variant_id": 22976,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-hoodie--forest--XXL": {
+   "variant_id": 22978,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-red.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-white-hoodie--grey--S": {
+   "variant_id": 22957,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-white.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-white-hoodie--grey--M": {
+   "variant_id": 22959,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-white.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-white-hoodie--grey--L": {
+   "variant_id": 22961,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-white.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-white-hoodie--grey--XL": {
+   "variant_id": 22963,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-white.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "painted-white-hoodie--grey--XXL": {
+   "variant_id": 22965,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 1650,
+      "width": 531,
+      "height": 355,
+      "top": 413,
+      "left": 1119,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-painted-white.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1609,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "lockup-hoodie--black--S": {
    "variant_id": 22958,
    "retail_price": "90.00",
@@ -629,6 +1749,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-hoodie--blackout--S": {
+   "variant_id": 22958,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 3071,
+      "height": 2728,
+      "top": 872,
+      "left": 715,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-hoodie--blackout--M": {
+   "variant_id": 22960,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 3071,
+      "height": 2728,
+      "top": 872,
+      "left": 715,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-hoodie--blackout--L": {
+   "variant_id": 22962,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 3071,
+      "height": 2728,
+      "top": 872,
+      "left": 715,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-hoodie--blackout--XL": {
+   "variant_id": 22964,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 3071,
+      "height": 2728,
+      "top": 872,
+      "left": 715,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-hoodie--blackout--XXL": {
+   "variant_id": 22966,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 3071,
+      "height": 2728,
+      "top": 872,
+      "left": 715,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
      "position": {
       "area_width": 1800,
       "area_height": 2400,
@@ -1109,6 +2389,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1800,
+      "height": 733,
+      "top": 413,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-hoodie--blackout--S": {
+   "variant_id": 22958,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1800,
+      "height": 733,
+      "top": 413,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-hoodie--blackout--M": {
+   "variant_id": 22960,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1800,
+      "height": 733,
+      "top": 413,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-hoodie--blackout--L": {
+   "variant_id": 22962,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1800,
+      "height": 733,
+      "top": 413,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-hoodie--blackout--XL": {
+   "variant_id": 22964,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1800,
+      "height": 733,
+      "top": 413,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-hoodie--blackout--XXL": {
+   "variant_id": 22966,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
      "position": {
       "area_width": 1800,
       "area_height": 2400,
@@ -1666,6 +3106,231 @@
     }
    ]
   },
+  "tns-hoodie--blackout--S": {
+   "variant_id": 22958,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 39,
+      "height": 325,
+      "top": 236,
+      "left": 205,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tns-hoodie--blackout--M": {
+   "variant_id": 22960,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 39,
+      "height": 325,
+      "top": 236,
+      "left": 205,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tns-hoodie--blackout--L": {
+   "variant_id": 22962,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 39,
+      "height": 325,
+      "top": 236,
+      "left": 205,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tns-hoodie--blackout--XL": {
+   "variant_id": 22964,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 39,
+      "height": 325,
+      "top": 236,
+      "left": 205,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tns-hoodie--blackout--XXL": {
+   "variant_id": 22966,
+   "retail_price": "95.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1063,
+      "height": 711,
+      "top": 827,
+      "left": 3249,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 39,
+      "height": 325,
+      "top": 236,
+      "left": 205,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "tns-hoodie--grey--S": {
    "variant_id": 22957,
    "retail_price": "95.00",
@@ -2128,7 +3793,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2160,7 +3825,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2192,7 +3857,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2224,7 +3889,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2256,7 +3921,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2264,6 +3929,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "box-hoodie--blackout--S": {
+   "variant_id": 22958,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/box-logo-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1535,
+      "height": 749,
+      "top": 1063,
+      "left": 1482,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "box-hoodie--blackout--M": {
+   "variant_id": 22960,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/box-logo-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1535,
+      "height": 749,
+      "top": 1063,
+      "left": 1482,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "box-hoodie--blackout--L": {
+   "variant_id": 22962,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/box-logo-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1535,
+      "height": 749,
+      "top": 1063,
+      "left": 1482,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "box-hoodie--blackout--XL": {
+   "variant_id": 22964,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/box-logo-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1535,
+      "height": 749,
+      "top": 1063,
+      "left": 1482,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 236,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "box-hoodie--blackout--XXL": {
+   "variant_id": 22966,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/box-logo-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 1535,
+      "height": 749,
+      "top": 1063,
+      "left": 1482,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
      "position": {
       "area_width": 1800,
       "area_height": 2400,
@@ -2288,7 +4113,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2320,7 +4145,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2352,7 +4177,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2384,7 +4209,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2416,7 +4241,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2448,7 +4273,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2480,7 +4305,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2512,7 +4337,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2544,7 +4369,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2576,7 +4401,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2608,7 +4433,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2640,7 +4465,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2672,7 +4497,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2704,7 +4529,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2736,7 +4561,7 @@
       "area_height": 1650,
       "width": 768,
       "height": 374,
-      "top": 236,
+      "top": 531,
       "left": 441,
       "limit_to_print_area": true
      }
@@ -2969,6 +4794,231 @@
     {
      "type": "sleeve_left",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "zip-hoodie--blackout--S": {
+   "variant_id": 17295,
+   "retail_price": "110.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 355,
+      "top": 236,
+      "left": 1489,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "zip-hoodie--blackout--M": {
+   "variant_id": 17296,
+   "retail_price": "110.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 355,
+      "top": 236,
+      "left": 1489,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "zip-hoodie--blackout--L": {
+   "variant_id": 17297,
+   "retail_price": "110.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 355,
+      "top": 236,
+      "left": 1489,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "zip-hoodie--blackout--XL": {
+   "variant_id": 17298,
+   "retail_price": "110.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 355,
+      "top": 236,
+      "left": 1489,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "zip-hoodie--blackout--XXL": {
+   "variant_id": 17299,
+   "retail_price": "110.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 355,
+      "top": 236,
+      "left": 1489,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 413,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
      "position": {
       "area_width": 450,
       "area_height": 1800,
@@ -3644,6 +5694,231 @@
     {
      "type": "sleeve_left",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-crew--blackout--S": {
+   "variant_id": 23053,
+   "retail_price": "75.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1713,
+      "height": 616,
+      "top": 354,
+      "left": 44,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-crew--blackout--M": {
+   "variant_id": 23054,
+   "retail_price": "75.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1713,
+      "height": 616,
+      "top": 354,
+      "left": 44,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-crew--blackout--L": {
+   "variant_id": 23055,
+   "retail_price": "75.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1713,
+      "height": 616,
+      "top": 354,
+      "left": 44,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-crew--blackout--XL": {
+   "variant_id": 23056,
+   "retail_price": "75.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1713,
+      "height": 616,
+      "top": 354,
+      "left": 44,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-crew--blackout--XXL": {
+   "variant_id": 23057,
+   "retail_price": "75.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1713,
+      "height": 616,
+      "top": 354,
+      "left": 44,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
      "position": {
       "area_width": 450,
       "area_height": 1800,
@@ -4491,6 +6766,166 @@
     }
    ]
   },
+  "tonal-crew--blackout--S": {
+   "variant_id": 23053,
+   "retail_price": "80.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1535,
+      "height": 1363,
+      "top": 591,
+      "left": 132,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tonal-crew--blackout--M": {
+   "variant_id": 23054,
+   "retail_price": "80.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1535,
+      "height": 1363,
+      "top": 591,
+      "left": 132,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tonal-crew--blackout--L": {
+   "variant_id": 23055,
+   "retail_price": "80.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1535,
+      "height": 1363,
+      "top": 591,
+      "left": 132,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tonal-crew--blackout--XL": {
+   "variant_id": 23056,
+   "retail_price": "80.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1535,
+      "height": 1363,
+      "top": 591,
+      "left": 132,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tonal-crew--blackout--XXL": {
+   "variant_id": 23057,
+   "retail_price": "80.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1535,
+      "height": 1363,
+      "top": 591,
+      "left": 132,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 413,
+      "height": 276,
+      "top": 59,
+      "left": 693,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "tonal-crew--navy--S": {
    "variant_id": 23077,
    "retail_price": "80.00",
@@ -4799,6 +7234,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red.png",
+     "position": {
+      "area_width": 2325,
+      "area_height": 2925,
+      "width": 1890,
+      "height": 1263,
+      "top": 354,
+      "left": 218,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "windbreaker--blackout--S": {
+   "variant_id": 15918,
+   "retail_price": "140.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 472,
+      "top": 295,
+      "left": 1579,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2325,
+      "area_height": 2925,
+      "width": 1890,
+      "height": 1263,
+      "top": 354,
+      "left": 218,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "windbreaker--blackout--M": {
+   "variant_id": 15919,
+   "retail_price": "140.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 472,
+      "top": 295,
+      "left": 1579,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2325,
+      "area_height": 2925,
+      "width": 1890,
+      "height": 1263,
+      "top": 354,
+      "left": 218,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "windbreaker--blackout--L": {
+   "variant_id": 15920,
+   "retail_price": "140.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 472,
+      "top": 295,
+      "left": 1579,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2325,
+      "area_height": 2925,
+      "width": 1890,
+      "height": 1263,
+      "top": 354,
+      "left": 218,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "windbreaker--blackout--XL": {
+   "variant_id": 15921,
+   "retail_price": "140.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 472,
+      "top": 295,
+      "left": 1579,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 2325,
+      "area_height": 2925,
+      "width": 1890,
+      "height": 1263,
+      "top": 354,
+      "left": 218,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "windbreaker--blackout--XXL": {
+   "variant_id": 15922,
+   "retail_price": "140.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-white-blackout.png",
+     "position": {
+      "area_width": 2250,
+      "area_height": 1500,
+      "width": 531,
+      "height": 472,
+      "top": 295,
+      "left": 1579,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
      "position": {
       "area_width": 2325,
       "area_height": 2925,
@@ -5581,6 +8176,1000 @@
     }
    ]
   },
+  "moth-boy-crop--black--XS": {
+   "variant_id": 16094,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--black--S": {
+   "variant_id": 16095,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--black--M": {
+   "variant_id": 16096,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--black--L": {
+   "variant_id": 16097,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--black--XL": {
+   "variant_id": 16098,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--black--XXL": {
+   "variant_id": 52335,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--blackout--XS": {
+   "variant_id": 16094,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--blackout--S": {
+   "variant_id": 16095,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--blackout--M": {
+   "variant_id": 16096,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--blackout--L": {
+   "variant_id": 16097,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--blackout--XL": {
+   "variant_id": 16098,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--blackout--XXL": {
+   "variant_id": 52335,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--white--XS": {
+   "variant_id": 16119,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--white--S": {
+   "variant_id": 16120,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--white--M": {
+   "variant_id": 16121,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--white--L": {
+   "variant_id": 16122,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "moth-boy-crop--white--XL": {
+   "variant_id": 16123,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/moth-boy-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 955,
+      "height": 1299,
+      "top": 71,
+      "left": 273,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--black--XS": {
+   "variant_id": 9079,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--black--S": {
+   "variant_id": 9080,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--black--M": {
+   "variant_id": 9081,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--black--L": {
+   "variant_id": 9082,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--black--XL": {
+   "variant_id": 9083,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--blackout--XS": {
+   "variant_id": 9079,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-blackout.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--blackout--S": {
+   "variant_id": 9080,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-blackout.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--blackout--M": {
+   "variant_id": 9081,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-blackout.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--blackout--L": {
+   "variant_id": 9082,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-blackout.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-shorts--blackout--XL": {
+   "variant_id": 9083,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "default",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-blackout.png",
+     "position": {
+      "area_width": 7050,
+      "area_height": 2700,
+      "width": 7028,
+      "height": 2691,
+      "top": 0,
+      "left": 11,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "belt_back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-belt-blackout.png",
+     "position": {
+      "area_width": 3000,
+      "area_height": 1050,
+      "width": 3000,
+      "height": 1050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "rac-tee--black--S": {
    "variant_id": 51647,
    "retail_price": "40.00",
@@ -5729,6 +9318,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "40.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2953,
+      "height": 1974,
+      "top": 472,
+      "left": 924,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "40.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2953,
+      "height": 1974,
+      "top": 472,
+      "left": 924,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "40.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2953,
+      "height": 1974,
+      "top": 472,
+      "left": 924,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "40.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2953,
+      "height": 1974,
+      "top": 472,
+      "left": 924,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "40.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2953,
+      "height": 1974,
+      "top": 472,
+      "left": 924,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
      "position": {
       "area_width": 4800,
       "area_height": 5400,
@@ -6274,6 +10023,231 @@
     {
      "type": "sleeve_left",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white.png",
+     "position": {
+      "area_width": 1181,
+      "area_height": 1181,
+      "width": 827,
+      "height": 297,
+      "top": 442,
+      "left": 177,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-big-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 2211,
+      "top": 472,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1181,
+      "area_height": 1181,
+      "width": 827,
+      "height": 297,
+      "top": 442,
+      "left": 177,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-big-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 2211,
+      "top": 472,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1181,
+      "area_height": 1181,
+      "width": 827,
+      "height": 297,
+      "top": 442,
+      "left": 177,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-big-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 2211,
+      "top": 472,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1181,
+      "area_height": 1181,
+      "width": 827,
+      "height": 297,
+      "top": 442,
+      "left": 177,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-big-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 2211,
+      "top": 472,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1181,
+      "area_height": 1181,
+      "width": 827,
+      "height": 297,
+      "top": 442,
+      "left": 177,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "rac-big-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 2211,
+      "top": 472,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
      "position": {
       "area_width": 1181,
       "area_height": 1181,
@@ -7276,6 +11250,276 @@
     }
    ]
   },
+  "aop-tee-white-black--blackout--XS": {
+   "variant_id": 46406,
+   "retail_price": "68.00",
+   "files": [
+    {
+     "type": "front_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout-sleeve.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 3000,
+      "width": 5250,
+      "height": 3000,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "aop-tee-white-black--blackout--S": {
+   "variant_id": 46408,
+   "retail_price": "68.00",
+   "files": [
+    {
+     "type": "front_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout-sleeve.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 3000,
+      "width": 5250,
+      "height": 3000,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "aop-tee-white-black--blackout--M": {
+   "variant_id": 46409,
+   "retail_price": "68.00",
+   "files": [
+    {
+     "type": "front_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout-sleeve.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 3000,
+      "width": 5250,
+      "height": 3000,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "aop-tee-white-black--blackout--L": {
+   "variant_id": 46410,
+   "retail_price": "68.00",
+   "files": [
+    {
+     "type": "front_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout-sleeve.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 3000,
+      "width": 5250,
+      "height": 3000,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "aop-tee-white-black--blackout--XL": {
+   "variant_id": 46411,
+   "retail_price": "68.00",
+   "files": [
+    {
+     "type": "front_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout-sleeve.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 3000,
+      "width": 5250,
+      "height": 3000,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "aop-tee-white-black--blackout--XXL": {
+   "variant_id": 46412,
+   "retail_price": "68.00",
+   "files": [
+    {
+     "type": "front_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 6750,
+      "width": 5250,
+      "height": 6750,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left_dtfabric",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/aop-blackout-sleeve.png",
+     "position": {
+      "area_width": 5250,
+      "area_height": 3000,
+      "width": 5250,
+      "height": 3000,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "aop-tee-red-white--white--XS": {
    "variant_id": 46406,
    "retail_price": "68.00",
@@ -7694,6 +11938,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1540,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1540,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1540,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1540,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lfdg-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/lfdg-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1540,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
      "position": {
       "area_width": 4800,
       "area_height": 5400,
@@ -8186,6 +12590,166 @@
     }
    ]
   },
+  "tns-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-stack-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1644,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tns-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-stack-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1644,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tns-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-stack-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1644,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tns-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-stack-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1644,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "tns-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/tns-stack-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1644,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "tns-tee--white--S": {
    "variant_id": 51809,
    "retail_price": "42.00",
@@ -8654,6 +13218,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3189,
+      "height": 2833,
+      "top": 709,
+      "left": 806,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3189,
+      "height": 2833,
+      "top": 709,
+      "left": 806,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3189,
+      "height": 2833,
+      "top": 709,
+      "left": 806,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3189,
+      "height": 2833,
+      "top": 709,
+      "left": 806,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lockup-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3189,
+      "height": 2833,
+      "top": 709,
+      "left": 806,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
      "position": {
       "area_width": 4800,
       "area_height": 5400,
@@ -9146,6 +13870,166 @@
     }
    ]
   },
+  "bigback-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 1063,
+      "height": 711,
+      "top": 591,
+      "left": 3405,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 4016,
+      "height": 3567,
+      "top": 472,
+      "left": 392,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 1063,
+      "height": 711,
+      "top": 591,
+      "left": 3405,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 4016,
+      "height": 3567,
+      "top": 472,
+      "left": 392,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 1063,
+      "height": 711,
+      "top": 591,
+      "left": 3405,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 4016,
+      "height": 3567,
+      "top": 472,
+      "left": 392,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 1063,
+      "height": 711,
+      "top": 591,
+      "left": 3405,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 4016,
+      "height": 3567,
+      "top": 472,
+      "left": 392,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bigback-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "44.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 1063,
+      "height": 711,
+      "top": 591,
+      "left": 3405,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 4016,
+      "height": 3567,
+      "top": 472,
+      "left": 392,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "bigback-tee--white--S": {
    "variant_id": 51809,
    "retail_price": "44.00",
@@ -9614,6 +14498,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1360,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1360,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1360,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1360,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "stacked-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3780,
+      "height": 1360,
+      "top": 591,
+      "left": 510,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
      "position": {
       "area_width": 4800,
       "area_height": 5400,
@@ -10171,6 +15215,231 @@
     }
    ]
   },
+  "longsleeve--blackout--S": {
+   "variant_id": 10094,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 355,
+      "top": 295,
+      "left": 1210,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 236,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "longsleeve--blackout--M": {
+   "variant_id": 10095,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 355,
+      "top": 295,
+      "left": 1210,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 236,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "longsleeve--blackout--L": {
+   "variant_id": 10096,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 355,
+      "top": 295,
+      "left": 1210,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 236,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "longsleeve--blackout--XL": {
+   "variant_id": 10097,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 355,
+      "top": 295,
+      "left": 1210,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 236,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "longsleeve--blackout--XXL": {
+   "variant_id": 10098,
+   "retail_price": "55.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 355,
+      "top": 295,
+      "left": 1210,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-lockup-red-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 1772,
+      "height": 1574,
+      "top": 236,
+      "left": 14,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "sleeve_left",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2024-white-blackout-rot-90.png",
+     "position": {
+      "area_width": 450,
+      "area_height": 1800,
+      "width": 36,
+      "height": 295,
+      "top": 177,
+      "left": 207,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "longsleeve--white--S": {
    "variant_id": 10142,
    "retail_price": "55.00",
@@ -10556,6 +15825,166 @@
     }
    ]
   },
+  "og-eq-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 3264,
+      "top": 354,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 3264,
+      "top": 354,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 3264,
+      "top": 354,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 3264,
+      "top": 354,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3307,
+      "height": 3264,
+      "top": 354,
+      "left": 746,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "og-eq-hoodie--black--S": {
    "variant_id": 22958,
    "retail_price": "90.00",
@@ -10704,6 +16133,166 @@
     {
      "type": "back",
      "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 191,
+      "top": 236,
+      "left": 634,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-hoodie--blackout--S": {
+   "variant_id": 22958,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 2835,
+      "height": 2797,
+      "top": 59,
+      "left": 833,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 191,
+      "top": 236,
+      "left": 634,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-hoodie--blackout--M": {
+   "variant_id": 22960,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 2835,
+      "height": 2797,
+      "top": 59,
+      "left": 833,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 191,
+      "top": 236,
+      "left": 634,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-hoodie--blackout--L": {
+   "variant_id": 22962,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 2835,
+      "height": 2797,
+      "top": 59,
+      "left": 833,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 191,
+      "top": 236,
+      "left": 634,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-hoodie--blackout--XL": {
+   "variant_id": 22964,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 2835,
+      "height": 2797,
+      "top": 59,
+      "left": 833,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1800,
+      "area_height": 2400,
+      "width": 531,
+      "height": 191,
+      "top": 236,
+      "left": 634,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-eq-hoodie--blackout--XXL": {
+   "variant_id": 22966,
+   "retail_price": "90.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-entertainment-white-blackout.png",
+     "position": {
+      "area_width": 4500,
+      "area_height": 3600,
+      "width": 2835,
+      "height": 2797,
+      "top": 59,
+      "left": 833,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
      "position": {
       "area_width": 1800,
       "area_height": 2400,
@@ -10906,6 +16495,101 @@
     }
    ]
   },
+  "og-17-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2017-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2835,
+      "height": 1625,
+      "top": 472,
+      "left": 983,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-17-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2017-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2835,
+      "height": 1625,
+      "top": 472,
+      "left": 983,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-17-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2017-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2835,
+      "height": 1625,
+      "top": 472,
+      "left": 983,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-17-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2017-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2835,
+      "height": 1625,
+      "top": 472,
+      "left": 983,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "og-17-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "38.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-2017-stacked-white-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 2835,
+      "height": 1625,
+      "top": 472,
+      "left": 983,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "og-17-tee--sand--S": {
    "variant_id": 51721,
    "retail_price": "38.00",
@@ -11028,6 +16712,33 @@
     }
    ]
   },
+  "dad-cap--blackout--one": {
+   "variant_id": 7854,
+   "retail_price": "35.00",
+   "files": [
+    {
+     "type": "embroidery_front_large",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-red-blackout.png",
+     "position": {
+      "area_width": 1650,
+      "area_height": 600,
+      "width": 897,
+      "height": 600,
+      "top": 0,
+      "left": 376,
+      "limit_to_print_area": true
+     },
+     "options": [
+      {
+       "id": "thread_colors",
+       "value": [
+        "#000000"
+       ]
+      }
+     ]
+    }
+   ]
+  },
   "dad-cap--sand--one": {
    "variant_id": 7855,
    "retail_price": "35.00",
@@ -11103,6 +16814,33 @@
        "id": "thread_colors",
        "value": [
         "#FFFFFF"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "beanie--blackout--one": {
+   "variant_id": 8936,
+   "retail_price": "30.00",
+   "files": [
+    {
+     "type": "embroidery_front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/sg-stacked-white-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 525,
+      "width": 1313,
+      "height": 472,
+      "top": 24,
+      "left": 93,
+      "limit_to_print_area": true
+     },
+     "options": [
+      {
+       "id": "thread_colors",
+       "value": [
+        "#000000"
        ]
       }
      ]

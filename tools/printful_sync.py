@@ -99,7 +99,13 @@ def variant_lookup(blank):
     b, tpl, var, pfs, templates = M.blank_data(blank)
     pfdata = M.api(f"/mockup-generator/printfiles/{b['pid']}")["result"]
     printfiles = {p["printfile_id"]: p for p in pfdata["printfiles"]}
-    vpf = {v["variant_id"]: v["placements"] for v in pfdata["variant_printfiles"]}
+    vpf = {v["variant_id"]: dict(v["placements"]) for v in pfdata["variant_printfiles"]}
+    if M.GLOSS.get(blank) == "dtf":
+        # DTF placements (front_dtf, back_dtf…) and their print areas are listed per technique
+        dtf = M.api(f"/mockup-generator/printfiles/{b['pid']}?technique=DTFILM")["result"]
+        printfiles.update({p["printfile_id"]: p for p in dtf["printfiles"]})
+        for v in dtf["variant_printfiles"]:
+            vpf.setdefault(v["variant_id"], {}).update(v["placements"])
     return var["variants"], printfiles, vpf
 
 

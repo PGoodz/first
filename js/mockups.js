@@ -763,5 +763,67 @@ const MOCKUPS = {
     "back": "assets/mockups/painted-white-hoodie/grey-back"
    }
   }
+ },
+ "lamp-crop": {
+  "blank": "AS Colour 4062 crop tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/lamp-crop/black-front",
+    "back": "assets/mockups/lamp-crop/black-back"
+   },
+   "blackout": {
+    "front": "assets/mockups/lamp-crop/blackout-front",
+    "back": "assets/mockups/lamp-crop/blackout-back"
+   },
+   "white": {
+    "front": "assets/mockups/lamp-crop/white-front",
+    "back": "assets/mockups/lamp-crop/white-back"
+   }
+  },
+  "blackout": "Gloss black DTF print"
+ },
+ "lamp-tee": {
+  "blank": "Shaka Wear max heavyweight tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/lamp-tee/black-front",
+    "back": "assets/mockups/lamp-tee/black-back"
+   },
+   "blackout": {
+    "front": "assets/mockups/lamp-tee/blackout-front",
+    "back": "assets/mockups/lamp-tee/blackout-back"
+   },
+   "white": {
+    "front": "assets/mockups/lamp-tee/white-front",
+    "back": "assets/mockups/lamp-tee/white-back"
+   }
+  },
+  "blackout": "Tonal black print, matte"
+ },
+ "bats-subs-trunks": {
+  "blank": "All-over print recycled swim trunks",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/bats-subs-trunks/black-front",
+    "back": "assets/mockups/bats-subs-trunks/black-back"
+   },
+   "blackout": {
+    "front": "assets/mockups/bats-subs-trunks/blackout-front",
+    "back": "assets/mockups/bats-subs-trunks/blackout-back"
+   }
+  },
+  "blackout": "Tonal black pattern, matte"
  }
 };

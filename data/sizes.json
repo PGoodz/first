@@ -512,6 +512,40 @@
    "cut": "Fitted",
    "name": "All-over print yoga shorts"
   },
+  "swimtrunks": {
+   "garment": {},
+   "body": {
+    "waist": {
+     "XXS": 28.35,
+     "XS": 29.92,
+     "S": 31.5,
+     "M": 33.07,
+     "L": 36.22,
+     "XL": 39.37,
+     "XXL": 42.52,
+     "3XL": 45.67,
+     "4XL": 48.82,
+     "5XL": 51.97,
+     "6XL": 55.12
+    },
+    "hips": {
+     "XXS": 35.43,
+     "XS": 37.01,
+     "S": 38.58,
+     "M": 40.16,
+     "L": 43.31,
+     "XL": 46.46,
+     "XXL": 49.61,
+     "3XL": 52.76,
+     "4XL": 55.91,
+     "5XL": 59.06,
+     "6XL": 62.2
+    }
+   },
+   "length": "Shorts",
+   "cut": "Regular",
+   "name": "All-over print recycled swim trunks"
+  },
   "cap": {
    "garment": {
     "head": {

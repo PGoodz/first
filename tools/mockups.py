@@ -67,6 +67,9 @@ BLANKS = {
     "yogashorts":  {"pid": 281,  "name": "All-over print yoga shorts", "label": "Shorts",
                     "views": {"front": "default"}, "extra_placements": ["belt_front", "belt_back"], "mockup_api": True,
                     "mockup_groups": ["Flat"]},   # cut-and-sew: the legs are one print file, the waistband another; Printful's default shot is on a model, the flat one matches the site
+    "swimtrunks":  {"pid": 571,  "name": "All-over print recycled swim trunks", "label": "Swim trunks",
+                    "views": {"front": "front", "back": "back"}, "extra_placements": ["pocket"], "mockup_api": True,
+                    "mockup_groups": ["Flat"]},   # cut-and-sew: one print file for the front and back panels, one for the pocket
     "cap":         {"pid": 206,  "name": "Yupoong 6245CM dad hat", "label": "Dad cap",
                     "views": {"front": "embroidery_front_large", "back": "embroidery_back"}},
     "beanie":      {"pid": 266,  "name": "Yupoong 1501KC cuffed beanie", "label": "Beanie",
@@ -443,6 +446,8 @@ def compose_api(pid, colour):
     res = mockup_task(blank, vid, files, blank.get("mockup_groups"))
     out = {}
     for m in res["mockups"]:
+        if m.get("placement") == "back": out.setdefault("back", m["mockup_url"]); continue   # some blanks return each side as its own render
+        if m.get("placement") in ("pocket", "label_inside"): continue
         out.setdefault("front", m["mockup_url"])
         for e in m.get("extra", []):
             if str(e.get("option", "")).lower().startswith("back"): out.setdefault("back", e["url"])

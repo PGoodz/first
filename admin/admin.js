@@ -202,6 +202,7 @@ function renderEditor() {
           <label>Category <select data-f="cat">${opt(cat.categories, p.cat)}</select></label>
           <label>Collection <select data-f="collection">${opt(cat.collections, p.collection)}</select></label>
         </div>
+        <label>Styles (comma separated tags, e.g. rave, street; they become a Style filter in the shop) <input data-f="styles" value="${esc((p.styles || []).join(", "))}" placeholder="none yet"></label>
         <label>Fit (who it is cut for; unisex shows under Women and Men) <select data-f="fit">${opt({ unisex: "Unisex", women: "Women's", men: "Men's" }, p.fit || "unisex")}</select></label>
         <div class="grid3">
           <label>Sizes <select data-f="sizes"><option value="apparel" ${sizesVal === "apparel" ? "selected" : ""}>${esc(cat.sizes.apparel.join(" "))}</option><option value="none" ${sizesVal === "none" ? "selected" : ""}>One size</option><option value="custom" ${sizesVal === "custom" ? "selected" : ""}>Custom…</option></select></label>
@@ -248,6 +249,7 @@ function onField(p, el) {
   else if (f === "id") { const v = slug(el.value); if (v) p.id = v; }
   else if (f === "sizes") { p.sizes = el.value === "custom" ? ["S", "M", "L"] : el.value; markDirty(); renderEditor(); return; }
   else if (f === "sizesCustom") p.sizes = el.value.split(",").map(s => s.trim()).filter(Boolean);
+  else if (f === "styles") { const v = el.value.split(",").map(s => s.trim().toLowerCase()).filter(Boolean); if (v.length) p.styles = [...new Set(v)]; else delete p.styles; }
   else if (f === "blank") {
     p.blank = el.value;
     const avail = availableColours(p.blank);

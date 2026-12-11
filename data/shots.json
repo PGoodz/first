@@ -367,6 +367,54 @@
       "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set for the whole series.",
       "pose": "Seen from behind standing with arms folded behind his head, the back of the shirt fully visible, waist-up framing. Wearing black cargo pants and black sneakers.",
       "garment": "the oversized all-over-print cotton t-shirt in the reference photos, white with red painted raccoons, with the pattern exactly as shown running over the seams and sleeves"
+    },
+    {
+      "id": "lamp-w",
+      "products": [
+        "lamp-crop"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/moth-boy-fit-1.jpg",
+      "person": "a blonde woman with long wavy hair in a high ponytail, blue eyes and dark smoky eyeshadow, athletic build",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set as the rest of the series.",
+      "pose": "Standing facing camera with one hand resting on the speaker cabinet, a slight smile, the full front print of the crop tee clearly visible, wearing high-waisted black cargo pants and black boots, thigh-up framing.",
+      "garment": "the black cropped t-shirt in the reference photos with the I LOVE LAMP print exactly as shown"
+    },
+    {
+      "id": "lamp-m",
+      "products": [
+        "lamp-tee"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/aop-floor-1.jpg",
+      "person": "a Latino man in his twenties with a skin fade and a thin silver chain",
+      "scene": "A photo studio with a raw grey concrete wall and concrete floor, soft directional daylight from the left, one black sound-system speaker cabinet at the edge of the frame. The same set as the rest of the series.",
+      "pose": "Sitting on the speaker cabinet facing camera, forearms on his knees, the full front print of the t-shirt clearly visible, black cargo pants and black sneakers.",
+      "garment": "the black heavyweight boxy t-shirt in the reference photos with the I LOVE LAMP print exactly as shown"
+    },
+    {
+      "id": "trunks-pool",
+      "products": [
+        "bats-subs-trunks"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "identity": "assets/models/aop-floor-1.jpg",
+      "person": "a Latino man in his twenties with a skin fade and a thin silver chain, athletic build",
+      "scene": "A rooftop pool day party in Toronto in summer: turquoise pool, a DJ booth and sound-system speakers at the pool edge, the CN Tower on the skyline behind, bright afternoon sun.",
+      "pose": "Standing at the edge of the pool facing camera, shirtless, sunglasses pushed up on his head, one hand holding a drink can, the full front of the swim trunks clearly visible, knee-up framing.",
+      "garment": "the all-over-print swim trunks in the reference photos, with the pattern exactly as shown"
     }
   ]
 }

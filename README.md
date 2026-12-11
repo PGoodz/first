@@ -10,6 +10,11 @@ A self-hosted storefront for Straight Goodz. No Shopify, no platform fees, no bu
 - **Garments**: tee, longsleeve, pullover hoodie, zip hoodie, crewneck, windbreaker, varsity jacket, cap, beanie, tote and sticker, each on a named blank (see the table below).
 - **Lookbook**: three editorial tiles with garments on coloured backgrounds. Edit `LOOKBOOK` in `js/store.js`.
 - **Scroll motion**: progress bar, parallax layers, staggered reveals, velocity-aware marquees, and a sticky "Lineage" section that steps through the logos as you scroll.
+- **Storefront**: an announcement bar (the shipping, production and exchange notes from Site & checkout), a hero built from three campaign photos (`copy.heroPhotos` in the catalogue, else the first lookbook photos: `[{ "photo": "assets/models/…", "id": "<product>", "title": "…" }]`), and "Shop by" photo tiles that open the shop already filtered (`copy.shopBy`, else Women, Men, Hoodies, Tees, Moth Boy drop, Late Night series: each `{ "label", "img", "fit" | "cat" | "colour" | "collection" | "style" }`).
+- **Product cards**: one photo each, leading with the side that carries the main print; hover (or swipe) shows the model photo; the colour dots switch the card; **Quick add** puts a size straight in the cart on a computer, and a **+** opens the sizes on a phone.
+- **Shop the look**: every lookbook tile (and the hero photos) opens the look: the model photo with each piece's colour and size, and one button that adds the whole outfit. A tile's `also` lists the other pieces.
+- **Cart**: a free-shipping progress bar (settings `freeShippingOver`, the same threshold the checkout uses), the shipping estimate, and suggestions that fit the cart (the rest of a look first, other kinds of piece, priced to close the free-shipping gap, following the Women / Men choice). The quick view adds "Wear it with" and "You may also like", and every product has a link (`#p=<id>`) that the back button closes.
+- **Styles**: products can carry free tags (`"styles": ["rave", "street"]`, on the admin's product page); a Style filter appears in the shop once any product has one.
 - **Model photos**: every product view and its model photos sit in one swipe gallery, on the drop stage, the product cards and the quick view, so shoppers move from the print to the fit and back. The lookbook tiles open on the model and flip to the piece.
 - **Women, Men and filters**: an Everyone / Women / Men switch (unisex pieces show under both), category chips, and a Filters panel with size in letter, US and Italian sizes, length, width (cut), colour, drop and price, each choice showing how many pieces it leaves. Sorting by price.
 - **Size guides** per product from the blank's real measurements, in inches or centimetres, with US and Italian sizes.
@@ -171,9 +176,9 @@ If you print with Printful, these are the exact products to order on. If you pri
 
 Cut-and-sew blanks (`aop`, `yogashorts`) are rendered by Printful's mockup generator from the print files, which it fetches from the public repo: set `PRINT_FILE_BASE` to the raw URL of the branch you pushed when you run the generator somewhere other than `main`. A blank can name `mockup_groups` to pick Printful's shot style (the shorts use `Flat`, to match the ghost photos) and `extra_placements` for print files that are not a view, like the shorts' waistband (`belt_front`, `belt_back` in the product's `prints`).
 
-### Black on black
+### Late Night series (black on black)
 
-The colour "Black on black" (`"finish": "blackout"` in `colours`) puts a black print on the black blank, on every product that comes in black (not the varsity jacket, which Printful only makes with contrast sleeves). How it is made depends on what Printful offers for the blank, and the photos and the shop say which:
+The colour "Late Night" (key `blackout`, `"finish": "blackout"` in `colours`) puts a black print on the black blank, on every product that comes in black (not the varsity jacket, which Printful only makes with contrast sleeves). How it is made depends on what Printful offers for the blank, and the photos and the shop say which:
 
 | Blank | Made as | In the photos |
 | --- | --- | --- |

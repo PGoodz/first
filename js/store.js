@@ -123,8 +123,8 @@ const PRICE = { u50: [0, 49.99, "Under $50"], m100: [50, 100, "$50 to $100"], o1
 const LENGTHS = { Cropped: "Under 21 in at size M", Hip: "21 to 28 in", Regular: "28 to 29.5 in", Long: "29.5 in and up", Shorts: "Bottoms" };
 const CUTS = { Fitted: "Close to the body", Regular: "A little room", Relaxed: "Easy, boxy", Oversized: "Big and dropped" };
 
-const F = { gender: "all", cat: "all", sizes: new Set(), system: "letter", length: new Set(), cut: new Set(), colours: new Set(), collections: new Set(), price: new Set(), sort: "featured" };
-const activeCount = () => F.sizes.size + F.length.size + F.cut.size + F.colours.size + F.collections.size + F.price.size;
+const F = { gender: "all", cat: "all", sizes: new Set(), system: "letter", length: new Set(), cut: new Set(), colours: new Set(), collections: new Set(), price: new Set(), styles: new Set(), sort: "featured" };
+const activeCount = () => F.sizes.size + F.length.size + F.cut.size + F.colours.size + F.collections.size + F.price.size + F.styles.size;
 
 function matches(p, ignore = "") {
   if (ignore !== "gender" && F.gender !== "all" && p.fit !== "unisex" && p.fit !== F.gender) return false;
@@ -134,6 +134,7 @@ function matches(p, ignore = "") {
   if (F.cut.size && !F.cut.has(blankInfo(p).cut)) return false;
   if (F.colours.size && !p.colours.some(c => F.colours.has(c))) return false;
   if (F.collections.size && !F.collections.has(p.collection)) return false;
+  if (F.styles.size && !(p.styles || []).some(x => F.styles.has(x))) return false;
   if (F.price.size && ![...F.price].some(k => p.price >= PRICE[k][0] && p.price <= PRICE[k][1])) return false;
   return true;
 }
@@ -146,32 +147,69 @@ function filtered() {
 const yourSize = p => { for (const s of F.sizes) { const l = sizeFor(p, s); if (l) return l; } return null; };
 const cardColour = p => (F.colours.size && p.colours.find(c => F.colours.has(c))) || p.colours[0];
 
-/* ---------- catalogue ---------- */
+/* ---------- catalogue ----------
+   One clean photo per card. Swipe (or hover, on a computer) moves to the model photo or the back;
+   the colour dots switch the card's colour; "Quick add" puts a size straight in the cart. */
+const cardState = {};   // product id -> colour shown on its card
+/* The side a card leads with: the one carrying the main print (a big back print beats a small chest logo). */
+function leadView(p) {
+  const size = v => Math.max(0, ...((p.prints && p.prints[v]) || []).map(q => +q.w || 0));
+  return hasBack(p) && size("back") > size("front") * 1.5 ? "back" : "front";
+}
+function cardSlides(p, colour) {
+  const lead = leadView(p);
+  const order = views(p.id).filter(v => v !== "side").sort((a, b) => (b === lead) - (a === lead));
+  const out = order.map(v => ({ src: photo(p.id, colour, v, "s"), alt: photoAlt(p, colour, v), tag: VIEW_LABEL[v], start: 0 }));
+  models(p, colour).forEach((m, k) => out.push({ src: `${m.src}-s.jpg`, alt: modelAlt(p, colour), tag: "On model", model: true, start: k + 1 }));
+  return out;
+}
+function cardMedia(p, colour) {
+  const slides = cardSlides(p, colour).map((sl, k) =>
+    `<button type="button" class="sl-slide pslide ${sl.model ? "pslide--model" : ""}" data-open="${p.id}" data-colour="${colour}" data-start="${sl.start}" aria-label="${esc(p.name)}: ${esc(sl.tag)}"><img src="${sl.src}" alt="${esc(sl.alt)}" loading="lazy" decoding="async"></button>`);
+  return slider(slides, "pcard-media");
+}
+function quickAdd(p, colour) {
+  if (!p.sizes) return `<div class="qa"><button type="button" class="qa-one" data-qa="${p.id}" data-colour="${colour}" data-size="">Quick add · One size</button></div>`;
+  const ys = yourSize(p);
+  return `<div class="qa"><span class="qa-label">Quick add</span><div class="qa-sizes">${p.sizes.map(z => `<button type="button" class="${z === ys ? "is-yours" : ""}" data-qa="${p.id}" data-colour="${colour}" data-size="${z}" aria-label="Add ${esc(p.name)} in size ${z}">${z}</button>`).join("")}</div></div>`;
+}
 function cardHTML(p, i) {
-  const colour = cardColour(p);
+  const colour = cardState[p.id] && p.colours.includes(cardState[p.id]) ? cardState[p.id] : cardColour(p);
   const badge = p.badge ? `<span class="badge ${p.badge === "OG" ? "badge--og" : p.badge === "Limited" ? "badge--ltd" : ""}">${esc(p.badge)}</span>` : "";
-  const sw = p.colours.map(k => `<span class="swatch dot--${k} ${k === colour ? "is-on" : ""}" style="background:${COLOURS[k].hex}" title="${esc(COLOURS[k].label)}"></span>`).join("");
-  const pair = `<button class="sl-slide card-pair ${hasBack(p) ? "" : "card-pair--single"}" data-open="${p.id}" data-colour="${colour}" aria-label="Quick view ${esc(p.name)}">
-      <span class="card-face"><img src="${photo(p.id, colour, "front", "s")}" alt="${esc(photoAlt(p, colour, "front"))}" loading="lazy" decoding="async"><span class="face-tag">Front</span></span>
-      ${hasBack(p) ? `<span class="card-face"><img src="${photo(p.id, colour, "back", "s")}" alt="${esc(photoAlt(p, colour, "back"))}" loading="lazy" decoding="async"><span class="face-tag">Back</span></span>` : ""}
-    </button>`;
-  const worn = models(p, colour).map((m, k) => modelSlide(m, "s", modelAlt(p, colour), "On model", `data-open="${p.id}" data-colour="${colour}" data-start="${k + 1}" aria-label="${esc(p.name)} on model"`, "button"));
+  const max = 6, extra = p.colours.length - max;
+  const sw = p.colours.slice(0, max).map(k => `<button type="button" class="swatch dot--${k} ${k === colour ? "is-on" : ""}" style="background:${COLOURS[k].hex}" data-cardcolour="${k}" aria-label="${esc(COLOURS[k].label)}" title="${esc(COLOURS[k].label)}"></button>`).join("") + (extra > 0 ? `<span class="sw-more">+${extra}</span>` : "");
   const info = blankInfo(p); const ys = yourSize(p);
-  const meta = [FIT_LABEL[p.fit], info.cut && `${info.cut} fit`, info.length && info.length !== "Shorts" && `${info.length} length`].filter(Boolean).join(" · ");
-  return `<article class="card" data-id="${p.id}" style="transition-delay:${(i % 4) * 70}ms">
-    <div class="card-media-wrap">${slider([pair, ...worn], "card-media")}${badge}${worn.length ? `<span class="card-worn">On model</span>` : ""}</div>
-    <div class="card-body">
-      <p class="card-cat">${esc(CATS[p.cat])} · ${esc(COLLECTIONS[p.collection])}</p>
-      <h3 class="card-title">${esc(p.name)}</h3>
-      <p class="card-meta">${esc(meta)}</p>
-      <p class="card-sub">${esc(p.placement)}</p>
-      <div class="card-row">
-        <span class="price">${money(p.price)}</span>
-        ${ys ? `<span class="your-size">Your size · ${esc(ys)}</span>` : `<span class="swatches">${sw}</span>`}
-      </div>
-      <button class="btn btn-ghost card-add" data-open="${p.id}" data-colour="${colour}">Choose options</button>
+  const meta = [CATS[p.cat], FIT_LABEL[p.fit], info.cut && `${info.cut} fit`].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("");
+  const worn = models(p, colour).length;
+  return `<article class="card pcard" data-id="${p.id}" style="transition-delay:${(i % 4) * 60}ms">
+    <div class="pcard-frame">
+      ${cardMedia(p, colour)}
+      ${badge}${worn ? `<span class="card-worn" aria-hidden="true">On model</span>` : ""}
+      ${quickAdd(p, colour)}
+      <button type="button" class="qa-plus" data-open="${p.id}" data-colour="${colour}" aria-label="Choose a size for ${esc(p.name)}">+</button>
+    </div>
+    <div class="pcard-info">
+      <div class="pcard-top"><h3 class="pcard-title"><button type="button" data-open="${p.id}" data-colour="${colour}">${esc(p.name)}</button></h3><span class="price">${money(p.price)}</span></div>
+      <p class="pcard-meta">${meta}</p>
+      <div class="pcard-row"><span class="swatches">${sw}</span><span class="pcard-colour">${esc(COLOURS[colour].label)}</span>${ys ? `<span class="your-size">Your size · ${esc(ys)}</span>` : ""}</div>
     </div>
   </article>`;
+}
+/* On a computer, hovering a card shows its model photo (or the back), and leaving returns to the front. */
+function wireCards(root) {
+  if (!matchMedia("(hover: hover)").matches) return;
+  $$(".pcard", root).forEach(c => {
+    const sl = $(".pcard-media", c); if (!sl || slCount(sl) < 2) return;
+    c.addEventListener("pointerenter", () => { const m = $$(".pslide", sl).findIndex(x => x.classList.contains("pslide--model")); slGo(sl, m > 0 ? m : 1); });
+    c.addEventListener("pointerleave", () => slGo(sl, 0));
+  });
+}
+function setCardColour(id, colour) {
+  cardState[id] = colour;
+  const p = byId(id), el = $(`.pcard[data-id="${id}"]`); if (!el) return;
+  const fresh = document.createElement("div"); fresh.innerHTML = cardHTML(p, 0);
+  const card = fresh.firstElementChild; card.classList.add("is-in"); card.style.transitionDelay = "0ms";
+  el.replaceWith(card); wireCards(card.parentElement === null ? document : card.parentElement);
 }
 
 function renderGrid() {
@@ -179,6 +217,7 @@ function renderGrid() {
   const list = filtered();
   grid.innerHTML = list.length ? list.map(cardHTML).join("")
     : `<div class="empty"><p>Nothing matches all of that.</p><button class="btn btn-ghost btn-sm" type="button" data-clear>Clear filters</button></div>`;
+  wireCards(grid);
   const n = activeCount();
   $("#resultCount").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}${F.gender !== "all" ? ` · ${F.gender === "women" ? "Women" : "Men"} + unisex` : ""}`;
   $("#filterCount").textContent = n || "";
@@ -219,15 +258,18 @@ function renderPanel() {
     <div class="fgroup"><h4>Width · cut</h4><div class="fchips">${Object.entries(CUTS).map(([k, v]) => chip("cut", k, k, v)).join("")}</div></div>
     <div class="fgroup"><h4>Colour</h4><div class="fchips">${colourKeys.map(k => chip("colours", k, `<span class="dot dot--${k}" style="background:${COLOURS[k].hex}"></span>${esc(COLOURS[k].label)}`)).join("")}</div></div>
     <div class="fgroup"><h4>Drop</h4><div class="fchips">${Object.entries(COLLECTIONS).map(([k, v]) => chip("collections", k, esc(v))).join("")}</div></div>
+    ${STYLES().length ? `<div class="fgroup"><h4>Style</h4><div class="fchips">${STYLES().map(k => chip("styles", k, esc(k))).join("")}</div></div>` : ""}
     <div class="fgroup"><h4>Price</h4><div class="fchips">${Object.entries(PRICE).map(([k, v]) => chip("price", k, v[2])).join("")}</div></div>`;
 }
+/* Styles are free tags on products ("styles": ["rave", "street"]); the filter appears once any product has one. */
+const STYLES = () => [...new Set(PRODUCTS.flatMap(p => p.styles || []))].sort();
 function refreshShop() { renderChips(); renderPanel(); renderGrid(); }
 function setGender(g) {
   F.gender = g;
   if (g !== "all") [...F.sizes].forEach(s => { if (s !== "one" && !s.startsWith(g + ":")) F.sizes.delete(s); });   // drop picks from the hidden chart
   refreshShop();
 }
-function clearFilters() { ["sizes", "length", "cut", "colours", "collections", "price"].forEach(k => F[k].clear()); F.cat = "all"; F.gender = "all"; refreshShop(); }
+function clearFilters() { ["sizes", "length", "cut", "colours", "collections", "price", "styles"].forEach(k => F[k].clear()); F.cat = "all"; F.gender = "all"; refreshShop(); }
 
 /* ---------- option pickers (shared by stage + modal) ---------- */
 function colourPicker(p, current, attr) {
@@ -318,6 +360,49 @@ function renderStage() {
   $("#stageSizes").innerHTML = sizePicker(p, stage.size, "ssize");
 }
 
+/* ---------- hero: three campaign photos (catalogue copy.heroPhotos, or the first lookbook photos) ---------- */
+function initHero() {
+  const box = $("#heroShots"); if (!box) return;
+  const fromCopy = Array.isArray(COPY.heroPhotos) && COPY.heroPhotos.length;
+  const picks = (fromCopy ? COPY.heroPhotos.map(h => ({ ...h, look: LOOKBOOK.findIndex(t => t.photo === h.photo) }))
+    : LOOKBOOK.map((t, i) => ({ photo: t.photo, id: t.id, title: t.title, look: i })).filter(h => h.photo)).slice(0, 3);
+  box.innerHTML = picks.map((h, i) => {
+    const p = byId(h.id); const title = h.title || (p && p.name) || "";
+    const act = h.look >= 0 ? `data-look="${h.look}"` : p ? `data-open="${p.id}"` : "";
+    return `<button type="button" class="hero-shot" ${act} aria-label="Shop the look: ${esc(title)}"><img src="${h.photo}-m.jpg" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"><span><small>Shop the look</small><b>${esc(title)}</b></span></button>`;
+  }).join("");
+}
+
+/* ---------- shop by: photo tiles that open the shop already filtered (catalogue copy.shopBy overrides) ---------- */
+const SHOP_BY_DEFAULT = [
+  { label: "Women", fit: "women", img: "assets/models/aop-w-whiteblack-front-1-m.jpg" },
+  { label: "Men", fit: "men", img: "assets/models/aop-m-redblack-front-1-m.jpg" },
+  { label: "Hoodies", cat: "hoodies", img: "assets/models/painted-subs-1-m.jpg" },
+  { label: "Tees", cat: "tees", img: "assets/models/rac-barrier-1-m.jpg" },
+  { label: "Moth Boy drop", collection: "mothboy", img: "assets/models/moth-boy-fit-2-m.jpg" },
+  { label: "Late Night series", colour: "blackout", img: "assets/mockups/lfdg-hoodie/blackout-back-m.jpg", product: true },
+];
+let TILES = [];
+function applyTile(t) {
+  ["sizes", "length", "cut", "colours", "collections", "price", "styles"].forEach(k => F[k] && F[k].clear());
+  F.gender = t.fit || "all"; F.cat = t.cat || "all";
+  if (t.colour) F.colours.add(t.colour);
+  if (t.collection) F.collections.add(t.collection);
+  if (t.style) F.styles.add(t.style);
+}
+function tileCount(t) {
+  const keep = JSON.stringify({ ...F, sizes: [...F.sizes], length: [...F.length], cut: [...F.cut], colours: [...F.colours], collections: [...F.collections], price: [...F.price], styles: [...F.styles] });
+  applyTile(t); const n = PRODUCTS.filter(p => matches(p)).length;
+  const k = JSON.parse(keep); Object.keys(k).forEach(key => { F[key] = Array.isArray(k[key]) ? new Set(k[key]) : k[key]; });
+  return n;
+}
+function initShopBy() {
+  const row = $("#shopbyRow"); if (!row) return;
+  TILES = (Array.isArray(COPY.shopBy) && COPY.shopBy.length ? COPY.shopBy : SHOP_BY_DEFAULT).map(t => ({ ...t, n: tileCount(t) })).filter(t => t.n);
+  row.innerHTML = TILES.map((t, i) => `<button type="button" class="tile ${t.product ? "tile--product" : ""} rv" style="--i:${i}" data-tile="${i}"><img src="${t.img}" alt="" loading="lazy" decoding="async"><span><b>${esc(t.label)}</b><small>${t.n} ${t.n === 1 ? "piece" : "pieces"}</small></span></button>`).join("");
+  if (window.observeReveals) observeReveals(row);
+}
+
 /* ---------- lookbook: the model photo, flip to see the piece (and back) ---------- */
 function initLookbook() {
   const wrap = $("#lookbook"); if (!wrap) return;
@@ -327,7 +412,7 @@ function initLookbook() {
     const shop = [t.id, ...(t.also || [])].map(byId).filter(Boolean);
     const label = q => shop.length > 1 ? `Shop the ${esc((q.stage || CATS[q.cat]).toLowerCase())}` : "Shop this";
     const start = q => { const k = models(q, t.colour).findIndex(m => t.photo && m.src === t.photo); return k >= 0 ? k + 1 : 0; };
-    return `<article class="look ${light ? "look--light" : ""} ${t.photo ? "look--photo" : ""} rv" style="--i:${i % 3};--look:${t.bg}">
+    return `<article class="look ${light ? "look--light" : ""} ${t.photo ? "look--photo" : ""} rv" style="--i:${i % 4};--look:${t.bg}">
       <div class="look-model"><img class="look-img" src="${piece}" alt="${esc(photoAlt(p, t.colour, t.face))}" loading="lazy" decoding="async"></div>
       ${t.photo ? `<div class="look-photo"><img src="${t.photo}-m.jpg" alt="${esc(modelAlt(p, t.colour))}" loading="lazy" decoding="async"></div>
         <button class="look-flip" type="button" data-flip aria-pressed="false"><span class="on-photo">See the piece</span><span class="on-piece">See it worn</span></button>` : ""}
@@ -335,11 +420,66 @@ function initLookbook() {
         <p class="eyebrow">${t.kicker} · Lookbook</p>
         <h3>${esc(t.title)}</h3>
         <p class="look-name">${shop.map(q => esc(q.name)).join(" + ")} · ${esc(COLOURS[t.colour].label)} · ${money(shop.reduce((s, q) => s + q.price, 0))}</p>
-        <div class="look-actions">${shop.map(q => `<button class="btn ${t.photo || !light ? "btn-ghost" : "btn-dark"} btn-sm" type="button" data-open="${q.id}" data-colour="${q.colours.includes(t.colour) ? t.colour : q.colours[0]}" data-start="${start(q)}">${label(q)}</button>`).join("")}</div>
+        <div class="look-actions"><button class="btn btn-primary btn-sm" type="button" data-look="${i}">Shop the look${shop.length > 1 ? ` · ${shop.length} pieces` : ""}</button>${shop.length === 1 ? `<button class="btn ${t.photo || !light ? "btn-ghost" : "btn-dark"} btn-sm" type="button" data-open="${p.id}" data-colour="${p.colours.includes(t.colour) ? t.colour : p.colours[0]}" data-start="${start(p)}">Details</button>` : ""}</div>
       </div>
     </article>`;
   }).join("");
   if (window.observeReveals) observeReveals(wrap);
+}
+
+/* ---------- shop the look: every piece of an outfit, sized and added in one go ---------- */
+const lookModal = $("#lookModal");
+const lk = { i: -1, items: [] };
+function openLook(i) {
+  const t = LOOKBOOK[i]; if (!t) return;
+  lk.i = i;
+  lk.items = [t.id, ...(t.also || [])].map(byId).filter(Boolean).map(p => ({ id: p.id, colour: p.colours.includes(t.colour) ? t.colour : p.colours[0], size: yourSize(p) || null, on: true }));
+  const img = $("#lookImg"); const first = byId(t.id);
+  img.src = t.photo ? `${t.photo}-m.jpg` : (cutout(t.id, t.colour, t.face) || photo(t.id, t.colour, t.face));
+  img.alt = first ? modelAlt(first, t.colour) : "";
+  $(".look-shot").classList.toggle("is-piece", !t.photo);
+  $(".look-shot").style.setProperty("--look", t.bg || "#141416");
+  $("#lookKicker").textContent = `Shop the look · ${t.kicker}`;
+  $("#lookTitle").textContent = t.title;
+  renderLook();
+  lookModal.hidden = false; document.body.classList.add("is-locked");
+  $("#lookAdd").focus({ preventScroll: true });
+}
+function closeLook() { lookModal.hidden = true; document.body.classList.remove("is-locked"); }
+function renderLook() {
+  $("#lookItems").innerHTML = lk.items.map((it, k) => {
+    const p = byId(it.id); const chart = SIZES && SIZES.charts[chartOf(p)];
+    const sizes = p.sizes ? p.sizes.map(z => { const c = chart && chart.sizes[z]; return `<button type="button" class="${z === it.size ? "is-on" : ""}" data-lsize="${k}" data-v="${z}" title="${c ? `US ${c.us} · IT ${c.it}` : ""}">${z}</button>`; }).join("") : `<span class="look-one">One size</span>`;
+    const cols = p.colours.map(c => `<button type="button" class="sw ${c === it.colour ? "is-on" : ""}" data-lcol="${k}" data-v="${c}" aria-label="${esc(COLOURS[c].label)}" title="${esc(COLOURS[c].label)}"><span class="dot dot--${c}" style="background:${COLOURS[c].hex}"></span></button>`).join("");
+    return `<div class="look-item ${it.on ? "" : "is-off"}" data-k="${k}">
+      <label class="look-check"><input type="checkbox" data-lon="${k}" ${it.on ? "checked" : ""}><span class="sr-only">Include ${esc(p.name)}</span></label>
+      <button type="button" class="look-thumb" data-open="${p.id}" data-colour="${it.colour}" aria-label="Details of ${esc(p.name)}"><img src="${photo(p.id, it.colour, leadView(p), "s")}" alt=""></button>
+      <div class="look-info">
+        <div class="look-name"><b>${esc(p.name)}</b><span>${money(p.price)}</span></div>
+        <div class="opt opt--sm"><span class="opt-label">Colour · ${esc(COLOURS[it.colour].label)}</span>${cols}</div>
+        <div class="opt opt--sm look-sizes"><span class="opt-label">Size · ${FIT_LABEL[p.fit]} <button type="button" class="link" data-open="${p.id}" data-colour="${it.colour}" data-guide="1">Size guide</button></span>${sizes}</div>
+      </div>
+    </div>`;
+  }).join("");
+  const on = lk.items.filter(x => x.on); const total = on.reduce((t, x) => t + byId(x.id).price, 0);
+  $("#lookCount").textContent = `${on.length} of ${lk.items.length} ${lk.items.length === 1 ? "piece" : "pieces"}`;
+  $("#lookTotal").textContent = money(total);
+  const free = +CONFIG.freeShippingOver || 0, after = subtotal() + total;
+  $("#lookShip").textContent = free ? (after >= free ? "With your cart, this ships free in Canada." : `${money(free - after)} more for free shipping in Canada.`) : "";
+  $("#lookAdd").disabled = !on.length;
+  $("#lookAdd").textContent = on.length > 1 ? `Add the look to cart · ${money(total)}` : on.length ? `Add to cart · ${money(total)}` : "Pick at least one piece";
+}
+function addLook() {
+  const on = lk.items.filter(x => x.on);
+  const missing = on.find(x => byId(x.id).sizes && !x.size);
+  if (missing) {
+    const row = $(`.look-item[data-k="${lk.items.indexOf(missing)}"]`);
+    row.classList.remove("is-missing"); void row.offsetWidth; row.classList.add("is-missing");
+    toast(`Pick a size for the ${byId(missing.id).name}`); return;
+  }
+  on.forEach(x => addToCart(x.id, x.colour, x.size, 1, true));
+  closeLook(); openCart();
+  toast(on.length > 1 ? `Added the look · ${on.length} pieces` : `Added ${byId(on[0].id).name}`);
 }
 
 /* ---------- OG section ---------- */
@@ -373,6 +513,9 @@ function openProduct(id, opts = {}) {
   document.body.classList.add("is-locked");
   slGo($("#pmMedia"), opts.start || 0, false);
   $("#pmAdd").focus({ preventScroll: true });
+  $(".modal-card", modal).scrollTop = 0;
+  const hash = `#p=${id}`;
+  if (location.hash !== hash) { if (location.hash.startsWith("#p=")) history.replaceState({ pm: id }, "", hash); else history.pushState({ pm: id }, "", hash); }
 }
 function renderPM(rebuild) {
   const p = byId(pm.id);
@@ -391,8 +534,24 @@ function renderPM(rebuild) {
   $("#pmColours").innerHTML = colourPicker(p, pm.colour, "colour");
   $("#pmSizes").innerHTML = sizePicker(p, pm.size, "size");
   $("#sizeGuide").innerHTML = sizeGuideHTML(p);
+  renderMore(p);
 }
-function closeProduct() { modal.hidden = true; document.body.classList.remove("is-locked"); }
+function renderMore(p) {
+  const box = $("#pmMore"); if (!box) return;
+  const li = LOOKBOOK.findIndex(t => [t.id, ...(t.also || [])].includes(p.id) && (t.also || []).length);
+  const mates = li >= 0 ? [LOOKBOOK[li].id, ...LOOKBOOK[li].also].filter(id => id !== p.id).map(byId).filter(Boolean) : [];
+  const like = PRODUCTS.filter(q => q.id !== p.id && !mates.includes(q) && (q.cat === p.cat || q.collection === p.collection)).slice(0, 4);
+  box.innerHTML = (mates.length ? `<div class="pm-with"><p class="recs-title">Wear it with</p>${mates.map(q => miniCard(q, false)).join("")}<button type="button" class="btn btn-ghost btn-sm btn-wide" data-look="${li}">Shop the whole look</button></div>` : "") +
+    (like.length ? `<div class="pm-like"><p class="recs-title">You may also like</p><div class="pm-like-row">${like.map(q => `<button type="button" class="like" data-open="${q.id}" data-colour="${q.colours[0]}"><img src="${photo(q.id, q.colours[0], leadView(q), "s")}" alt="" loading="lazy"><span>${esc(q.name)}</span><b>${money(q.price)}</b></button>`).join("")}</div></div>` : "");
+}
+function closeProduct(fromHistory) {
+  if (modal.hidden) return;
+  modal.hidden = true; document.body.classList.remove("is-locked");
+  if (!fromHistory && location.hash.startsWith("#p=")) {
+    if (history.state && history.state.pm) history.back(); else history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+addEventListener("popstate", () => { const m = location.hash.match(/^#p=([\w-]+)/); if (m && byId(m[1])) openProduct(m[1]); else closeProduct(true); });
 
 /* ---------- cart ---------- */
 let cart = [];
@@ -400,13 +559,13 @@ function loadCart() { try { cart = JSON.parse(localStorage.getItem(CONFIG.cartKe
 function saveCart() { try { localStorage.setItem(CONFIG.cartKey, JSON.stringify(cart)); } catch {} }
 const lineKey = l => `${l.id}|${l.colour}|${l.size || ""}`;
 
-function addToCart(id, colour, size, qty = 1) {
+function addToCart(id, colour, size, qty = 1, quiet = false) {
   const k = lineKey({ id, colour, size });
   const ex = cart.find(l => lineKey(l) === k);
   if (ex) ex.qty += qty; else cart.push({ id, colour, size, qty });
   saveCart(); renderCart();
   const cc = $("#cartCount"); cc.classList.remove("is-pop"); void cc.offsetWidth; cc.classList.add("is-pop");
-  toast(`Added ${byId(id).name}`);
+  if (!quiet) toast(`Added ${byId(id).name}${size ? ` · ${size}` : ""}`, { label: "View cart", run: openCart });
 }
 function setQty(k, qty) {
   cart = cart.map(l => lineKey(l) === k ? { ...l, qty } : l).filter(l => l.qty > 0);
@@ -426,7 +585,7 @@ function renderCart() {
     box.innerHTML = cart.map(l => {
       const p = byId(l.id); const k = lineKey(l);
       return `<div class="ci" data-key="${esc(k)}">
-        <div class="ci-thumb"><img src="${photo(p.id, l.colour, "front", "s")}" alt="" loading="lazy"></div>
+        <div class="ci-thumb"><img src="${photo(p.id, l.colour, leadView(p), "s")}" alt="" loading="lazy"></div>
         <div>
           <p class="ci-name">${esc(p.name)}</p>
           <p class="ci-meta">${esc(COLOURS[l.colour].label)}${l.size ? " · " + l.size : ""}</p>
@@ -439,6 +598,47 @@ function renderCart() {
   $("#cartSubtotal").textContent = money(subtotal());
   $("#checkoutBtn").disabled = cart.length === 0;
   $("#checkoutFallback").hidden = true;
+  const free = +CONFIG.freeShippingOver || 0, flat = +CONFIG.shippingFlat || 0, sub = subtotal();
+  const meter = $("#shipMeter");
+  meter.hidden = !free || !cart.length;
+  if (free) {
+    const left = free - sub;
+    $("#shipText").innerHTML = left > 0 ? `You're <b>${money(left)}</b> away from free shipping in Canada` : `<b>Free shipping</b> in Canada is on`;
+    $("#shipBar").style.transform = `scaleX(${Math.min(1, sub / free).toFixed(3)})`;
+    meter.classList.toggle("is-done", left <= 0);
+  }
+  $("#cartShip").textContent = !cart.length ? "–" : free && sub >= free ? "Free" : money(flat);
+  renderRecs();
+}
+
+/* ---------- suggestions: what goes with the cart (pieces from the same looks first, then other kinds of piece) ---------- */
+function recsFor(exclude, n) {
+  const inCart = new Set(exclude);
+  const cats = new Set([...inCart].map(id => byId(id) && byId(id).cat));
+  const mates = new Set(LOOKBOOK.flatMap(t => { const ids = [t.id, ...(t.also || [])]; return ids.some(id => inCart.has(id)) ? ids : []; }));
+  const gap = (+CONFIG.freeShippingOver || 0) - subtotal();
+  const fit = p => gap <= 0 || !inCart.size ? 0 : p.price >= gap && p.price <= gap + 45 ? 45 : p.price > gap + 90 ? -40 : p.price < gap ? 10 : 0;   // close the free-shipping gap without overshooting
+  const womenIn = [...inCart].some(id => byId(id) && byId(id).fit === "women");
+  const who = p => p.fit === "unisex" || mates.has(p.id) ? 0 : p.fit === "women" && !womenIn && inCart.size ? -30 : 0;   // follow the shopper
+  const score = p => (mates.has(p.id) ? 100 : 0) + (cats.has(p.cat) ? 0 : 25) + (p.models.length ? 10 : 0) + fit(p) + who(p) - PRODUCTS.indexOf(p) * 0.1;
+  const ranked = PRODUCTS.filter(p => !inCart.has(p.id) && p.collection !== "archive" && (F.gender === "all" || p.fit === "unisex" || p.fit === F.gender)).sort((a, b) => score(b) - score(a));
+  const out = [], seen = new Set();
+  for (const p of ranked) { if (out.length >= n) break; if (seen.has(p.cat) && !mates.has(p.id)) continue; out.push(p); seen.add(p.cat); }   // one per kind of piece
+  return out;
+}
+function miniCard(p, withSizes) {
+  const colour = p.colours[0];
+  const sizes = !withSizes ? "" : p.sizes ? `<div class="mini-sizes">${p.sizes.map(z => `<button type="button" data-qa="${p.id}" data-colour="${colour}" data-size="${z}" aria-label="Add ${esc(p.name)} in ${z}">${z}</button>`).join("")}</div>`
+    : `<div class="mini-sizes"><button type="button" data-qa="${p.id}" data-colour="${colour}" data-size="">Add</button></div>`;
+  return `<div class="mini">
+    <button type="button" class="mini-img" data-open="${p.id}" data-colour="${colour}" aria-label="${esc(p.name)}"><img src="${photo(p.id, colour, leadView(p), "s")}" alt="" loading="lazy"></button>
+    <div class="mini-info"><button type="button" class="mini-name" data-open="${p.id}" data-colour="${colour}">${esc(p.name)}</button><span class="mini-price">${money(p.price)}</span>${sizes}</div>
+  </div>`;
+}
+function renderRecs() {
+  const box = $("#cartRecs"); if (!box) return;
+  const recs = recsFor(cart.map(l => l.id), 3);
+  box.innerHTML = recs.length ? `<p class="recs-title">${cart.length ? "Complete your order" : "Start with these"}</p>${recs.map(p => miniCard(p, true)).join("")}` : "";
 }
 
 function orderText() {
@@ -487,9 +687,11 @@ function closeCart() { drawer.hidden = true; document.body.classList.remove("is-
 
 /* ---------- toast ---------- */
 let toastT;
-function toast(msg) {
-  const t = $("#toast"); t.textContent = msg; t.classList.add("is-on");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 1800);
+function toast(msg, action) {
+  const t = $("#toast");
+  t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button" data-toast-act>${esc(action.label)}</button>` : ""}`;
+  t._act = action && action.run; t.classList.toggle("has-act", !!action); t.classList.add("is-on");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), action ? 3600 : 1800);
 }
 
 /* ---------- site copy ---------- */
@@ -502,6 +704,7 @@ function applyCopy() {
     $("#heroTitle").innerHTML = COPY.heroLines.map(l => `<span class="line">${esc(l).replace(/\*([^*]+)\*/g, "<em>$1</em>")}</span>`).join("");
   }
   $$("[data-ig]").forEach(a => { if (CONFIG.instagram) a.href = CONFIG.instagram; });
+  set("#annShip", CONFIG.shippingNote); set("#annMade", CONFIG.productionNote); set("#annEx", CONFIG.exchangeNote);
   const notes = $("#pmNotes");
   if (notes) notes.innerHTML = [CONFIG.shippingNote, CONFIG.productionNote, CONFIG.exchangeNote].filter(Boolean).map(n => `<li>${esc(n)}</li>`).join("");
 }
@@ -556,9 +759,12 @@ async function boot() {
   loadCart();
   initStage();
   initLookbook();
+  initHero();
   initOg();
   refreshShop();
+  initShopBy();
   renderCart();
+  const deep = location.hash.match(/^#p=([\w-]+)/); if (deep && byId(deep[1])) openProduct(deep[1]);
 
   const shop = $("#shop");
   $$("[data-filter-link]").forEach(a => a.addEventListener("click", () => {
@@ -589,10 +795,25 @@ async function boot() {
     const flip = t.closest("[data-flip]");
     if (flip) { const look = flip.closest(".look"); const on = look.classList.toggle("is-piece"); flip.setAttribute("aria-pressed", on); return; }
     const open = t.closest("[data-open]");
-    if (open) { openProduct(open.dataset.open, { colour: open.dataset.colour, start: +open.dataset.start || 0 }); return; }
+    if (open) { if (!lookModal.hidden) closeLook(); openProduct(open.dataset.open, { colour: open.dataset.colour, start: +open.dataset.start || 0, guide: !!open.dataset.guide }); return; }
     if (t.closest("[data-close]")) { closeProduct(); return; }
     if (t.closest("[data-close-cart]")) { closeCart(); return; }
     if (t.closest("[data-clear]") || t.closest("#clearFilters")) { clearFilters(); return; }
+    const lookBtn = t.closest("[data-look]");
+    if (lookBtn) { closeProduct(); openLook(+lookBtn.dataset.look); return; }
+    if (t.closest("[data-close-look]")) { closeLook(); return; }
+    const ls = t.closest("[data-lsize]");
+    if (ls) { const it = lk.items[+ls.dataset.lsize]; it.size = ls.dataset.v; it.on = true; renderLook(); return; }
+    const lc = t.closest("[data-lcol]");
+    if (lc) { lk.items[+lc.dataset.lcol].colour = lc.dataset.v; renderLook(); return; }
+    const qa = t.closest("[data-qa]");
+    if (qa) { addToCart(qa.dataset.qa, qa.dataset.colour, qa.dataset.size || null); qa.classList.add("is-added"); setTimeout(() => qa.classList.remove("is-added"), 900); return; }
+    const cc = t.closest("[data-cardcolour]");
+    if (cc) { setCardColour(cc.closest(".pcard").dataset.id, cc.dataset.cardcolour); return; }
+    const ta = t.closest("[data-toast-act]");
+    if (ta) { const f = $("#toast")._act; $("#toast").classList.remove("is-on"); if (f) f(); return; }
+    const tile = t.closest("[data-tile]");
+    if (tile) { applyTile(TILES[+tile.dataset.tile]); refreshShop(); shop.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); return; }
     const chip = t.closest("#catChips [data-filter]");
     if (chip) { F.cat = chip.dataset.filter; refreshShop(); return; }
     const fit = t.closest("#fitSeg [data-fit]");
@@ -623,6 +844,8 @@ async function boot() {
       else if (t.closest("[data-remove]")) setQty(k, 0);
     }
   });
+  $("#lookAdd").addEventListener("click", addLook);
+  lookModal.addEventListener("change", e => { const on = e.target.closest("[data-lon]"); if (on) { lk.items[+on.dataset.lon].on = on.checked; renderLook(); } });
   $("#pmAdd").addEventListener("click", () => { addToCart(pm.id, pm.colour, pm.size); closeProduct(); openCart(); });
   $("#cartBtn").addEventListener("click", openCart);
   const hdr = $("#siteHeader"), menuBtn = $("#menuBtn");
@@ -635,7 +858,7 @@ async function boot() {
     catch { toast("Select the text and copy it"); }
   });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { closeProduct(); closeCart(); return; }
+    if (e.key === "Escape") { closeProduct(); closeCart(); closeLook(); return; }
     const sl = e.target.closest && e.target.closest(".sl.is-multi");
     if (sl && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.target.closest("input, select, textarea")) { e.preventDefault(); slGo(sl, slIndex(sl) + (e.key === "ArrowRight" ? 1 : -1)); }
   });

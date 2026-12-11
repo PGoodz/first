@@ -33,25 +33,31 @@
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <header class="site-header" id="siteHeader">
-  <a class="brand" href="#top" aria-label="Straight Goodz home">
-    <img class="brand-mark" src="assets/logos/raccoon-red.png" alt="">
-    <img class="brand-word" src="assets/logos/sg-stacked-white.png" alt="Straight Goodz">
-  </a>
-  <nav class="nav" id="siteNav" aria-label="Primary">
-    <a href="#stage">Drop</a>
-    <a href="#lookbook-sec">Lookbook</a>
-    <a href="#shop">Shop</a>
-    <a href="#shop" data-fit-link="women">Women</a>
-    <a href="#shop" data-fit-link="men">Men</a>
-    <a href="#lineage">Lineage</a>
-    <a href="#og">OG</a>
-    <a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" data-ig>Instagram</a>
-  </nav>
-  <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
-  <button class="cart-btn" id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7h16l-1.5 11h-13zM9 7a3 3 0 0 1 6 0"/></svg>
-    <span class="cart-count" id="cartCount">0</span>
-  </button>
+  <div class="announce" id="announce" aria-label="Store notes">
+    <p><span id="annShip">Free shipping in Canada over $120</span><i></i><span id="annMade">Printed to order in Toronto</span><i></i><span id="annEx">Exchanges within 30 days</span></p>
+  </div>
+  <div class="header-row">
+    <a class="brand" href="#top" aria-label="Straight Goodz home">
+      <img class="brand-mark" src="assets/logos/raccoon-red.png" alt="">
+      <img class="brand-word" src="assets/logos/sg-stacked-white.png" alt="Straight Goodz">
+    </a>
+    <nav class="nav" id="siteNav" aria-label="Primary">
+      <a href="#shop" data-fit-link="all">Shop</a>
+      <a href="#shop" data-fit-link="women">Women</a>
+      <a href="#shop" data-fit-link="men">Men</a>
+      <a href="#lookbook-sec">Lookbook</a>
+      <a href="#stage">Drop</a>
+      <a href="#og">OG</a>
+    </nav>
+    <a class="icon-btn ig-btn" href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" data-ig aria-label="Straight Goodz on Instagram">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span></button>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 7h16l-1.5 11h-13zM9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
 </header>
 
 <main id="top">
@@ -69,16 +75,21 @@
       <div class="hero-copy">
         <p class="kicker rv" style="--i:0" id="heroKicker">Raccoon drop · Winter 26 · Toronto</p>
         <h1 class="hero-title rv" style="--i:1" id="heroTitle"><span class="line">We Got</span><span class="line"><em>The</em> Goodz</span></h1>
-        <p class="lede rv" style="--i:2" id="heroLede">The raccoon is out. Heavyweight hoodies, crewnecks, windbreakers, varsity jackets, 7.5 oz tees. See every piece front and back, in every colour, before you buy.</p>
-        <a class="hero-tag rv" style="--i:4" href="https://www.instagram.com/explore/tags/teamnosleep/" target="_blank" rel="noopener"><i></i>#TeamNoSleep</a>
+        <p class="lede rv" style="--i:2" id="heroLede">Toronto bass culture since 2012. Heavyweight hoodies, tees, crops and shorts, printed to order. See every piece on the blank and on real people before you buy.</p>
         <div class="hero-actions rv" style="--i:3">
-          <a class="btn btn-primary" href="#stage">See the drop</a>
-          <a class="btn btn-ghost" href="#og">OG archive</a>
+          <a class="btn btn-primary" href="#shop" data-fit-link="women">Shop women</a>
+          <a class="btn btn-light" href="#shop" data-fit-link="men">Shop men</a>
+          <a class="btn btn-ghost" href="#shop" data-fit-link="all">Shop all</a>
         </div>
+        <ul class="hero-notes rv" style="--i:4">
+          <li><b>Free shipping</b> in Canada over $120</li>
+          <li><b>Printed to order</b> in Toronto</li>
+          <li><a href="https://www.instagram.com/explore/tags/teamnosleep/" target="_blank" rel="noopener">#TeamNoSleep</a></li>
+        </ul>
       </div>
-      <div class="hero-raccoon-wrap rv" style="--i:1" id="heroRaccoonWrap">
-        <img class="hero-raccoon" id="heroRaccoon" src="assets/logos/raccoon-red.png" alt="Straight Goodz raccoon" draggable="false">
-        <img class="hero-raccoon-word" src="assets/logos/sg-stacked-white.png" alt="">
+      <div class="hero-collage rv" style="--i:1" id="heroCollage">
+        <div class="hero-shots" id="heroShots"></div>
+        <img class="hero-badge" id="heroRaccoon" src="assets/logos/raccoon-red.png" alt="" draggable="false">
       </div>
     </div>
     <a class="scroll-cue" href="#stage" aria-label="Scroll"><span></span></a>
@@ -90,6 +101,15 @@
       <span>Straight Goodz</span><i></i><span>Raccoon Drop</span><i></i><span>Live Fast Die Goodz</span><i></i><span>#TeamNoSleep</span><i></i><span>Toronto</span><i></i><span>Bass</span><i></i><span>Est. 2012</span><i></i>
     </div>
   </div>
+
+  <!-- ===== SHOP BY ===== -->
+  <section class="shopby" id="shopby" aria-labelledby="shopbyTitle">
+    <div class="shopby-head rv">
+      <p class="eyebrow">Shop by</p>
+      <h2 id="shopbyTitle">Find your fit</h2>
+    </div>
+    <div class="shopby-row" id="shopbyRow"></div>
+  </section>
 
   <!-- ===== DROP STAGE ===== -->
   <section class="stage" id="stage">
@@ -278,7 +298,27 @@
       <div class="opt" id="pmSizes"></div>
       <div class="size-guide" id="sizeGuide" hidden></div>
       <button class="btn btn-primary btn-wide" id="pmAdd" type="button">Add to cart</button>
+      <div class="pm-more" id="pmMore"></div>
       <ul class="pm-perks" id="pmNotes"><li>Free shipping in Canada over $120</li><li>Printed to order in Toronto, ships in 5 to 7 days</li><li>Exchanges within 30 days</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SHOP THE LOOK ===== -->
+<div class="modal look-modal" id="lookModal" hidden>
+  <div class="modal-backdrop" data-close-look></div>
+  <div class="modal-card look-card" role="dialog" aria-modal="true" aria-labelledby="lookTitle">
+    <button class="modal-x" data-close-look aria-label="Close">×</button>
+    <div class="look-shot"><img id="lookImg" alt="" decoding="async"></div>
+    <div class="look-body">
+      <p class="eyebrow" id="lookKicker">Shop the look</p>
+      <h3 id="lookTitle"></h3>
+      <div class="look-items" id="lookItems"></div>
+      <div class="look-foot">
+        <div class="look-total"><span id="lookCount"></span><strong id="lookTotal"></strong></div>
+        <p class="look-ship" id="lookShip"></p>
+        <button class="btn btn-primary btn-wide" id="lookAdd" type="button">Add the look to cart</button>
+      </div>
     </div>
   </div>
 </div>
@@ -291,10 +331,15 @@
       <h3 id="cartTitle">Your cart</h3>
       <button class="modal-x" data-close-cart aria-label="Close cart">×</button>
     </div>
-    <div class="cart-items" id="cartItems"></div>
+    <div class="ship-meter" id="shipMeter"><p id="shipText"></p><div class="ship-bar"><span id="shipBar"></span></div></div>
+    <div class="cart-scroll">
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-recs" id="cartRecs"></div>
+    </div>
     <div class="cart-foot">
       <div class="cart-sub"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
-      <p class="muted">Shipping and taxes at checkout.</p>
+      <div class="cart-line"><span>Shipping in Canada</span><span id="cartShip"></span></div>
+      <p class="muted">Taxes at checkout. Printed to order in Toronto, ships in 5 to 7 days.</p>
       <button class="btn btn-primary btn-wide" id="checkoutBtn" type="button">Checkout</button>
       <div class="checkout-fallback" id="checkoutFallback" hidden>
         <p>Copy your order and send it to <strong id="orderEmail"></strong>. We reply with a payment link.</p>

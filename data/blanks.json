@@ -102,6 +102,50 @@
      ]
     }
    },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/hoodie/blackout-front.jpg",
+     "area": [
+      284.0,
+      156.8,
+      232.8,
+      232.8
+     ],
+     "ppc": 8.332,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/hoodie/blackout-back.jpg",
+     "area": [
+      270.4,
+      133.6,
+      253.6,
+      337.6
+     ],
+     "ppc": 8.311,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/hoodie/blackout-side.jpg",
+     "area": [
+      383.2,
+      256.8,
+      65.6,
+      262.4
+     ],
+     "ppc": 8.609,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
    "vblack": {
     "front": {
      "src": "assets/blanks/hoodie/vblack-front.jpg",
@@ -463,6 +507,50 @@
      ]
     }
    },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/crew/blackout-front.jpg",
+     "area": [
+      255.2,
+      100.0,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/crew/blackout-back.jpg",
+     "area": [
+      255.2,
+      66.4,
+      288.8,
+      385.6
+     ],
+     "ppc": 9.484,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/crew/blackout-side.jpg",
+     "area": [
+      412.0,
+      199.2,
+      67.2,
+      268.8
+     ],
+     "ppc": 8.819,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
    "white": {
     "front": {
      "src": "assets/blanks/crew/white-front.jpg",
@@ -783,6 +871,50 @@
     },
     "side": {
      "src": "assets/blanks/zip/black-side.jpg",
+     "area": [
+      396.0,
+      289.6,
+      68.0,
+      271.2
+     ],
+     "ppc": 8.889,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/zip/blackout-front.jpg",
+     "area": [
+      226.4,
+      215.2,
+      347.2,
+      231.2
+     ],
+     "ppc": 9.113,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/zip/blackout-back.jpg",
+     "area": [
+      262.4,
+      144.8,
+      274.4,
+      366.4
+     ],
+     "ppc": 9.011,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/zip/blackout-side.jpg",
      "area": [
       396.0,
       289.6,
@@ -1148,6 +1280,50 @@
     },
     "side": {
      "src": "assets/blanks/tee/black-side.jpg",
+     "area": [
+      202.4,
+      201.6,
+      396.0,
+      396.0
+     ],
+     "ppc": 39.63,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/tee/blackout-front.jpg",
+     "area": [
+      240.0,
+      221.6,
+      320.0,
+      360.0
+     ],
+     "ppc": 7.884,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/tee/blackout-back.jpg",
+     "area": [
+      243.2,
+      185.6,
+      316.8,
+      356.0
+     ],
+     "ppc": 7.786,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/tee/blackout-side.jpg",
      "area": [
       202.4,
       201.6,
@@ -1546,6 +1722,50 @@
      ]
     }
    },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/longsleeve/blackout-front.jpg",
+     "area": [
+      256.8,
+      106.4,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/longsleeve/blackout-back.jpg",
+     "area": [
+      256.8,
+      60.8,
+      286.4,
+      381.6
+     ],
+     "ppc": 9.405,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/longsleeve/blackout-side.jpg",
+     "area": [
+      373.6,
+      154.4,
+      69.6,
+      278.4
+     ],
+     "ppc": 9.169,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
    "white": {
     "front": {
      "src": "assets/blanks/longsleeve/white-front.jpg",
@@ -1835,6 +2055,36 @@
     },
     "back": {
      "src": "assets/blanks/windbreaker/black-back.jpg",
+     "area": [
+      228.8,
+      201.6,
+      346.4,
+      436.0
+     ],
+     "ppc": 8.798,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/windbreaker/blackout-front.jpg",
+     "area": [
+      228.0,
+      218.4,
+      357.6,
+      238.4
+     ],
+     "ppc": 9.386,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/windbreaker/blackout-back.jpg",
      "area": [
       228.8,
       201.6,
@@ -2216,6 +2466,50 @@
      ]
     }
    },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/aop/blackout-front.jpg",
+     "area": [
+      130.4,
+      0.0,
+      539.2,
+      693.3
+     ],
+     "ppc": 6.065,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/aop/blackout-back.jpg",
+     "area": [
+      130.4,
+      0.0,
+      539.2,
+      693.3
+     ],
+     "ppc": 6.065,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/aop/blackout-side.jpg",
+     "area": [
+      98.7,
+      227.7,
+      602.7,
+      344.5
+     ],
+     "ppc": 6.779,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
    "white": {
     "front": {
      "src": "assets/blanks/aop/white-front.jpg",
@@ -2342,6 +2636,36 @@
      ]
     }
    },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/croptee/blackout-front.jpg",
+     "area": [
+      212.8,
+      207.2,
+      375.2,
+      375.2
+     ],
+     "ppc": 14.761,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/croptee/blackout-back.jpg",
+     "area": [
+      204.0,
+      116.8,
+      391.2,
+      391.2
+     ],
+     "ppc": 15.412,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
    "white": {
     "front": {
      "src": "assets/blanks/croptee/white-front.jpg",
@@ -2397,6 +2721,98 @@
       306.4
      ],
      "ppc": 6.701,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/yogashorts/blackout-front.jpg",
+     "area": [
+      0.0,
+      247.2,
+      800.0,
+      306.4
+     ],
+     "ppc": 6.701,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "swimtrunks": {
+  "name": "All-over print recycled swim trunks",
+  "label": "Swim trunks",
+  "views": [
+   "front",
+   "back"
+  ],
+  "available": [
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/swimtrunks/black-front.jpg",
+     "area": [
+      0.0,
+      187.9,
+      800.0,
+      424.2
+     ],
+     "ppc": 6.176,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/swimtrunks/black-back.jpg",
+     "area": [
+      0.0,
+      188.0,
+      800.0,
+      424.3
+     ],
+     "ppc": 6.176,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/swimtrunks/blackout-front.jpg",
+     "area": [
+      0.0,
+      187.9,
+      800.0,
+      424.2
+     ],
+     "ppc": 6.176,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/swimtrunks/blackout-back.jpg",
+     "area": [
+      0.0,
+      188.0,
+      800.0,
+      424.3
+     ],
+     "ppc": 6.176,
      "size": [
       800,
       800
@@ -2476,6 +2892,36 @@
     },
     "back": {
      "src": "assets/blanks/cap/black-back.jpg",
+     "area": [
+      308.8,
+      355.2,
+      182.4,
+      91.2
+     ],
+     "ppc": 35.853,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/cap/blackout-front.jpg",
+     "area": [
+      159.2,
+      226.4,
+      480.8,
+      175.2
+     ],
+     "ppc": 34.436,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/cap/blackout-back.jpg",
      "area": [
       308.8,
       355.2,
@@ -2701,6 +3147,22 @@
    "black": {
     "front": {
      "src": "assets/blanks/beanie/black-front.jpg",
+     "area": [
+      196.0,
+      541.6,
+      420.0,
+      147.2
+     ],
+     "ppc": 33.05,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "blackout": {
+    "front": {
+     "src": "assets/blanks/beanie/blackout-front.jpg",
      "area": [
       196.0,
       541.6,

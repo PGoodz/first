@@ -25,7 +25,7 @@ import mockups as M
 ROOT = M.ROOT
 OUT = os.path.join(ROOT, "data", "sizes.json")
 SIZE_NAME = {"2XL": "XXL", "3XL": "3XL", "2XS": "XXS"}
-CUT = {"tee": "Relaxed", "longsleeve": "Regular", "aop": "Oversized", "yogashorts": "Fitted"}   # where the blank's own cut wins
+CUT = {"tee": "Relaxed", "longsleeve": "Regular", "aop": "Oversized", "yogashorts": "Fitted", "swimtrunks": "Regular"}   # where the blank's own cut wins
 PRODUCT_MEASURE_LABELS = {"aop": {"A": "Chest width", "B": "Length", "C": "Sleeve length"}}
 
 # Standard body charts, inches. us/it are the labels shown on the size chips.
@@ -81,10 +81,10 @@ def blank_sizes(blank):
         for m in pm["measurements"]:
             label = PRODUCT_MEASURE_LABELS.get(blank, {}).get(m["type_label"], m["type_label"])
             k = key_for(label)
-            if blank in ("yogashorts", "cap", "beanie") or not k: continue   # the shorts' A/B/C diagram has no labels to trust; hats are by head size only
+            if blank in ("yogashorts", "swimtrunks", "cap", "beanie") or not k: continue   # the shorts' A/B/C diagram has no labels to trust; hats are by head size only
             out["garment"][k] = {SIZE_NAME.get(v["size"], v["size"]): value(v) for v in m["values"]}
     my = tables.get("measure_yourself")
-    if my and blank in ("yogashorts",):
+    if my and blank in ("yogashorts", "swimtrunks"):
         for m in my["measurements"]:
             k = key_for(m["type_label"])
             if k in ("waist", "hips"): out["body"][k] = {SIZE_NAME.get(v["size"], v["size"]): value(v) for v in m["values"]}
@@ -97,7 +97,7 @@ def blank_sizes(blank):
 
 def buckets(blank, data, cat):
     g = data["garment"]
-    if blank == "yogashorts": return "Shorts", CUT[blank]
+    if blank in ("yogashorts", "swimtrunks"): return "Shorts", CUT[blank]
     if "length" not in g or "M" not in g["length"]: return None, CUT.get(blank)
     L = g["length"]["M"]
     length = "Cropped" if L < 21 else "Hip" if L < 28 else "Regular" if L < 29.5 else "Long"

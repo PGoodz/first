@@ -122,7 +122,7 @@ def build(spec, colour):
     placements = vpf[chosen[0][1]["id"]]
     files, warnings = [], []
     for view, prints in spec.get("prints", {}).items():
-        placement = blank["views"].get(view)
+        placement = blank["views"].get(view) or (view if view in blank.get("extra_placements", []) else None)
         if not placement or not prints: continue
         if len(prints) > 1:
             warnings.append(f"{view}: {len(prints)} prints on one placement; Printful takes one file per placement, using the first")

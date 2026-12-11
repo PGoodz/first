@@ -28,11 +28,13 @@
     "sweaters": "Sweaters",
     "jackets": "Jackets",
     "tees": "Tees",
-    "accessories": "Accessories"
+    "accessories": "Accessories",
+    "bottoms": "Bottoms"
   },
   "collections": {
     "raccoon": "Raccoon drop",
-    "archive": "OG archive"
+    "archive": "OG archive",
+    "mothboy": "Moth Boy drop"
   },
   "sizes": {
     "apparel": [
@@ -60,7 +62,9 @@
         "cap": "Black",
         "beanie": "Black",
         "tote": "Black",
-        "aop": "White"
+        "aop": "White",
+        "croptee": "Black",
+        "yogashorts": "White"
       }
     },
     "white": {
@@ -76,7 +80,8 @@
         "longsleeve": "White",
         "cap": "White",
         "beanie": "White",
-        "aop": "White"
+        "aop": "White",
+        "croptee": "White"
       }
     },
     "grey": {
@@ -255,6 +260,21 @@
       "label": "All-over raccoons sleeve, red on black",
       "light": "aop-red-black-sleeve.png",
       "dark": "aop-red-black-sleeve.png"
+    },
+    "mothBoy": {
+      "label": "Moth Boy (red panel)",
+      "light": "moth-boy-on-black.png",
+      "dark": "moth-boy-on-white.png"
+    },
+    "batsSubs": {
+      "label": "Bats & Subs all-over, legs",
+      "light": "bats-subs.png",
+      "dark": "bats-subs.png"
+    },
+    "batsSubsBelt": {
+      "label": "Bats & Subs all-over, waistband",
+      "light": "bats-subs-belt.png",
+      "dark": "bats-subs-belt.png"
     }
   },
   "products": [
@@ -670,6 +690,99 @@
               "black": "dark",
               "red": "light"
             }
+          }
+        ]
+      }
+    },
+    {
+      "id": "moth-boy-crop",
+      "name": "Moth Boy Crop Tee",
+      "cat": "tees",
+      "collection": "mothboy",
+      "blank": "croptee",
+      "price": 42,
+      "colours": [
+        "black",
+        "white"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "badge": "New",
+      "stage": "Crop",
+      "placement": "Moth Boy panel 22 cm tall on the chest · raccoon at the back neck",
+      "desc": "Relaxed, dropped-shoulder crop tee in 100% combed cotton. Moth Boy stares back from a red panel, feathered antennae and all, with the Straight Goodz wordmark underneath. Black, white and red.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "mothBoy",
+            "w": 22,
+            "fit": "h",
+            "x": 0.5,
+            "y": 1.2
+          }
+        ],
+        "back": [
+          {
+            "logo": "raccoonMono",
+            "w": 6,
+            "x": 0.5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "bats-subs-shorts",
+      "name": "Bats & Subs Shorts",
+      "cat": "bottoms",
+      "collection": "mothboy",
+      "blank": "yogashorts",
+      "price": 55,
+      "colours": [
+        "black"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "badge": "All-over",
+      "stage": "Shorts",
+      "placement": "Printed edge to edge, legs and waistband",
+      "desc": "High-waisted shorts printed edge to edge: bats, kettlebells on skulls, chains, plates, pentagrams and red moons, with the Straight Goodz raccoon and a few subwoofers in the mix. Bone white and red on black. Cut and sewn to order.",
+      "paymentLink": "",
+      "prints": {
+        "front": [
+          {
+            "logo": "batsSubs",
+            "w": 119,
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "belt_front": [
+          {
+            "logo": "batsSubsBelt",
+            "w": 51,
+            "x": 0.5,
+            "y": 0
+          }
+        ],
+        "belt_back": [
+          {
+            "logo": "batsSubsBelt",
+            "w": 51,
+            "x": 0.5,
+            "y": 0
           }
         ]
       }

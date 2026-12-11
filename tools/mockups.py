@@ -15,6 +15,7 @@ garments colour by colour, and writes:
 Needs a Printful API token (Settings > Stores > API on printful.com):
     PRINTFUL_TOKEN=... python3 tools/mockups.py            # everything
     PRINTFUL_TOKEN=... python3 tools/mockups.py rac-tee    # one product (manifest is merged)
+    PRINTFUL_TOKEN=... python3 tools/mockups.py --campaign moth-boy-crop   # Printful's model photos, into assets/campaign/
 
 Template images are cached in tools/.cache so re-runs are fast and offline.
 Print placement is in centimetres: `w` is the print width (or height when fit is "h"),
@@ -61,6 +62,10 @@ BLANKS = {
     "aop":         {"pid": 1482, "name": "All-over print oversized cotton tee", "label": "All-over tee",
                     "views": {"front": "front_dtfabric", "back": "back_dtfabric", "side": "sleeve_left_dtfabric"},
                     "flat_views": ["side"], "mockup_api": True},   # cut-and-sew: Printful renders the garment photo itself
+    "croptee":     {"pid": 636,  "name": "AS Colour 4062 crop tee", "label": "Crop tee",
+                    "views": {"front": "front", "back": "back"}},
+    "yogashorts":  {"pid": 281,  "name": "All-over print yoga shorts", "label": "Shorts",
+                    "views": {"front": "default"}, "extra_placements": ["belt_front", "belt_back"], "mockup_api": True},   # cut-and-sew: the legs are one print file, the waistband another
     "cap":         {"pid": 206,  "name": "Yupoong 6245CM dad hat", "label": "Dad cap",
                     "views": {"front": "embroidery_front_large", "back": "embroidery_back"}},
     "beanie":      {"pid": 266,  "name": "Yupoong 1501KC cuffed beanie", "label": "Beanie",
@@ -319,9 +324,10 @@ def api_post(path, body):
         headers={"Authorization": "Bearer " + TOKEN, "User-Agent": "sg-mockups", "Content-Type": "application/json", "X-PF-Store-Id": STORE_ID})
     return json.load(urllib.request.urlopen(req, timeout=120))
 
-def compose_api(pid, colour):
-    """For cut-and-sew blanks (all-over print) Printful's mockup generator renders the garment from
-    the print files, which must be public. Returns {view: image} for front and back, on the studio backdrop."""
+def task_files(pid, colour):
+    """The variant id and the print files (public URLs, positioned in printfile pixels) for one product and
+    colour, as Printful's mockup generator wants them. Cut-and-sew blanks get the whole print file; everything
+    else is positioned by the catalogue's centimetre rules, the same as the Printful sync."""
     spec = PRODUCTS[pid]; blank = BLANKS[spec["blank"]]
     var = api(f"/products/{blank['pid']}")["result"]
     vid = next(v["id"] for v in var["variants"] if v["color"] == blank_colour(spec["blank"], colour))
@@ -330,29 +336,49 @@ def compose_api(pid, colour):
     vpf = next(v["placements"] for v in pfdata["variant_printfiles"] if v["variant_id"] == vid)
     files = []
     for view, prints in spec.get("prints", {}).items():
-        placement = blank["views"].get(view)
-        if not placement or not prints: continue
+        placement = blank["views"].get(view) or (view if view in blank.get("extra_placements", []) else None)
+        if not placement or not prints or placement not in vpf: continue
         pf = printfiles[vpf[placement]]
-        lg = LOGO[prints[0]["logo"]]; fname = lg.get("light" if INK[colour] == "light" else "dark")
-        pos = {"area_width": pf["width"], "area_height": pf["height"], "width": pf["width"], "height": pf["height"], "top": 0, "left": 0}
-        files.append({"placement": placement, "image_url": PRINT_FILE_BASE + "assets/logos/" + fname, "position": pos})
+        if blank.get("mockup_api"):
+            lg = LOGO[prints[0]["logo"]]; fname = lg.get("light" if INK[colour] == "light" else "dark")
+            pos = {"area_width": pf["width"], "area_height": pf["height"], "width": pf["width"], "height": pf["height"], "top": 0, "left": 0}
+            url = PRINT_FILE_BASE + "assets/logos/" + fname
+        else:
+            import printful_sync as PS
+            pr = dict(PRINT_DEFAULTS); pr.update(prints[0])
+            url, size_px, _ = PS.print_file(pr["logo"], colour, pr.get("ink"), pr["rot"])
+            pos = PS.position(pr, pf, size_px, pr["rot"])
+        files.append({"placement": placement, "image_url": url, "position": pos})
         if placement.startswith("sleeve_left"):
-            files.append({"placement": placement.replace("sleeve_left", "sleeve_right"), "image_url": PRINT_FILE_BASE + "assets/logos/" + fname, "position": pos})
-    key = hashlib.sha1(json.dumps([vid, files], sort_keys=True).encode()).hexdigest()
+            files.append({"placement": placement.replace("sleeve_left", "sleeve_right"), "image_url": url, "position": pos})
+    return vid, files
+
+def mockup_task(blank, vid, files, option_groups=None):
+    """Run one mockup-generator task (cached by its inputs) and return Printful's result."""
+    key = hashlib.sha1(json.dumps([vid, files, option_groups], sort_keys=True).encode()).hexdigest()
     cache = os.path.join(CACHE, f"mg_{key}.json")
     if os.path.exists(cache):
-        res = json.load(open(cache))
-    else:
-        task = api_post(f"/mockup-generator/create-task/{blank['pid']}", {"variant_ids": [vid], "format": "jpg", "files": files})["result"]
-        import time
-        for _ in range(40):
-            time.sleep(6)
-            res = json.load(urllib.request.urlopen(urllib.request.Request(API + f"/mockup-generator/task?task_key={task['task_key']}",
-                headers={"Authorization": "Bearer " + TOKEN, "User-Agent": "sg-mockups", "X-PF-Store-Id": STORE_ID}), timeout=120))["result"]
-            if res["status"] == "completed": break
-            if res["status"] == "failed": raise RuntimeError(f"mockup task failed: {res.get('error')}")
-        json.dump(res, open(cache, "w"))
-        time.sleep(31)   # Printful allows two mockup tasks a minute
+        return json.load(open(cache))
+    body = {"variant_ids": [vid], "format": "jpg", "files": files}
+    if option_groups: body["option_groups"] = list(option_groups)
+    task = api_post(f"/mockup-generator/create-task/{blank['pid']}", body)["result"]
+    import time
+    for _ in range(40):
+        time.sleep(6)
+        res = json.load(urllib.request.urlopen(urllib.request.Request(API + f"/mockup-generator/task?task_key={task['task_key']}",
+            headers={"Authorization": "Bearer " + TOKEN, "User-Agent": "sg-mockups", "X-PF-Store-Id": STORE_ID}), timeout=120))["result"]
+        if res["status"] == "completed": break
+        if res["status"] == "failed": raise RuntimeError(f"mockup task failed: {res.get('error')}")
+    json.dump(res, open(cache, "w"))
+    time.sleep(31)   # Printful allows two mockup tasks a minute
+    return res
+
+def compose_api(pid, colour):
+    """For cut-and-sew blanks (all-over print) Printful's mockup generator renders the garment from
+    the print files, which must be public. Returns {view: image} for front and back, on the studio backdrop."""
+    spec = PRODUCTS[pid]; blank = BLANKS[spec["blank"]]
+    vid, files = task_files(pid, colour)
+    res = mockup_task(blank, vid, files)
     out = {}
     for m in res["mockups"]:
         out.setdefault("front", m["mockup_url"])
@@ -366,6 +392,29 @@ def compose_api(pid, colour):
             ImageDraw.floodfill(im, xy, BG, thresh=14)
         imgs[view] = im
     return imgs
+
+def campaign(only, groups=("Women's", "Women's Lifestyle", "Women's Lifestyle 2", "Women's Lifestyle 3", "Women's 2", "Women's 3")):
+    """Model photos from Printful's mockup generator, for the lookbook and social: Printful's own models and
+    styles, so what they offer is what you get. Writes assets/campaign/<product>-<colour>-<style>.jpg.
+    The print files must be public (PRINT_FILE_BASE), like the all-over tees."""
+    cdir = os.path.join(ROOT, "assets", "campaign"); os.makedirs(cdir, exist_ok=True)
+    for pid in only:
+        spec = PRODUCTS[pid]; blank = BLANKS[spec["blank"]]
+        pfdata = api(f"/mockup-generator/printfiles/{blank['pid']}")["result"]
+        want = [g for g in groups if g in pfdata.get("option_groups", [])]
+        if not want:
+            print(f"  - {pid}: no model styles on this blank ({', '.join(pfdata.get('option_groups', []))})"); continue
+        for colour in spec["colours"]:
+            vid, files = task_files(pid, colour)
+            res = mockup_task(blank, vid, files, want)
+            n = 0
+            for m in res["mockups"]:
+                shots = [(m.get("placement", "front"), m["mockup_url"])] + [(str(e.get("option", "")) + "-" + str(e.get("option_group", "")), e["url"]) for e in m.get("extra", [])]
+                for label, url in shots:
+                    slug = "".join(c if c.isalnum() else "-" for c in label.lower()).strip("-") or "shot"
+                    path = os.path.join(cdir, f"{pid}-{colour}-{slug}.jpg")
+                    fetch_image(url).convert("RGB").save(path, "JPEG", quality=88, optimize=True); n += 1
+            print(f"  {pid} {colour}: {n} model photos")
 
 def compose_sticker(pid, colour):
     spec = PRODUCTS[pid]
@@ -490,4 +539,5 @@ def main(only=None):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if "--blanks" in sys.argv: export_blanks()
+    elif "--campaign" in sys.argv: campaign(args or list(PRODUCTS))
     else: main(args or None)

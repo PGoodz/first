@@ -9170,6 +9170,1660 @@
     }
    ]
   },
+  "bats-subs-trunks--black--XS": {
+   "variant_id": 14637,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--black--S": {
+   "variant_id": 14638,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--black--M": {
+   "variant_id": 14639,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--black--L": {
+   "variant_id": 14640,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--black--XL": {
+   "variant_id": 14641,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--black--XXL": {
+   "variant_id": 14642,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--black--3XL": {
+   "variant_id": 14643,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--blackout--XS": {
+   "variant_id": 14637,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket-blackout.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--blackout--S": {
+   "variant_id": 14638,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket-blackout.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--blackout--M": {
+   "variant_id": 14639,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket-blackout.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--blackout--L": {
+   "variant_id": 14640,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket-blackout.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--blackout--XL": {
+   "variant_id": 14641,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket-blackout.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--blackout--XXL": {
+   "variant_id": 14642,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket-blackout.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "bats-subs-trunks--blackout--3XL": {
+   "variant_id": 14643,
+   "retail_price": "85.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-trunks-blackout.png",
+     "position": {
+      "area_width": 7650,
+      "area_height": 4050,
+      "width": 7650,
+      "height": 4050,
+      "top": 0,
+      "left": 0,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "pocket",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/bats-subs-pocket-blackout.png",
+     "position": {
+      "area_width": 600,
+      "area_height": 1725,
+      "width": 591,
+      "height": 1698,
+      "top": 0,
+      "left": 5,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--black--XS": {
+   "variant_id": 16094,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--black--S": {
+   "variant_id": 16095,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--black--M": {
+   "variant_id": 16096,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--black--L": {
+   "variant_id": 16097,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--black--XL": {
+   "variant_id": 16098,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--black--XXL": {
+   "variant_id": 52335,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--blackout--XS": {
+   "variant_id": 16094,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--blackout--S": {
+   "variant_id": 16095,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--blackout--M": {
+   "variant_id": 16096,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--blackout--L": {
+   "variant_id": 16097,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--blackout--XL": {
+   "variant_id": 16098,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--blackout--XXL": {
+   "variant_id": 52335,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back_dtf",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--white--XS": {
+   "variant_id": 16119,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--white--S": {
+   "variant_id": 16120,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--white--M": {
+   "variant_id": 16121,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--white--L": {
+   "variant_id": 16122,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-crop--white--XL": {
+   "variant_id": 16123,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 977,
+      "height": 1299,
+      "top": 71,
+      "left": 261,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 1500,
+      "area_height": 1500,
+      "width": 354,
+      "height": 237,
+      "top": 59,
+      "left": 573,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--black--S": {
+   "variant_id": 51647,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--black--M": {
+   "variant_id": 51646,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--black--L": {
+   "variant_id": 51645,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--black--XL": {
+   "variant_id": 51648,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--black--XXL": {
+   "variant_id": 51641,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--blackout--S": {
+   "variant_id": 51647,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--blackout--M": {
+   "variant_id": 51646,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--blackout--L": {
+   "variant_id": 51645,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--blackout--XL": {
+   "variant_id": 51648,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--blackout--XXL": {
+   "variant_id": 51641,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-black-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-blackout.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--white--S": {
+   "variant_id": 51809,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--white--M": {
+   "variant_id": 51810,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--white--L": {
+   "variant_id": 51811,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--white--XL": {
+   "variant_id": 51812,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
+  "lamp-tee--white--XXL": {
+   "variant_id": 51813,
+   "retail_price": "42.00",
+   "files": [
+    {
+     "type": "front",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/i-love-lamp-on-white.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 3377,
+      "height": 4488,
+      "top": 472,
+      "left": 712,
+      "limit_to_print_area": true
+     }
+    },
+    {
+     "type": "back",
+     "url": "https://raw.githubusercontent.com/PGoodz/first/main/assets/print/raccoon-black.png",
+     "position": {
+      "area_width": 4800,
+      "area_height": 5400,
+      "width": 827,
+      "height": 552,
+      "top": 118,
+      "left": 1987,
+      "limit_to_print_area": true
+     }
+    }
+   ]
+  },
   "rac-tee--black--S": {
    "variant_id": 51647,
    "retail_price": "40.00",

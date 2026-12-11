@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Straight Goodz — Raccoon Drop</title>
 <meta name="claude:search" content="Straight Goodz official merch store. A dark, edgy, motion-heavy online shop for a Toronto bass music and entertainment brand: tees, hoodies, caps, totes and stickers printed with the red raccoon logo and the stacked STRAIGHT GOODZ wordmark, plus OG archive designs with the original equalizer logo. Real product photography of every piece, front and back, scroll-driven animation, a cart and payment-link checkout. Also called the Straight Goodz shop, SG merch, or the raccoon drop.">
-<meta name="description" content="Straight Goodz official merch. The raccoon drop: tees, hoodies, caps, totes and stickers. Plus OG archive designs.">
+<meta name="description" content="Straight Goodz official merch from Toronto's bass scene. The raccoon drop and the Moth Boy drop: tees, crop tees, shorts, hoodies, caps and stickers for women and men. Plus OG archive designs.">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" type="image/png" href="assets/logos/raccoon-red.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,6 +41,8 @@
     <a href="#stage">Drop</a>
     <a href="#lookbook-sec">Lookbook</a>
     <a href="#shop">Shop</a>
+    <a href="#shop" data-fit-link="women">Women</a>
+    <a href="#shop" data-fit-link="men">Men</a>
     <a href="#lineage">Lineage</a>
     <a href="#og">OG</a>
     <a href="https://www.instagram.com/straightgoodz/" target="_blank" rel="noopener" data-ig>Instagram</a>
@@ -95,7 +97,7 @@
     <div class="stage-grid">
       <div class="stage-model rv" style="--i:1">
         <div class="stage-photo">
-          <div class="stage-main"><img id="stageImg" alt="" decoding="async"></div>
+          <div class="stage-main sl" id="stageMain"><div class="sl-track" tabindex="0" aria-label="Photos"></div><button type="button" class="sl-arrow sl-prev" data-sl-step="-1" aria-label="Previous photo"></button><button type="button" class="sl-arrow sl-next" data-sl-step="1" aria-label="Next photo"></button></div>
           <div class="stage-views" id="stageViews" role="tablist" aria-label="View"></div>
         </div>
         <div class="stage-ctl">
@@ -106,7 +108,7 @@
       <div class="stage-head rv">
         <p class="eyebrow">01 · The drop <span class="eyebrow-tag">#TeamNoSleep</span></p>
         <h2>See it before<br>you wear it</h2>
-        <p class="stage-hint">Front, back and sleeve, shot on the actual blanks we print on. Pick a colour. Every print sits exactly where it lands on the real thing.</p>
+        <p class="stage-hint">Front, back and sleeve, shot on the actual blanks we print on, then on real people. Swipe from the print to the fit. Every print sits exactly where it lands on the real thing.</p>
       </div>
       <aside class="stage-side rv" style="--i:2">
         <p class="eyebrow" id="stageCollection">Raccoon drop</p>
@@ -143,15 +145,20 @@
         <p class="eyebrow">03 · Everything</p>
         <h2>The goods</h2>
       </div>
-      <div class="filters" role="tablist" aria-label="Categories">
-        <button class="chip is-active" role="tab" aria-selected="true" data-filter="all">All</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="hoodies">Hoodies</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="sweaters">Sweaters</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="jackets">Jackets</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="tees">Tees</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="accessories">Accessories</button>
-        <button class="chip" role="tab" aria-selected="false" data-filter="og">OG</button>
+      <div class="shop-tools">
+        <div class="fit-seg" id="fitSeg" role="tablist" aria-label="Fit">
+          <button type="button" role="tab" data-fit="all" class="is-on" aria-selected="true">Everyone</button>
+          <button type="button" role="tab" data-fit="women" aria-selected="false">Women</button>
+          <button type="button" role="tab" data-fit="men" aria-selected="false">Men</button>
+        </div>
+        <button class="chip chip--filter" id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPanel"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M2 5h16M5 10h10M8 15h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Filters<span class="fcount" id="filterCount"></span></button>
+        <label class="sort"><span class="sr-only">Sort</span><select id="sortSel"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
       </div>
+    </div>
+    <div class="shop-filters">
+      <div class="filters" id="catChips" role="tablist" aria-label="Categories"></div>
+      <div class="filter-panel" id="filterPanel" hidden></div>
+      <p class="result-line"><span id="resultCount"></span><button type="button" class="link" id="clearFilters" hidden>Clear all</button></p>
     </div>
     <div class="grid" id="grid" aria-live="polite"></div>
   </section>
@@ -252,9 +259,14 @@
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
     <button class="modal-x" data-close aria-label="Close">×</button>
-    <div class="pm-media" id="pmMedia">
-      <div class="pm-face"><img id="pmFront" alt="" decoding="async"><span class="face-tag">Front</span></div>
-      <div class="pm-face pm-face--back"><img id="pmBack" alt="" decoding="async"><span class="face-tag" id="pmSecondTag">Back</span><div class="pm-view-toggle" id="pmViewToggle"></div></div>
+    <div class="pm-media sl" id="pmMedia">
+      <div class="sl-track" tabindex="0" aria-label="Photos">
+        <div class="sl-slide pm-pair" id="pmPair">
+          <div class="pm-face"><img id="pmFront" alt="" decoding="async"><span class="face-tag">Front</span></div>
+          <div class="pm-face pm-face--back"><img id="pmBack" alt="" decoding="async"><span class="face-tag" id="pmSecondTag">Back</span><div class="pm-view-toggle" id="pmViewToggle"></div></div>
+        </div>
+      </div>
+      <button type="button" class="sl-arrow sl-prev" data-sl-step="-1" aria-label="Previous photo"></button><button type="button" class="sl-arrow sl-next" data-sl-step="1" aria-label="Next photo"></button><div class="sl-dots"></div>
     </div>
     <div class="pm-body">
       <p class="eyebrow" id="pmCollection"></p>
@@ -264,19 +276,7 @@
       <p class="placement" id="pmPlacement"></p>
       <div class="opt" id="pmColours"></div>
       <div class="opt" id="pmSizes"></div>
-      <div class="size-guide" id="sizeGuide" hidden>
-        <table>
-          <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Sleeve</th></tr></thead>
-          <tbody>
-            <tr><td>S</td><td>20 in</td><td>27 in</td><td>23 in</td></tr>
-            <tr><td>M</td><td>22 in</td><td>28 in</td><td>24 in</td></tr>
-            <tr><td>L</td><td>24 in</td><td>29 in</td><td>25 in</td></tr>
-            <tr><td>XL</td><td>26 in</td><td>30 in</td><td>26 in</td></tr>
-            <tr><td>XXL</td><td>28 in</td><td>31 in</td><td>27 in</td></tr>
-          </tbody>
-        </table>
-        <p class="muted">Boxy, drop-shoulder fit. Measured flat, pit to pit. Size down for a closer fit.</p>
-      </div>
+      <div class="size-guide" id="sizeGuide" hidden></div>
       <button class="btn btn-primary btn-wide" id="pmAdd" type="button">Add to cart</button>
       <ul class="pm-perks" id="pmNotes"><li>Free shipping in Canada over $120</li><li>Printed to order in Toronto, ships in 5 to 7 days</li><li>Exchanges within 30 days</li></ul>
     </div>

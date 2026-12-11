@@ -74,6 +74,7 @@ const MOCKUPS = {
   "colours": {
    "black": {
     "front": "assets/mockups/tns-hoodie/black-front",
+    "frontCut": "assets/mockups/tns-hoodie/black-front-cut.png",
     "back": "assets/mockups/tns-hoodie/black-back",
     "side": "assets/mockups/tns-hoodie/black-side"
    },
@@ -195,12 +196,12 @@ const MOCKUPS = {
   "colours": {
    "black": {
     "front": "assets/mockups/windbreaker/black-front",
-    "back": "assets/mockups/windbreaker/black-back"
+    "back": "assets/mockups/windbreaker/black-back",
+    "backCut": "assets/mockups/windbreaker/black-back-cut.png"
    },
    "grey": {
     "front": "assets/mockups/windbreaker/grey-front",
-    "back": "assets/mockups/windbreaker/grey-back",
-    "backCut": "assets/mockups/windbreaker/grey-back-cut.png"
+    "back": "assets/mockups/windbreaker/grey-back"
    },
    "navy": {
     "front": "assets/mockups/windbreaker/navy-front",
@@ -219,12 +220,12 @@ const MOCKUPS = {
    "black": {
     "front": "assets/mockups/varsity-jacket/black-front",
     "back": "assets/mockups/varsity-jacket/black-back",
+    "backCut": "assets/mockups/varsity-jacket/black-back-cut.png",
     "side": "assets/mockups/varsity-jacket/black-side"
    },
    "red": {
     "front": "assets/mockups/varsity-jacket/red-front",
     "back": "assets/mockups/varsity-jacket/red-back",
-    "backCut": "assets/mockups/varsity-jacket/red-back-cut.png",
     "side": "assets/mockups/varsity-jacket/red-side"
    }
   }
@@ -280,6 +281,7 @@ const MOCKUPS = {
   "colours": {
    "black": {
     "front": "assets/mockups/lfdg-tee/black-front",
+    "frontCut": "assets/mockups/lfdg-tee/black-front-cut.png",
     "back": "assets/mockups/lfdg-tee/black-back"
    },
    "white": {
@@ -572,6 +574,7 @@ const MOCKUPS = {
   "colours": {
    "black": {
     "front": "assets/mockups/moth-boy-crop/black-front",
+    "frontCut": "assets/mockups/moth-boy-crop/black-front-cut.png",
     "back": "assets/mockups/moth-boy-crop/black-back"
    },
    "white": {

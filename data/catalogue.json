@@ -282,6 +282,7 @@
       "id": "bigback-hoodie",
       "name": "Big Back Hoodie",
       "cat": "hoodies",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "hoodie",
       "price": 95,
@@ -313,12 +314,19 @@
             "y": 7
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/bigback-subs-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "lockup-hoodie",
       "name": "Lockup Hoodie",
       "cat": "hoodies",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "hoodie",
       "price": 90,
@@ -356,6 +364,7 @@
       "id": "lfdg-hoodie",
       "name": "Live Fast Die Goodz Hoodie",
       "cat": "hoodies",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "hoodie",
       "price": 95,
@@ -393,6 +402,7 @@
       "id": "tns-hoodie",
       "name": "Team No Sleep Hoodie",
       "cat": "hoodies",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "hoodie",
       "price": 95,
@@ -434,12 +444,19 @@
             "fit": "h"
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/tns-sunrise-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "box-hoodie",
       "name": "Box Logo Hoodie",
       "cat": "hoodies",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "hoodie",
       "price": 90,
@@ -478,6 +495,7 @@
       "id": "zip-hoodie",
       "name": "Full Zip Hoodie",
       "cat": "hoodies",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "zip",
       "price": 110,
@@ -525,6 +543,7 @@
       "id": "stacked-crew",
       "name": "Stacked Crewneck",
       "cat": "sweaters",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "crew",
       "price": 75,
@@ -573,6 +592,7 @@
       "id": "tonal-crew",
       "name": "Tonal Crewneck",
       "cat": "sweaters",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "crew",
       "price": 80,
@@ -611,6 +631,7 @@
       "id": "windbreaker",
       "name": "Zip Windbreaker",
       "cat": "jackets",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "windbreaker",
       "price": 140,
@@ -642,12 +663,19 @@
             "y": 6
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/windbreaker-rain-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "varsity-jacket",
       "name": "Varsity Jacket",
       "cat": "jackets",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "varsity",
       "price": 220,
@@ -692,12 +720,19 @@
             }
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/varsity-backstage-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "moth-boy-crop",
       "name": "Moth Boy Crop Tee",
       "cat": "tees",
+      "fit": "women",
       "collection": "mothboy",
       "blank": "croptee",
       "price": 42,
@@ -736,12 +771,23 @@
             "y": 1
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/moth-boy-fit-1",
+          "colour": "black"
+        },
+        {
+          "src": "assets/models/moth-boy-fit-2",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "bats-subs-shorts",
       "name": "Bats & Subs Shorts",
       "cat": "bottoms",
+      "fit": "women",
       "collection": "mothboy",
       "blank": "yogashorts",
       "price": 55,
@@ -785,12 +831,23 @@
             "y": 0
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/moth-boy-fit-1",
+          "colour": "black"
+        },
+        {
+          "src": "assets/models/moth-boy-fit-2",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "rac-tee",
       "name": "Raccoon Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "tee",
       "price": 40,
@@ -822,12 +879,19 @@
             "y": 1
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/rac-barrier-1",
+          "colour": "white"
+        }
+      ]
     },
     {
       "id": "rac-big-tee",
       "name": "Big Raccoon Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "tee",
       "price": 44,
@@ -873,6 +937,7 @@
       "id": "aop-tee-red-black",
       "name": "All-Over Raccoon Tee · Black/Red",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "aop",
       "price": 68,
@@ -917,12 +982,19 @@
             "y": 0
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/aop-floor-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "aop-tee-white-black",
       "name": "All-Over Raccoon Tee · Black",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "aop",
       "price": 68,
@@ -973,6 +1045,7 @@
       "id": "aop-tee-red-white",
       "name": "All-Over Raccoon Tee · White",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "aop",
       "price": 68,
@@ -1023,6 +1096,7 @@
       "id": "lfdg-tee",
       "name": "Live Fast Die Goodz Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "tee",
       "price": 42,
@@ -1054,12 +1128,19 @@
             "y": 1
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/lfdg-booth-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "tns-tee",
       "name": "Team No Sleep Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "tee",
       "price": 42,
@@ -1097,6 +1178,7 @@
       "id": "lockup-tee",
       "name": "Lockup Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "tee",
       "price": 42,
@@ -1134,6 +1216,7 @@
       "id": "bigback-tee",
       "name": "Big Back Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "tee",
       "price": 44,
@@ -1171,6 +1254,7 @@
       "id": "stacked-tee",
       "name": "Stacked Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "tee",
       "price": 38,
@@ -1208,6 +1292,7 @@
       "id": "longsleeve",
       "name": "Longsleeve",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "longsleeve",
       "price": 55,
@@ -1254,6 +1339,7 @@
       "id": "og-eq-tee",
       "name": "OG Entertainment Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "archive",
       "blank": "tee",
       "price": 38,
@@ -1283,12 +1369,19 @@
             "y": 1
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/og-crates-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "og-eq-hoodie",
       "name": "OG Entertainment Hoodie",
       "cat": "hoodies",
+      "fit": "unisex",
       "collection": "archive",
       "blank": "hoodie",
       "price": 90,
@@ -1324,6 +1417,7 @@
       "id": "og-17-tee",
       "name": "'17 Stacked Tee",
       "cat": "tees",
+      "fit": "unisex",
       "collection": "archive",
       "blank": "tee",
       "price": 38,
@@ -1354,6 +1448,7 @@
       "id": "dad-cap",
       "name": "Raccoon Dad Cap",
       "cat": "accessories",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "cap",
       "price": 35,
@@ -1385,6 +1480,7 @@
       "id": "beanie",
       "name": "Cuffed Beanie",
       "cat": "accessories",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "beanie",
       "price": 30,
@@ -1415,6 +1511,7 @@
       "id": "tote",
       "name": "Lockup Tote",
       "cat": "accessories",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "tote",
       "price": 25,
@@ -1444,6 +1541,7 @@
       "id": "sticker-pack",
       "name": "Raccoon Sticker 3-pack",
       "cat": "accessories",
+      "fit": "unisex",
       "collection": "raccoon",
       "blank": "sticker",
       "price": 8,
@@ -1472,6 +1570,7 @@
       "id": "og-17-sticker",
       "name": "'17 Stacked Sticker",
       "cat": "accessories",
+      "fit": "unisex",
       "collection": "archive",
       "blank": "sticker",
       "price": 5,
@@ -1499,25 +1598,55 @@
   ],
   "lookbook": [
     {
+      "id": "moth-boy-crop",
+      "colour": "black",
+      "face": "front",
+      "bg": "#d9321f",
+      "title": "Bass face",
+      "photo": "assets/models/moth-boy-fit-1",
+      "also": [
+        "bats-subs-shorts"
+      ]
+    },
+    {
       "id": "bigback-hoodie",
       "colour": "black",
       "face": "back",
-      "bg": "#d9321f",
-      "title": "Big back energy"
+      "bg": "#efe9dc",
+      "title": "Big back energy",
+      "photo": "assets/models/bigback-subs-1"
     },
     {
       "id": "varsity-jacket",
-      "colour": "red",
+      "colour": "black",
       "face": "back",
-      "bg": "#efe9dc",
-      "title": "Numbered run of 50"
+      "bg": "#0f0f11",
+      "title": "Numbered run of 50",
+      "photo": "assets/models/varsity-backstage-1"
     },
     {
       "id": "windbreaker",
-      "colour": "grey",
+      "colour": "black",
       "face": "back",
+      "bg": "#efe9dc",
+      "title": "Built for the walk home",
+      "photo": "assets/models/windbreaker-rain-1"
+    },
+    {
+      "id": "tns-hoodie",
+      "colour": "black",
+      "face": "front",
+      "bg": "#d9321f",
+      "title": "Sun's up. Still here.",
+      "photo": "assets/models/tns-sunrise-1"
+    },
+    {
+      "id": "lfdg-tee",
+      "colour": "black",
+      "face": "front",
       "bg": "#0f0f11",
-      "title": "Built for the walk home"
+      "title": "Behind the decks",
+      "photo": "assets/models/lfdg-booth-1"
     }
   ]
 }

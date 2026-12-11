@@ -202,6 +202,7 @@ function renderEditor() {
           <label>Category <select data-f="cat">${opt(cat.categories, p.cat)}</select></label>
           <label>Collection <select data-f="collection">${opt(cat.collections, p.collection)}</select></label>
         </div>
+        <label>Fit (who it is cut for; unisex shows under Women and Men) <select data-f="fit">${opt({ unisex: "Unisex", women: "Women's", men: "Men's" }, p.fit || "unisex")}</select></label>
         <div class="grid3">
           <label>Sizes <select data-f="sizes"><option value="apparel" ${sizesVal === "apparel" ? "selected" : ""}>${esc(cat.sizes.apparel.join(" "))}</option><option value="none" ${sizesVal === "none" ? "selected" : ""}>One size</option><option value="custom" ${sizesVal === "custom" ? "selected" : ""}>Custom…</option></select></label>
           <label>Badge <input data-f="badge" value="${esc(p.badge || "")}" list="badges" placeholder="none"><datalist id="badges"><option value="New"><option value="Limited"><option value="OG"></datalist></label>
@@ -213,6 +214,10 @@ function renderEditor() {
         <label>Description <textarea data-f="desc">${esc(p.desc || "")}</textarea></label>
         <label>Payment link (Square / Stripe, optional) <input data-f="paymentLink" value="${esc(p.paymentLink || "")}" placeholder="https://"></label>
         <label class="inline"><input type="checkbox" data-f="hidden" ${p.hidden ? "checked" : ""}> Hidden from the shop (kept, not shown)</label>
+        <div class="models-ed"><span class="lbl">Model photos (swipe after the product photos; make new ones with tools/model_shots.py)</span>
+          ${(p.models || []).map((m, i) => `<div class="model-row" data-mi="${i}"><img src="../${esc(m.src)}-s.jpg" alt=""><label>Photo <input data-m="src" value="${esc(m.src)}"></label><label>Colour <select data-m="colour"><option value="">Every colour</option>${p.colours.map(c => `<option value="${c}" ${c === m.colour ? "selected" : ""}>${esc(cat.colours[c].label)}</option>`).join("")}</select></label><button class="btn btn-sm" data-mup title="Move up">↑</button><button class="btn btn-sm btn-danger" data-mdel>Remove</button></div>`).join("") || `<p class="hint">None yet.</p>`}
+          <button class="btn btn-sm" id="addModel" type="button">Add a model photo</button>
+        </div>
       </div>
       <div class="pe" id="printEditor"></div>
     </div>`;
@@ -224,6 +229,13 @@ function renderEditor() {
     if (!p.colours.includes(pe.colour)) pe.colour = null;
     markDirty(); renderProducts(); $$("#colourChips .chip").forEach(c => c.classList.toggle("is-on", $("input", c).checked)); renderPrintEditor();
   }));
+  $$("#pfields .model-row").forEach(row => {
+    const i = +row.dataset.mi, m = p.models[i];
+    $$("[data-m]", row).forEach(f => f.addEventListener("change", () => { const v = f.value.trim().replace(/-(m|s)\.jpg$/, ""); if (f.dataset.m === "colour" && !v) delete m.colour; else m[f.dataset.m] = v; markDirty(); renderEditor(); }));
+    $("[data-mup]", row).addEventListener("click", () => { if (i > 0) { [p.models[i - 1], p.models[i]] = [p.models[i], p.models[i - 1]]; markDirty(); renderEditor(); } });
+    $("[data-mdel]", row).addEventListener("click", () => { p.models.splice(i, 1); if (!p.models.length) delete p.models; markDirty(); renderEditor(); });
+  });
+  $("#addModel").addEventListener("click", () => { (p.models = p.models || []).push({ src: "assets/models/", colour: p.colours[0] }); markDirty(); renderEditor(); });
   $("#dupProduct").addEventListener("click", () => { const c = JSON.parse(JSON.stringify(p)); c.id = p.id + "-copy"; c.name = p.name + " copy"; cat.products.splice(sel + 1, 0, c); sel++; markDirty(); renderProducts(); renderEditor(); });
   $("#delProduct").addEventListener("click", () => { if (!confirm(`Delete "${p.name}"? Its photos are removed on the next publish.`)) return; cat.products.splice(sel, 1); sel = -1; markDirty(); renderProducts(); renderEditor(); });
   renderPrintEditor();
@@ -493,7 +505,7 @@ function renderLookbook() {
     const p = cat.products.find(q => q.id === t.id) || cat.products[0]; const views = p ? productViews(p) : ["front"];
     const geo = p && geometry(p, t.colour, t.face);
     return `<div class="look" data-i="${i}">
-      <div class="prev" style="background:${esc(t.bg)}">${geo ? `<img src="../${esc(geo.src)}" alt="">` : ""}</div>
+      <div class="prev" style="background:${esc(t.bg)}">${t.photo ? `<img src="../${esc(t.photo)}-s.jpg" alt="" style="object-fit:cover;width:100%;height:100%">` : geo ? `<img src="../${esc(geo.src)}" alt="">` : ""}</div>
       <label>Product <select data-l="id">${cat.products.map(q => `<option value="${q.id}" ${q.id === t.id ? "selected" : ""}>${esc(q.name)}</option>`).join("")}</select></label>
       <div class="grid3">
         <label>Colour <select data-l="colour">${(p ? p.colours : []).map(c => `<option value="${c}" ${c === t.colour ? "selected" : ""}>${esc(cat.colours[c].label)}</option>`).join("")}</select></label>
@@ -501,14 +513,22 @@ function renderLookbook() {
         <label>Tile colour <input type="color" data-l="bg" value="${esc(t.bg)}"></label>
       </div>
       <label>Title <input data-l="title" value="${esc(t.title)}"></label>
+      <div class="grid2">
+        <label>Model photo <select data-l="photo"><option value="">None: show the piece</option>${(p && p.models || []).map(m => `<option value="${esc(m.src)}" ${m.src === t.photo ? "selected" : ""}>${esc(m.src.split("/").pop())}</option>`).join("")}</select></label>
+        <label>Also shop <select data-l="also"><option value="">Nothing else</option>${cat.products.filter(q => q.id !== t.id).map(q => `<option value="${q.id}" ${(t.also || [])[0] === q.id ? "selected" : ""}>${esc(q.name)}</option>`).join("")}</select></label>
+      </div>
       <div class="row" style="margin:0"><button class="btn btn-sm" data-up>↑</button><button class="btn btn-sm" data-down>↓</button><button class="btn btn-sm btn-danger" data-del>Remove</button></div>
     </div>`;
   }).join("");
   $$(".look", box).forEach(el => {
     const i = +el.dataset.i; const t = cat.lookbook[i];
     $$("[data-l]", el).forEach(f => f.addEventListener("change", () => {
+      if (f.dataset.l === "photo" || f.dataset.l === "also") {
+        if (!f.value) delete t[f.dataset.l]; else t[f.dataset.l] = f.dataset.l === "also" ? [f.value] : f.value;
+        markDirty(); renderLookbook(); return;
+      }
       t[f.dataset.l] = f.value;
-      if (f.dataset.l === "id") { const p = cat.products.find(q => q.id === t.id); t.colour = p.colours[0]; t.face = "back"; if (!productViews(p).includes("back")) t.face = "front"; }
+      if (f.dataset.l === "id") { const p = cat.products.find(q => q.id === t.id); t.colour = p.colours[0]; t.face = "back"; if (!productViews(p).includes("back")) t.face = "front"; delete t.photo; }
       markDirty(); renderLookbook();
     }));
     $("[data-up]", el).addEventListener("click", () => { if (i > 0) { [cat.lookbook[i - 1], cat.lookbook[i]] = [cat.lookbook[i], cat.lookbook[i - 1]]; markDirty(); renderLookbook(); } });
@@ -586,6 +606,7 @@ function problems() {
     p.colours.forEach(c => { if (!cat.colours[c]) out.push(`"${p.name}": unknown colour "${c}".`); else if (!avail.includes(c)) out.push(`"${p.name}": ${cat.colours[c].label} is not available on the ${blanks[p.blank] ? blanks[p.blank].label : p.blank} (see Colours).`); });
     if (!p.colours.length) out.push(`"${p.name}" has no colours and will not show.`);
     Object.entries(p.prints).forEach(([v, list]) => (list || []).forEach(q => { if (!cat.logos[q.logo]) out.push(`"${p.name}" ${v}: unknown logo "${q.logo}".`); }));
+    (p.models || []).forEach(m => { if (!/^assets\/models\/[\w-]+$/.test(m.src)) out.push(`"${p.name}": model photo "${m.src}" should look like assets/models/<name> (no -m.jpg).`); if (m.colour && !p.colours.includes(m.colour)) out.push(`"${p.name}": a model photo is set to ${m.colour}, which the product does not come in.`); });
   });
   Object.entries(cat.logos).forEach(([k, l]) => { if (!l.light || !l.dark) out.push(`Logo "${l.label || k}" is missing a file.`); });
   cat.lookbook.forEach(t => { if (!cat.products.find(p => p.id === t.id)) out.push(`Lookbook tile "${t.title}" points at a missing product.`); });

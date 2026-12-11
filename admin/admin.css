@@ -167,3 +167,9 @@ textarea{min-height:80px;resize:vertical}
   .pe-body{grid-template-columns:1fr}
   .tabs{overflow:auto}
 }
+
+/* model photos on a product */
+.models-ed{display:grid;gap:8px;border-top:1px solid var(--line, #2a2a2e);padding-top:12px}
+.models-ed .lbl{font-size:12px;letter-spacing:.06em;opacity:.75}
+.model-row{display:grid;grid-template-columns:56px 1fr 150px auto auto;gap:8px;align-items:end}
+.model-row img{width:56px;height:84px;object-fit:cover;background:#111}

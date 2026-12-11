@@ -1,8 +1,11 @@
-/* Straight Goodz storefront — stage, lookbook, catalogue, cart, checkout.
+/* Straight Goodz storefront — stage, lookbook, catalogue, filters, cart, checkout.
    All content comes from data/catalogue.json (edit it on admin/ or by hand). Product photos are generated
-   from the same file by tools/mockups.py into assets/mockups and listed in js/mockups.js (MOCKUPS). */
+   from the same file by tools/mockups.py into assets/mockups and listed in js/mockups.js (MOCKUPS); model
+   photos come from tools/model_shots.py (assets/models, listed per product under "models"); sizes and
+   measurements from tools/size_data.py (data/sizes.json). */
 
-let CONFIG = {}, COLOURS = {}, CATS = {}, COLLECTIONS = {}, PRODUCTS = [], LOOKBOOK = [], COPY = {};
+let CONFIG = {}, COLOURS = {}, CATS = {}, COLLECTIONS = {}, PRODUCTS = [], LOOKBOOK = [], COPY = {}, SIZES = null;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Normalise the catalogue into the shapes the page uses. */
 function loadCatalogue(cat) {
@@ -14,6 +17,8 @@ function loadCatalogue(cat) {
   const sizes = cat.sizes || {};
   PRODUCTS = (cat.products || []).filter(p => p.id && p.name && !p.hidden).map(p => ({
     ...p,
+    fit: p.fit || "unisex",
+    models: Array.isArray(p.models) ? p.models.filter(m => m && m.src) : [],
     colours: (p.colours || []).filter(c => COLOURS[c] && MOCKUPS[p.id] && MOCKUPS[p.id].colours[c]),
     sizes: Array.isArray(p.sizes) ? p.sizes : (p.sizes && p.sizes !== "none" ? sizes[p.sizes] || null : null),
   })).filter(p => p.colours.length && CATS[p.cat] && COLLECTIONS[p.collection]);
@@ -38,46 +43,191 @@ function cutout(id, colour, view) { const c = MOCKUPS[id] && MOCKUPS[id].colours
 const views = id => (MOCKUPS[id] ? MOCKUPS[id].views : ["front"]);
 const hasBack = p => views(p.id).includes("back");
 const photoAlt = (p, colour, view) => `${p.name} in ${COLOURS[colour].label}, ${VIEW_LABEL[view].toLowerCase()}`;
+/* Model photos for a product in a colour (a photo with no colour shows for every colour). */
+const models = (p, colour) => p.models.filter(m => !m.colour || m.colour === colour);
+const modelAlt = (p, colour) => `${p.name} in ${COLOURS[colour].label}, worn`;
+const FIT_LABEL = { women: "Women's", men: "Men's", unisex: "Unisex" };
+
+/* ---------- swipe galleries ----------
+   One horizontal scroll-snap track per gallery: swipe, trackpad, arrows or dots move between the
+   product views and the model photos. The same component runs the stage, the cards and the quick view. */
+function modelSlide(m, size, alt, tag, attrs = "", el = "div") {
+  return `<${el} class="sl-slide ms" ${attrs}><img class="ms-bg" src="${m.src}-${size}.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="ms-img" src="${m.src}-${size}.jpg" alt="${esc(alt)}" loading="lazy" decoding="async">${tag ? `<span class="face-tag">${tag}</span>` : ""}</${el}>`;
+}
+function slider(slides, cls = "", attrs = "") {
+  const n = slides.length;
+  return `<div class="sl ${cls} ${n > 1 ? "is-multi" : ""}" ${attrs}><div class="sl-track">${slides.join("")}</div>${slControls(n)}</div>`;
+}
+function slControls(n) {
+  return `<button type="button" class="sl-arrow sl-prev" data-sl-step="-1" aria-label="Previous photo"></button><button type="button" class="sl-arrow sl-next" data-sl-step="1" aria-label="Next photo"></button>` +
+    `<div class="sl-dots">${n > 1 ? Array.from({ length: n }, (_, i) => `<button type="button" data-sl-go="${i}" aria-label="Photo ${i + 1} of ${n}" class="${i ? "" : "is-on"}"></button>`).join("") : ""}</div>`;
+}
+const slTrack = sl => sl.querySelector(".sl-track");
+const slCount = sl => slTrack(sl).children.length;
+const slIndex = sl => { const t = slTrack(sl); return Math.round(t.scrollLeft / Math.max(1, t.clientWidth)); };
+function slGo(sl, i, smooth = true) {
+  const t = slTrack(sl); i = Math.max(0, Math.min(slCount(sl) - 1, i));
+  t.scrollTo({ left: i * t.clientWidth, behavior: smooth && !REDUCED ? "smooth" : "auto" });
+  if (!smooth || REDUCED) slSync(sl);
+}
+function slSync(sl) {
+  const i = slIndex(sl), n = slCount(sl);
+  $$(".sl-dots button", sl).forEach((b, k) => b.classList.toggle("is-on", k === i));
+  sl.classList.toggle("is-first", i === 0); sl.classList.toggle("is-last", i >= n - 1);
+  if (sl._i !== i) { sl._i = i; sl.dispatchEvent(new CustomEvent("slide", { detail: i })); }
+}
+function slRefresh(sl) {
+  const n = slCount(sl);
+  sl.classList.toggle("is-multi", n > 1);
+  const dots = $(".sl-dots", sl);
+  if (dots) dots.innerHTML = n > 1 ? Array.from({ length: n }, (_, i) => `<button type="button" data-sl-go="${i}" aria-label="Photo ${i + 1} of ${n}"></button>`).join("") : "";
+  sl._i = -1; slSync(sl);
+}
+document.addEventListener("scroll", e => {
+  const t = e.target;
+  if (t.classList && t.classList.contains("sl-track")) { cancelAnimationFrame(t._raf); t._raf = requestAnimationFrame(() => slSync(t.parentElement)); }
+}, true);
+
+/* ---------- sizes, conversions and filters ----------
+   Sizes are converted between the women's and the men's/unisex body charts by measurement (bust or
+   chest for tops, waist for bottoms), so a women's US 8 finds the right size in a unisex hoodie. */
+const chartOf = p => (p.fit === "women" ? "women" : "men");
+const mid = r => Array.isArray(r) ? (r[0] + r[1]) / 2 : r;
+function convertSize(fromChart, letter, toChart, bottoms) {
+  if (fromChart === toChart || !SIZES) return letter;
+  const src = SIZES.charts[fromChart].sizes[letter]; if (!src) return null;
+  const v = mid(bottoms ? src.waist : (src.bust || src.chest));
+  let best = null, bestD = Infinity;
+  for (const [l, s] of Object.entries(SIZES.charts[toChart].sizes)) {
+    const r = bottoms ? s.waist : (s.bust || s.chest);
+    const d = v < r[0] ? r[0] - v : v > r[1] ? v - r[1] : 0;
+    if (d < bestD || (d === bestD && d > 0)) { best = l; bestD = d; }   // ties between two sizes go to the larger
+  }
+  return best;
+}
+/* The product's size that matches a filter pick ("women:M"), or null. */
+function sizeFor(p, pick) {
+  if (pick === "one") return p.sizes ? null : "One size";
+  if (!p.sizes) return null;
+  const [chart, letter] = pick.split(":");
+  const l = convertSize(chart, letter, chartOf(p), p.cat === "bottoms");
+  if (!l) return null;
+  if (p.sizes.includes(l)) return l;
+  // one step below the smallest size made: the smallest is the closest fit (a women's S in a unisex tee that starts at S)
+  const i = SIZE_ORDER.indexOf(l), first = p.sizes[0];
+  return i >= 0 && SIZE_ORDER.indexOf(first) === i + 1 ? first : null;
+}
+const SIZE_ORDER = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL"];
+const blankInfo = p => (SIZES && SIZES.blanks[p.blank]) || {};
+const PRICE = { u50: [0, 49.99, "Under $50"], m100: [50, 100, "$50 to $100"], o100: [100.01, 1e9, "Over $100"] };
+const LENGTHS = { Cropped: "Under 21 in at size M", Hip: "21 to 28 in", Regular: "28 to 29.5 in", Long: "29.5 in and up", Shorts: "Bottoms" };
+const CUTS = { Fitted: "Close to the body", Regular: "A little room", Relaxed: "Easy, boxy", Oversized: "Big and dropped" };
+
+const F = { gender: "all", cat: "all", sizes: new Set(), system: "letter", length: new Set(), cut: new Set(), colours: new Set(), collections: new Set(), price: new Set(), sort: "featured" };
+const activeCount = () => F.sizes.size + F.length.size + F.cut.size + F.colours.size + F.collections.size + F.price.size;
+
+function matches(p, ignore = "") {
+  if (ignore !== "gender" && F.gender !== "all" && p.fit !== "unisex" && p.fit !== F.gender) return false;
+  if (ignore !== "cat" && F.cat !== "all" && (F.cat === "og" ? p.collection !== "archive" : p.cat !== F.cat)) return false;
+  if (F.sizes.size && ![...F.sizes].some(s => sizeFor(p, s))) return false;
+  if (F.length.size && !F.length.has(blankInfo(p).length)) return false;
+  if (F.cut.size && !F.cut.has(blankInfo(p).cut)) return false;
+  if (F.colours.size && !p.colours.some(c => F.colours.has(c))) return false;
+  if (F.collections.size && !F.collections.has(p.collection)) return false;
+  if (F.price.size && ![...F.price].some(k => p.price >= PRICE[k][0] && p.price <= PRICE[k][1])) return false;
+  return true;
+}
+function filtered() {
+  const list = PRODUCTS.filter(p => matches(p));
+  if (F.sort === "low") list.sort((a, b) => a.price - b.price);
+  if (F.sort === "high") list.sort((a, b) => b.price - a.price);
+  return list;
+}
+const yourSize = p => { for (const s of F.sizes) { const l = sizeFor(p, s); if (l) return l; } return null; };
+const cardColour = p => (F.colours.size && p.colours.find(c => F.colours.has(c))) || p.colours[0];
 
 /* ---------- catalogue ---------- */
-let activeFilter = "all";
+function cardHTML(p, i) {
+  const colour = cardColour(p);
+  const badge = p.badge ? `<span class="badge ${p.badge === "OG" ? "badge--og" : p.badge === "Limited" ? "badge--ltd" : ""}">${esc(p.badge)}</span>` : "";
+  const sw = p.colours.map(k => `<span class="swatch ${k === colour ? "is-on" : ""}" style="background:${COLOURS[k].hex}" title="${esc(COLOURS[k].label)}"></span>`).join("");
+  const pair = `<button class="sl-slide card-pair ${hasBack(p) ? "" : "card-pair--single"}" data-open="${p.id}" data-colour="${colour}" aria-label="Quick view ${esc(p.name)}">
+      <span class="card-face"><img src="${photo(p.id, colour, "front", "s")}" alt="${esc(photoAlt(p, colour, "front"))}" loading="lazy" decoding="async"><span class="face-tag">Front</span></span>
+      ${hasBack(p) ? `<span class="card-face"><img src="${photo(p.id, colour, "back", "s")}" alt="${esc(photoAlt(p, colour, "back"))}" loading="lazy" decoding="async"><span class="face-tag">Back</span></span>` : ""}
+    </button>`;
+  const worn = models(p, colour).map((m, k) => modelSlide(m, "s", modelAlt(p, colour), "On model", `data-open="${p.id}" data-colour="${colour}" data-start="${k + 1}" aria-label="${esc(p.name)} on model"`, "button"));
+  const info = blankInfo(p); const ys = yourSize(p);
+  const meta = [FIT_LABEL[p.fit], info.cut && `${info.cut} fit`, info.length && info.length !== "Shorts" && `${info.length} length`].filter(Boolean).join(" · ");
+  return `<article class="card" data-id="${p.id}" style="transition-delay:${(i % 4) * 70}ms">
+    <div class="card-media-wrap">${slider([pair, ...worn], "card-media")}${badge}${worn.length ? `<span class="card-worn">On model</span>` : ""}</div>
+    <div class="card-body">
+      <p class="card-cat">${esc(CATS[p.cat])} · ${esc(COLLECTIONS[p.collection])}</p>
+      <h3 class="card-title">${esc(p.name)}</h3>
+      <p class="card-meta">${esc(meta)}</p>
+      <p class="card-sub">${esc(p.placement)}</p>
+      <div class="card-row">
+        <span class="price">${money(p.price)}</span>
+        ${ys ? `<span class="your-size">Your size · ${esc(ys)}</span>` : `<span class="swatches">${sw}</span>`}
+      </div>
+      <button class="btn btn-ghost card-add" data-open="${p.id}" data-colour="${colour}">Choose options</button>
+    </div>
+  </article>`;
+}
 
 function renderGrid() {
   const grid = $("#grid");
-  const list = PRODUCTS.filter(p => activeFilter === "all" || (activeFilter === "og" ? p.collection === "archive" : p.cat === activeFilter));
-  grid.innerHTML = list.map((p, i) => {
-    const badge = p.badge ? `<span class="badge ${p.badge === "OG" ? "badge--og" : p.badge === "Limited" ? "badge--ltd" : ""}">${esc(p.badge)}</span>` : "";
-    const sw = p.colours.map(k => `<span class="swatch" style="background:${COLOURS[k].hex}" title="${esc(COLOURS[k].label)}"></span>`).join("");
-    return `<article class="card" data-id="${p.id}" style="transition-delay:${(i % 4) * 70}ms">
-      <button class="card-media ${hasBack(p) ? "card-media--pair" : "card-media--single"}" data-open="${p.id}" aria-label="Quick view ${esc(p.name)}">
-        <span class="card-face"><img src="${photo(p.id, p.colours[0], "front", "s")}" alt="${esc(photoAlt(p, p.colours[0], "front"))}" loading="lazy" decoding="async"><span class="face-tag">Front</span></span>
-        ${hasBack(p) ? `<span class="card-face"><img src="${photo(p.id, p.colours[0], "back", "s")}" alt="${esc(photoAlt(p, p.colours[0], "back"))}" loading="lazy" decoding="async"><span class="face-tag">Back</span></span>` : ""}
-        ${badge}
-      </button>
-      <div class="card-body">
-        <p class="card-cat">${esc(CATS[p.cat])} · ${esc(COLLECTIONS[p.collection])}</p>
-        <h3 class="card-title">${esc(p.name)}</h3>
-        <p class="card-sub">${esc(p.placement)}</p>
-        <div class="card-row">
-          <span class="price">${money(p.price)}</span>
-          <span class="swatches">${sw}</span>
-        </div>
-        <button class="btn btn-ghost card-add" data-open="${p.id}">Choose options</button>
-      </div>
-    </article>`;
-  }).join("");
+  const list = filtered();
+  grid.innerHTML = list.length ? list.map(cardHTML).join("")
+    : `<div class="empty"><p>Nothing matches all of that.</p><button class="btn btn-ghost btn-sm" type="button" data-clear>Clear filters</button></div>`;
+  const n = activeCount();
+  $("#resultCount").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}${F.gender !== "all" ? ` · ${F.gender === "women" ? "Women" : "Men"} + unisex` : ""}`;
+  $("#filterCount").textContent = n || "";
+  $("#filterBtn").classList.toggle("has-count", n > 0);
+  $("#clearFilters").hidden = n === 0 && F.cat === "all" && F.gender === "all";
   if (window.observeReveals) observeReveals(grid);
 }
 
-function setFilter(f) {
-  activeFilter = f;
-  $$(".chip").forEach(b => {
-    const on = b.dataset.filter === f;
-    b.classList.toggle("is-active", on);
-    b.setAttribute("aria-selected", on ? "true" : "false");
-  });
-  renderGrid();
+function renderChips() {
+  const chips = [["all", "All"], ...Object.entries(CATS), ["og", "OG"]].filter(([k]) => k === "all" || PRODUCTS.some(p => (k === "og" ? p.collection === "archive" : p.cat === k)));
+  $("#catChips").innerHTML = chips.map(([k, v]) => `<button class="chip ${F.cat === k ? "is-active" : ""}" role="tab" aria-selected="${F.cat === k}" data-filter="${k}">${esc(v)}</button>`).join("");
+  $$("#fitSeg [data-fit]").forEach(b => { const on = b.dataset.fit === F.gender; b.classList.toggle("is-on", on); b.setAttribute("aria-selected", on); });
 }
+
+/* The filter panel: every group shows how many pieces each choice would leave. */
+function renderPanel() {
+  const box = $("#filterPanel"); if (!box) return;
+  const count = (set, key) => { const keep = new Set(set); set.clear(); set.add(key); const n = PRODUCTS.filter(p => matches(p)).length; set.clear(); keep.forEach(k => set.add(k)); return n; };
+  const chip = (group, key, label, sub = "", extra = "") => {
+    const on = F[group].has(key); const n = count(F[group], key);
+    return `<button type="button" class="fchip ${on ? "is-on" : ""} ${n || on ? "" : "is-none"}" data-f="${group}" data-k="${esc(key)}" aria-pressed="${on}" ${extra}>${label}${sub ? `<small>${sub}</small>` : ""}<i>${n}</i></button>`;
+  };
+  const charts = F.gender === "women" ? ["women"] : F.gender === "men" ? ["men"] : ["women", "men"];
+  const sizeLabel = (chart, l, s) => F.system === "us" ? `US ${s.us}` : F.system === "it" ? `IT ${s.it}` : l;
+  const sizeSub = (chart, l, s) => F.system === "letter" ? `US ${s.us} · IT ${s.it}` : l;
+  const sizeRows = SIZES ? charts.map(c => `<div class="frow"><span class="frow-label">${esc(SIZES.charts[c].label)}</span><div class="fchips">${Object.entries(SIZES.charts[c].sizes).map(([l, s]) => chip("sizes", `${c}:${l}`, sizeLabel(c, l, s), sizeSub(c, l, s))).join("")}</div></div>`).join("") : "";
+  const colourKeys = Object.keys(COLOURS).filter(k => PRODUCTS.some(p => p.colours.includes(k)));
+  box.innerHTML = `
+    <div class="fgroup fgroup--sizes">
+      <div class="fgroup-head"><h4>Size</h4>
+        <div class="fsys" role="tablist" aria-label="Size system">${[["letter", "Letter"], ["us", "US"], ["it", "Italian"]].map(([k, v]) => `<button type="button" role="tab" data-sys="${k}" class="${F.system === k ? "is-on" : ""}" aria-selected="${F.system === k}">${v}</button>`).join("")}</div>
+      </div>
+      ${sizeRows}
+      <div class="frow"><span class="frow-label">Other</span><div class="fchips">${chip("sizes", "one", "One size", "Caps, beanies, stickers")}</div></div>
+      <p class="fnote">Sizes convert between women's and unisex cuts by body measurement, so a women's pick finds the right unisex size. US women's are dress sizes; US men's are jacket sizes (chest in inches).</p>
+    </div>
+    <div class="fgroup"><h4>Length</h4><div class="fchips">${Object.entries(LENGTHS).map(([k, v]) => chip("length", k, k, v)).join("")}</div></div>
+    <div class="fgroup"><h4>Width · cut</h4><div class="fchips">${Object.entries(CUTS).map(([k, v]) => chip("cut", k, k, v)).join("")}</div></div>
+    <div class="fgroup"><h4>Colour</h4><div class="fchips">${colourKeys.map(k => chip("colours", k, `<span class="dot" style="background:${COLOURS[k].hex}"></span>${esc(COLOURS[k].label)}`)).join("")}</div></div>
+    <div class="fgroup"><h4>Drop</h4><div class="fchips">${Object.entries(COLLECTIONS).map(([k, v]) => chip("collections", k, esc(v))).join("")}</div></div>
+    <div class="fgroup"><h4>Price</h4><div class="fchips">${Object.entries(PRICE).map(([k, v]) => chip("price", k, v[2])).join("")}</div></div>`;
+}
+function refreshShop() { renderChips(); renderPanel(); renderGrid(); }
+function setGender(g) {
+  F.gender = g;
+  if (g !== "all") [...F.sizes].forEach(s => { if (s !== "one" && !s.startsWith(g + ":")) F.sizes.delete(s); });   // drop picks from the hidden chart
+  refreshShop();
+}
+function clearFilters() { ["sizes", "length", "cut", "colours", "collections", "price"].forEach(k => F[k].clear()); F.cat = "all"; F.gender = "all"; refreshShop(); }
 
 /* ---------- option pickers (shared by stage + modal) ---------- */
 function colourPicker(p, current, attr) {
@@ -85,55 +235,106 @@ function colourPicker(p, current, attr) {
     p.colours.map(k => `<button type="button" class="sw ${k === current ? "is-on" : ""}" data-${attr}="${k}" aria-label="${esc(COLOURS[k].label)}" title="${esc(COLOURS[k].label)}"><span class="dot" style="background:${COLOURS[k].hex}"></span></button>`).join("");
 }
 function sizePicker(p, current, attr) {
-  return p.sizes
-    ? `<span class="opt-label">Size <button type="button" class="link" data-sizeguide>Size guide</button></span>` + p.sizes.map(s => `<button type="button" class="${s === current ? "is-on" : ""}" data-${attr}="${s}">${s}</button>`).join("")
-    : `<span class="opt-label">One size</span>`;
+  if (!p.sizes) return `<span class="opt-label">One size <button type="button" class="link" data-sizeguide>Fit guide</button></span>`;
+  const chart = SIZES && SIZES.charts[chartOf(p)];
+  return `<span class="opt-label">Size · ${FIT_LABEL[p.fit]} <button type="button" class="link" data-sizeguide>Size guide</button></span>` +
+    p.sizes.map(s => { const c = chart && chart.sizes[s]; return `<button type="button" class="${s === current ? "is-on" : ""}" data-${attr}="${s}" title="${c ? `US ${c.us} · IT ${c.it}` : ""}">${s}</button>`; }).join("");
+}
+
+/* ---------- size guide: the blank's real measurements, plus US and Italian sizes ---------- */
+let UNIT = localStorage.getItem("sg-unit") === "cm" ? "cm" : "in";
+const fmtLen = v => v == null ? "–" : Array.isArray(v) ? `${fmtLen(v[0])}–${fmtLen(v[1])}` : UNIT === "cm" ? String(Math.round(v * 2.54)) : String(Math.round(v * 4) / 4).replace(/\.0+$/, "");
+function sizeGuideHTML(p) {
+  const info = blankInfo(p); const g = info.garment || {}, body = info.body || {};
+  const chart = SIZES ? SIZES.charts[chartOf(p)].sizes : {};
+  const u = UNIT === "cm" ? "cm" : "in";
+  const toggle = `<div class="sg-unit" role="tablist" aria-label="Units">${["in", "cm"].map(k => `<button type="button" data-unit="${k}" class="${UNIT === k ? "is-on" : ""}">${k}</button>`).join("")}</div>`;
+  if (!p.sizes) {
+    const head = g.head && g.head["One size"];
+    return `<div class="sg-top"><p class="sg-title">One size</p>${toggle}</div><p class="muted">${head ? `Fits a head circumference of ${fmtLen(head)} ${u}, adjustable.` : "One size, no fitting needed."}</p>`;
+  }
+  const bodyKey = chartOf(p) === "women" ? "bust" : "chest";
+  const cols = [];
+  if (p.cat === "bottoms") { cols.push(["Waist", s => body.waist ? body.waist[s] : chart[s] && chart[s].waist]); cols.push(["Hips", s => body.hips ? body.hips[s] : chart[s] && chart[s].hips]); }
+  else {
+    cols.push([chartOf(p) === "women" ? "Bust" : "Chest", s => chart[s] && chart[s][bodyKey]]);
+    if (g.width) cols.push(["Width", s => g.width[s]]);
+    if (g.length) cols.push(["Length", s => g.length[s]]);
+    if (g.sleeve) cols.push(["Sleeve", s => g.sleeve[s]]);
+  }
+  const rows = p.sizes.map(s => `<tr><td><b>${s}</b></td>${cols.map(([, f]) => `<td>${fmtLen(f(s))}</td>`).join("")}<td>${chart[s] ? chart[s].us : "–"}</td><td>${chart[s] ? chart[s].it : "–"}</td></tr>`).join("");
+  const notes = [info.cut && `${info.cut} fit`, info.length && info.length !== "Shorts" && `${info.length} length`, info.name].filter(Boolean).join(" · ");
+  return `<div class="sg-top"><p class="sg-title">${FIT_LABEL[p.fit]} sizing</p>${toggle}</div>
+    <div class="sg-scroll"><table><thead><tr><th>Size</th>${cols.map(([h]) => `<th>${h}</th>`).join("")}<th>US</th><th>IT</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted">${esc(notes)}. ${p.cat === "bottoms" ? "Body measurements." : `${chartOf(p) === "women" ? "Bust" : "Chest"} is your body; width, length and sleeve are the garment laid flat.`} All in ${u === "in" ? "inches" : "centimetres"}.${p.fit === "unisex" ? " Unisex cut: women usually take one size down." : ""}</p>`;
 }
 
 /* ---------- drop stage ---------- */
 let STAGE_IDS = [];
-let stage = { id: null, colour: null, size: null, view: "front" };
+let stage = { id: null, colour: null, size: null, view: "front", slides: [] };
 
 function initStage() {
   STAGE_IDS = PRODUCTS.filter(p => p.stage).map(p => p.id);
   if (!STAGE_IDS.length) STAGE_IDS = PRODUCTS.slice(0, 6).map(p => p.id);
   stage.id = STAGE_IDS[0];
   $("#stageGarments").innerHTML = STAGE_IDS.map(id => `<button type="button" role="tab" data-stage="${id}">${esc(byId(id).stage || byId(id).name)}</button>`).join("");
+  $("#stageMain").addEventListener("slide", e => {
+    const s = stage.slides[e.detail]; if (!s) return;
+    stage.view = s.key;
+    $$("#stageViews button").forEach((b, k) => b.classList.toggle("is-on", k === e.detail));
+  });
   setStageProduct(stage.id);
 }
 function setStageProduct(id) {
   const p = byId(id);
-  stage.id = id; stage.colour = p.colours[0]; stage.size = p.sizes ? p.sizes[1] : null; stage.view = "front";
+  stage.id = id; stage.colour = p.colours[0]; stage.size = p.sizes ? p.sizes[1] || p.sizes[0] : null; stage.view = "front";
   $$("#stageGarments [data-stage]").forEach(b => b.classList.toggle("is-on", b.dataset.stage === id));
-  $("#stageCollection").textContent = `${CATS[p.cat]} · ${COLLECTIONS[p.collection]}`;
+  $("#stageCollection").textContent = `${CATS[p.cat]} · ${FIT_LABEL[p.fit]} · ${COLLECTIONS[p.collection]}`;
   $("#stageName").textContent = p.name;
   $("#stagePrice").textContent = money(p.price);
   $("#stageDesc").textContent = p.desc;
   $("#stagePlacement").textContent = p.placement;
+  renderStageMedia(true);
   renderStage();
+}
+function renderStageMedia(swap) {
+  const p = byId(stage.id), c = stage.colour;
+  stage.slides = [
+    ...views(p.id).map(v => ({ key: v, src: photo(p.id, c, v), thumb: photo(p.id, c, v, "s"), label: VIEW_LABEL[v], alt: photoAlt(p, c, v) })),
+    ...models(p, c).map((m, i) => ({ key: "m" + i, model: m, thumb: `${m.src}-s.jpg`, label: "On model", alt: modelAlt(p, c) })),
+  ];
+  const sl = $("#stageMain"), track = slTrack(sl);
+  track.innerHTML = stage.slides.map(s => s.model ? modelSlide(s.model, "m", s.alt, "") : `<div class="sl-slide"><img src="${s.src}" alt="${esc(s.alt)}" decoding="async"></div>`).join("");
+  if (swap) { track.classList.remove("is-swapping"); void track.offsetWidth; track.classList.add("is-swapping"); }
+  $("#stageViews").innerHTML = stage.slides.map((s, k) => `<button type="button" data-sgo="${k}" aria-label="${esc(s.label)}" class="${s.model ? "is-model" : ""}"><img src="${s.thumb}" alt=""><span>${esc(s.label)}</span></button>`).join("");
+  const k = Math.max(0, stage.slides.findIndex(s => s.key === stage.view));
+  slRefresh(sl); slGo(sl, k, false);
+  $$("#stageViews button").forEach((b, j) => b.classList.toggle("is-on", j === k));
 }
 function renderStage() {
   const p = byId(stage.id);
-  const img = $("#stageImg");
-  const src = photo(p.id, stage.colour, stage.view);
-  if (img.getAttribute("src") !== src) { img.classList.add("is-swapping"); img.src = src; img.alt = photoAlt(p, stage.colour, stage.view); }
-  $("#stageViews").innerHTML = views(p.id).map(v => `<button type="button" class="${v === stage.view ? "is-on" : ""}" data-sview="${v}" aria-label="${VIEW_LABEL[v]}"><img src="${photo(p.id, stage.colour, v, "s")}" alt=""><span>${VIEW_LABEL[v]}</span></button>`).join("");
   $("#stageColours").innerHTML = colourPicker(p, stage.colour, "scolour");
   $("#stageSizes").innerHTML = sizePicker(p, stage.size, "ssize");
 }
 
-/* ---------- lookbook ---------- */
+/* ---------- lookbook: the model photo, flip to see the piece (and back) ---------- */
 function initLookbook() {
   const wrap = $("#lookbook"); if (!wrap) return;
   wrap.innerHTML = LOOKBOOK.map((t, i) => {
     const p = byId(t.id); const light = parseInt(t.bg.slice(1), 16) > 0x888888;
-    return `<article class="look ${light ? "look--light" : ""} rv" style="--i:${i};--look:${t.bg}">
-      <div class="look-model"><img class="look-img" src="${cutout(t.id, t.colour, t.face) || photo(t.id, t.colour, t.face)}" alt="${esc(photoAlt(p, t.colour, t.face))}" loading="lazy" decoding="async" data-parallax="0.06"></div>
+    const piece = cutout(t.id, t.colour, t.face) || photo(t.id, t.colour, t.face);
+    const shop = [t.id, ...(t.also || [])].map(byId).filter(Boolean);
+    const label = q => shop.length > 1 ? `Shop the ${esc((q.stage || CATS[q.cat]).toLowerCase())}` : "Shop this";
+    const start = q => { const k = models(q, t.colour).findIndex(m => t.photo && m.src === t.photo); return k >= 0 ? k + 1 : 0; };
+    return `<article class="look ${light ? "look--light" : ""} ${t.photo ? "look--photo" : ""} rv" style="--i:${i % 3};--look:${t.bg}">
+      <div class="look-model"><img class="look-img" src="${piece}" alt="${esc(photoAlt(p, t.colour, t.face))}" loading="lazy" decoding="async"></div>
+      ${t.photo ? `<div class="look-photo"><img src="${t.photo}-m.jpg" alt="${esc(modelAlt(p, t.colour))}" loading="lazy" decoding="async"></div>
+        <button class="look-flip" type="button" data-flip aria-pressed="false"><span class="on-photo">See the piece</span><span class="on-piece">See it worn</span></button>` : ""}
       <div class="look-copy">
         <p class="eyebrow">${t.kicker} · Lookbook</p>
         <h3>${esc(t.title)}</h3>
-        <p class="look-name">${esc(p.name)} · ${esc(COLOURS[t.colour].label)} · ${money(p.price)}</p>
-        <button class="btn ${light ? "btn-dark" : "btn-ghost"} btn-sm" type="button" data-open="${p.id}">Shop this</button>
+        <p class="look-name">${shop.map(q => esc(q.name)).join(" + ")} · ${esc(COLOURS[t.colour].label)} · ${money(shop.reduce((s, q) => s + q.price, 0))}</p>
+        <div class="look-actions">${shop.map(q => `<button class="btn ${t.photo || !light ? "btn-ghost" : "btn-dark"} btn-sm" type="button" data-open="${q.id}" data-colour="${q.colours.includes(t.colour) ? t.colour : q.colours[0]}" data-start="${start(q)}">${label(q)}</button>`).join("")}</div>
       </div>
     </article>`;
   }).join("");
@@ -153,24 +354,26 @@ function initOg() {
 const modal = $("#productModal");
 let pm = { id: null, colour: null, size: null, second: "back" };
 
-function openProduct(id, showGuide = false) {
+function openProduct(id, opts = {}) {
   const p = byId(id);
   if (!p) return;
-  pm.id = id; pm.colour = p.colours[0]; pm.size = p.sizes ? p.sizes[1] || p.sizes[0] : null;
-  $("#pmCollection").textContent = `${CATS[p.cat]} · ${COLLECTIONS[p.collection]}`;
+  pm.id = id; pm.colour = p.colours.includes(opts.colour) ? opts.colour : p.colours[0];
+  pm.size = yourSize(p) || (p.sizes ? p.sizes[1] || p.sizes[0] : null);
+  $("#pmCollection").textContent = `${CATS[p.cat]} · ${FIT_LABEL[p.fit]} · ${COLLECTIONS[p.collection]}`;
   $("#pmTitle").textContent = p.name;
   $("#pmPrice").textContent = money(p.price);
   $("#pmDesc").textContent = p.desc;
   $("#pmPlacement").textContent = p.placement;
   pm.second = "back";
-  $("#pmMedia").classList.toggle("is-single", !hasBack(p));
-  $("#sizeGuide").hidden = !showGuide;
-  renderPM();
+  $("#pmPair").classList.toggle("is-single", !hasBack(p));
+  $("#sizeGuide").hidden = !opts.guide;
+  renderPM(true);
   modal.hidden = false;
   document.body.classList.add("is-locked");
-  $("#pmAdd").focus();
+  slGo($("#pmMedia"), opts.start || 0, false);
+  $("#pmAdd").focus({ preventScroll: true });
 }
-function renderPM() {
+function renderPM(rebuild) {
   const p = byId(pm.id);
   const front = $("#pmFront"), second = $("#pmBack");
   front.src = photo(p.id, pm.colour, "front"); front.alt = photoAlt(p, pm.colour, "front");
@@ -178,8 +381,15 @@ function renderPM() {
   const vs = views(p.id).filter(v => v !== "front");
   $("#pmSecondTag").textContent = VIEW_LABEL[pm.second];
   $("#pmViewToggle").innerHTML = vs.length > 1 ? vs.map(v => `<button type="button" class="${v === pm.second ? "is-on" : ""}" data-pmview="${v}">${VIEW_LABEL[v]}</button>`).join("") : "";
+  if (rebuild) {
+    const sl = $("#pmMedia"), track = slTrack(sl), keep = slIndex(sl);
+    $$(".ms", track).forEach(el => el.remove());
+    track.insertAdjacentHTML("beforeend", models(p, pm.colour).map(m => modelSlide(m, "m", modelAlt(p, pm.colour), "On model")).join(""));
+    slRefresh(sl); slGo(sl, Math.min(keep, slCount(sl) - 1), false);
+  }
   $("#pmColours").innerHTML = colourPicker(p, pm.colour, "colour");
   $("#pmSizes").innerHTML = sizePicker(p, pm.size, "size");
+  $("#sizeGuide").innerHTML = sizeGuideHTML(p);
 }
 function closeProduct() { modal.hidden = true; document.body.classList.remove("is-locked"); }
 
@@ -331,7 +541,8 @@ function gate() {
 async function boot() {
   $("#year").textContent = new Date().getFullYear();
   try {
-    const res = await fetch("data/catalogue.json", { cache: "no-cache" });
+    const [res, sz] = await Promise.all([fetch("data/catalogue.json", { cache: "no-cache" }), fetch("data/sizes.json", { cache: "no-cache" }).catch(() => null)]);
+    if (sz && sz.ok) SIZES = await sz.json().catch(() => null);
     loadCatalogue(await res.json());
   } catch (e) {
     console.error("Could not load data/catalogue.json", e);
@@ -345,41 +556,64 @@ async function boot() {
   initStage();
   initLookbook();
   initOg();
-  renderGrid();
+  refreshShop();
   renderCart();
 
-  $$(".chip").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.filter)));
+  const shop = $("#shop");
   $$("[data-filter-link]").forEach(a => a.addEventListener("click", () => {
-    setFilter(a.dataset.filterLink);
+    F.cat = a.dataset.filterLink; refreshShop();
     if (a.dataset.scroll) $(a.dataset.scroll).scrollIntoView({ behavior: "smooth" });
   }));
+  $$("[data-fit-link]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); setGender(a.dataset.fitLink); shop.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); }));
+  $("#filterBtn").addEventListener("click", () => {
+    const p = $("#filterPanel"), open = p.hidden;
+    p.hidden = !open; $("#filterBtn").setAttribute("aria-expanded", open);
+  });
+  $("#sortSel").addEventListener("change", e => { F.sort = e.target.value; renderGrid(); });
   $("#stageAdd").addEventListener("click", () => { addToCart(stage.id, stage.colour, stage.size); openCart(); });
 
   document.addEventListener("click", e => {
     const t = e.target;
+    const step = t.closest("[data-sl-step]");
+    if (step) { const sl = step.closest(".sl"); slGo(sl, slIndex(sl) + +step.dataset.slStep); return; }
+    const go = t.closest("[data-sl-go]");
+    if (go) { slGo(go.closest(".sl"), +go.dataset.slGo); return; }
     if (t.closest("[data-sizeguide]")) {
-      if (modal.hidden) openProduct(stage.id, true);
-      else { const sg = $("#sizeGuide"); sg.hidden = !sg.hidden; }
+      if (modal.hidden) openProduct(stage.id, { colour: stage.colour, guide: true });
+      else { const sg = $("#sizeGuide"); sg.hidden = !sg.hidden; if (!sg.hidden) sg.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
       return;
     }
+    const unit = t.closest("[data-unit]");
+    if (unit) { UNIT = unit.dataset.unit; localStorage.setItem("sg-unit", UNIT); $("#sizeGuide").innerHTML = sizeGuideHTML(byId(pm.id)); return; }
+    const flip = t.closest("[data-flip]");
+    if (flip) { const look = flip.closest(".look"); const on = look.classList.toggle("is-piece"); flip.setAttribute("aria-pressed", on); return; }
     const open = t.closest("[data-open]");
-    if (open) { openProduct(open.dataset.open); return; }
+    if (open) { openProduct(open.dataset.open, { colour: open.dataset.colour, start: +open.dataset.start || 0 }); return; }
     if (t.closest("[data-close]")) { closeProduct(); return; }
     if (t.closest("[data-close-cart]")) { closeCart(); return; }
+    if (t.closest("[data-clear]") || t.closest("#clearFilters")) { clearFilters(); return; }
+    const chip = t.closest("#catChips [data-filter]");
+    if (chip) { F.cat = chip.dataset.filter; refreshShop(); return; }
+    const fit = t.closest("#fitSeg [data-fit]");
+    if (fit) { setGender(fit.dataset.fit); return; }
+    const sys = t.closest("[data-sys]");
+    if (sys) { F.system = sys.dataset.sys; renderPanel(); return; }
+    const fc = t.closest("[data-f]");
+    if (fc && fc.closest("#filterPanel")) { const set = F[fc.dataset.f], k = fc.dataset.k; set.has(k) ? set.delete(k) : set.add(k); refreshShop(); return; }
     const st = t.closest("#stageGarments [data-stage]");
     if (st) { setStageProduct(st.dataset.stage); return; }
     const sc = t.closest("#stageColours [data-scolour]");
-    if (sc) { stage.colour = sc.dataset.scolour; renderStage(); return; }
-    const sv = t.closest("#stageViews [data-sview]");
-    if (sv) { stage.view = sv.dataset.sview; renderStage(); return; }
+    if (sc) { stage.colour = sc.dataset.scolour; renderStageMedia(false); renderStage(); return; }
+    const sv = t.closest("#stageViews [data-sgo]");
+    if (sv) { slGo($("#stageMain"), +sv.dataset.sgo); return; }
     const pv = t.closest("#pmViewToggle [data-pmview]");
-    if (pv) { pm.second = pv.dataset.pmview; renderPM(); return; }
+    if (pv) { pm.second = pv.dataset.pmview; renderPM(false); return; }
     const ss = t.closest("#stageSizes [data-ssize]");
     if (ss) { stage.size = ss.dataset.ssize; renderStage(); return; }
     const colourBtn = t.closest("#pmColours [data-colour]");
-    if (colourBtn) { pm.colour = colourBtn.dataset.colour; renderPM(); return; }
+    if (colourBtn) { pm.colour = colourBtn.dataset.colour; renderPM(true); return; }
     const sizeBtn = t.closest("#pmSizes [data-size]");
-    if (sizeBtn) { pm.size = sizeBtn.dataset.size; renderPM(); return; }
+    if (sizeBtn) { pm.size = sizeBtn.dataset.size; renderPM(false); return; }
     const ci = t.closest(".ci");
     if (ci) {
       const k = ci.dataset.key; const line = cart.find(l => lineKey(l) === k); if (!line) return;
@@ -399,6 +633,11 @@ async function boot() {
     try { await navigator.clipboard.writeText(ta.value); toast("Order copied"); }
     catch { toast("Select the text and copy it"); }
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeProduct(); closeCart(); } });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { closeProduct(); closeCart(); return; }
+    const sl = e.target.closest && e.target.closest(".sl.is-multi");
+    if (sl && (e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.target.closest("input, select, textarea")) { e.preventDefault(); slGo(sl, slIndex(sl) + (e.key === "ArrowRight" ? 1 : -1)); }
+  });
+  addEventListener("resize", () => $$(".sl.is-multi").forEach(sl => slGo(sl, sl._i > 0 ? sl._i : 0, false)), { passive: true });
 }
 boot();

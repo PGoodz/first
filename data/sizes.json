@@ -1,0 +1,551 @@
+{
+ "unit": "in",
+ "charts": {
+  "women": {
+   "label": "Women's",
+   "sizes": {
+    "XS": {
+     "us": "0–2",
+     "it": "36–38",
+     "bust": [
+      31,
+      32.5
+     ],
+     "waist": [
+      24,
+      25
+     ],
+     "hips": [
+      34,
+      35
+     ]
+    },
+    "S": {
+     "us": "4–6",
+     "it": "40–42",
+     "bust": [
+      33,
+      34.5
+     ],
+     "waist": [
+      26,
+      27
+     ],
+     "hips": [
+      36,
+      37
+     ]
+    },
+    "M": {
+     "us": "8–10",
+     "it": "44–46",
+     "bust": [
+      35,
+      36.5
+     ],
+     "waist": [
+      28,
+      29
+     ],
+     "hips": [
+      38,
+      39
+     ]
+    },
+    "L": {
+     "us": "12–14",
+     "it": "48–50",
+     "bust": [
+      37.5,
+      39.5
+     ],
+     "waist": [
+      30.5,
+      32
+     ],
+     "hips": [
+      40.5,
+      42
+     ]
+    },
+    "XL": {
+     "us": "16–18",
+     "it": "52–54",
+     "bust": [
+      40.5,
+      42.5
+     ],
+     "waist": [
+      33.5,
+      35
+     ],
+     "hips": [
+      43.5,
+      45
+     ]
+    },
+    "XXL": {
+     "us": "20–22",
+     "it": "56–58",
+     "bust": [
+      43.5,
+      46
+     ],
+     "waist": [
+      36.5,
+      38
+     ],
+     "hips": [
+      46.5,
+      48
+     ]
+    }
+   }
+  },
+  "men": {
+   "label": "Men's / unisex",
+   "sizes": {
+    "XS": {
+     "us": "34",
+     "it": "42–44",
+     "chest": [
+      31,
+      34
+     ],
+     "waist": [
+      26,
+      28
+     ]
+    },
+    "S": {
+     "us": "36",
+     "it": "44–46",
+     "chest": [
+      34,
+      37
+     ],
+     "waist": [
+      28,
+      30
+     ]
+    },
+    "M": {
+     "us": "40",
+     "it": "48–50",
+     "chest": [
+      37,
+      40
+     ],
+     "waist": [
+      32,
+      34
+     ]
+    },
+    "L": {
+     "us": "44",
+     "it": "52–54",
+     "chest": [
+      40,
+      44
+     ],
+     "waist": [
+      36,
+      38
+     ]
+    },
+    "XL": {
+     "us": "48",
+     "it": "56–58",
+     "chest": [
+      44,
+      48
+     ],
+     "waist": [
+      40,
+      42
+     ]
+    },
+    "XXL": {
+     "us": "52",
+     "it": "60–62",
+     "chest": [
+      48,
+      52
+     ],
+     "waist": [
+      44,
+      46
+     ]
+    },
+    "3XL": {
+     "us": "56",
+     "it": "64–66",
+     "chest": [
+      52,
+      56
+     ],
+     "waist": [
+      48,
+      50
+     ]
+    }
+   }
+  }
+ },
+ "blanks": {
+  "hoodie": {
+   "garment": {
+    "length": {
+     "S": 28.0,
+     "M": 28.5,
+     "L": 29.5,
+     "XL": 30.0,
+     "XXL": 30.5,
+     "3XL": 31.0
+    },
+    "width": {
+     "S": 21.5,
+     "M": 23.5,
+     "L": 25.5,
+     "XL": 27.5,
+     "XXL": 29.5,
+     "3XL": 31.5
+    }
+   },
+   "body": {},
+   "length": "Regular",
+   "cut": "Oversized",
+   "name": "Bella + Canvas 4719 heavyweight hoodie"
+  },
+  "crew": {
+   "garment": {
+    "length": {
+     "S": 28.0,
+     "M": 28.5,
+     "L": 29.5,
+     "XL": 30.0,
+     "XXL": 30.5,
+     "3XL": 31.0
+    },
+    "width": {
+     "S": 21.5,
+     "M": 23.5,
+     "L": 25.5,
+     "XL": 27.5,
+     "XXL": 29.5,
+     "3XL": 31.5
+    }
+   },
+   "body": {},
+   "length": "Regular",
+   "cut": "Oversized",
+   "name": "Bella + Canvas 4711 heavyweight crewneck"
+  },
+  "zip": {
+   "garment": {
+    "length": {
+     "S": 27.0,
+     "M": 28.0,
+     "L": 29.0,
+     "XL": 30.0,
+     "XXL": 31.0,
+     "3XL": 32.0,
+     "4XL": 33.0,
+     "5XL": 34.0
+    },
+    "width": {
+     "S": 19.25,
+     "M": 21.25,
+     "L": 23.25,
+     "XL": 25.25,
+     "XXL": 27.25,
+     "3XL": 29.25,
+     "4XL": 31.25,
+     "5XL": 32.25
+    },
+    "sleeve": {
+     "S": 33.5,
+     "M": 34.5,
+     "L": 35.5,
+     "XL": 36.5,
+     "XXL": 37.5,
+     "3XL": 38.5,
+     "4XL": 39.5,
+     "5XL": 40.5
+    }
+   },
+   "body": {},
+   "length": "Regular",
+   "cut": "Regular",
+   "name": "Gildan 18600 heavy blend zip hoodie"
+  },
+  "tee": {
+   "garment": {
+    "length": {
+     "S": 29.0,
+     "M": 30.0,
+     "L": 31.0,
+     "XL": 31.5,
+     "XXL": 33.0,
+     "3XL": 35.0,
+     "4XL": 37.0,
+     "5XL": 39.0,
+     "7XL": 41.0
+    },
+    "width": {
+     "S": 18.0,
+     "M": 20.0,
+     "L": 22.0,
+     "XL": 24.0,
+     "XXL": 26.0,
+     "3XL": 28.0,
+     "4XL": 30.0,
+     "5XL": 32.0,
+     "7XL": 34.0
+    },
+    "sleeve": {
+     "S": 16.75,
+     "M": 18.0,
+     "L": 19.75,
+     "XL": 21.0,
+     "XXL": 22.25,
+     "3XL": 23.5,
+     "4XL": 25.5,
+     "5XL": 25.5,
+     "7XL": 26.75
+    }
+   },
+   "body": {},
+   "length": "Long",
+   "cut": "Relaxed",
+   "name": "Shaka Wear max heavyweight tee"
+  },
+  "longsleeve": {
+   "garment": {
+    "length": {
+     "XS": 27.0,
+     "S": 28.0,
+     "M": 29.0,
+     "L": 30.0,
+     "XL": 31.0,
+     "XXL": 32.0
+    },
+    "width": {
+     "XS": 16.5,
+     "S": 18.0,
+     "M": 20.0,
+     "L": 22.0,
+     "XL": 24.0,
+     "XXL": 26.0
+    },
+    "sleeve": {
+     "XS": 25.0,
+     "S": 25.6,
+     "M": 26.2,
+     "L": 26.9,
+     "XL": 27.5,
+     "XXL": 28.1
+    }
+   },
+   "body": {},
+   "length": "Regular",
+   "cut": "Regular",
+   "name": "Bella + Canvas 3501 long sleeve"
+  },
+  "windbreaker": {
+   "garment": {
+    "length": {
+     "XS": 26.5,
+     "S": 27.5,
+     "M": 28.5,
+     "L": 29.5,
+     "XL": 30.5,
+     "XXL": 31.5,
+     "3XL": 32.5
+    },
+    "width": {
+     "XS": 20.0,
+     "S": 21.0,
+     "M": 22.0,
+     "L": 23.0,
+     "XL": 24.5,
+     "XXL": 26.0,
+     "3XL": 27.5
+    },
+    "sleeve": {
+     "XS": 33.25,
+     "S": 34.75,
+     "M": 36.25,
+     "L": 37.75,
+     "XL": 39.25,
+     "XXL": 40.75,
+     "3XL": 42.25
+    }
+   },
+   "body": {},
+   "length": "Regular",
+   "cut": "Relaxed",
+   "name": "Independent Trading EXP54LWZ windbreaker"
+  },
+  "varsity": {
+   "garment": {
+    "width": {
+     "S": 19.2,
+     "M": 20.8,
+     "L": 22.4,
+     "XL": 24.0,
+     "XXL": 25.6,
+     "3XL": 27.2
+    },
+    "length": {
+     "S": 26.0,
+     "M": 27.2,
+     "L": 28.4,
+     "XL": 29.6,
+     "XXL": 30.8,
+     "3XL": 32.0
+    },
+    "sleeve": {
+     "S": 25.2,
+     "M": 26.0,
+     "L": 26.8,
+     "XL": 27.6,
+     "XXL": 28.4,
+     "3XL": 29.2
+    }
+   },
+   "body": {},
+   "length": "Hip",
+   "cut": "Regular",
+   "name": "AWDis JH043 letterman jacket"
+  },
+  "aop": {
+   "garment": {
+    "width": {
+     "XXS": 19.69,
+     "XS": 20.47,
+     "S": 21.26,
+     "M": 22.05,
+     "L": 23.62,
+     "XL": 25.2,
+     "XXL": 26.77,
+     "3XL": 28.35,
+     "4XL": 29.92,
+     "5XL": 31.5,
+     "6XL": 33.07
+    },
+    "length": {
+     "XXS": 25.59,
+     "XS": 25.98,
+     "S": 26.38,
+     "M": 26.77,
+     "L": 27.56,
+     "XL": 28.35,
+     "XXL": 29.13,
+     "3XL": 29.92,
+     "4XL": 30.71,
+     "5XL": 31.5,
+     "6XL": 32.28
+    },
+    "sleeve": {
+     "XXS": 9.13,
+     "XS": 9.37,
+     "S": 9.61,
+     "M": 9.84,
+     "L": 10.31,
+     "XL": 10.79,
+     "XXL": 11.26,
+     "3XL": 11.73,
+     "4XL": 12.2,
+     "5XL": 12.68,
+     "6XL": 13.15
+    }
+   },
+   "body": {},
+   "length": "Hip",
+   "cut": "Oversized",
+   "name": "All-over print oversized cotton tee"
+  },
+  "croptee": {
+   "garment": {
+    "length": {
+     "XS": 17.32,
+     "S": 17.72,
+     "M": 18.31,
+     "L": 18.7,
+     "XL": 19.09,
+     "XXL": 19.49
+    },
+    "width": {
+     "XS": 18.7,
+     "S": 19.69,
+     "M": 20.67,
+     "L": 21.65,
+     "XL": 22.64,
+     "XXL": 23.62
+    }
+   },
+   "body": {},
+   "length": "Cropped",
+   "cut": "Relaxed",
+   "name": "AS Colour 4062 crop tee"
+  },
+  "yogashorts": {
+   "garment": {},
+   "body": {
+    "waist": {
+     "XS": 25.2,
+     "S": 26.77,
+     "M": 28.35,
+     "L": 31.5,
+     "XL": 34.65
+    },
+    "hips": {
+     "XS": 35.43,
+     "S": 37.01,
+     "M": 38.58,
+     "L": 41.73,
+     "XL": 44.88
+    }
+   },
+   "length": "Shorts",
+   "cut": "Fitted",
+   "name": "All-over print yoga shorts"
+  },
+  "cap": {
+   "garment": {
+    "head": {
+     "One size": [
+      20.47,
+      24.41
+     ]
+    }
+   },
+   "body": {},
+   "length": null,
+   "cut": null,
+   "name": "Yupoong 6245CM dad hat"
+  },
+  "beanie": {
+   "garment": {
+    "head": {
+     "One size": [
+      20.75,
+      23.0
+     ]
+    }
+   },
+   "body": {},
+   "length": null,
+   "cut": null,
+   "name": "Yupoong 1501KC cuffed beanie"
+  },
+  "tote": {
+   "garment": {},
+   "body": {},
+   "length": null,
+   "cut": null,
+   "name": "AS Colour 1001 cotton tote"
+  }
+ }
+}

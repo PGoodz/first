@@ -2113,6 +2113,254 @@
    }
   }
  },
+ "aop": {
+  "name": "All-over print oversized cotton tee",
+  "label": "All-over tee",
+  "views": [
+   "front",
+   "back",
+   "side"
+  ],
+  "available": [
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/aop/black-front.jpg",
+     "area": [
+      130.4,
+      0.0,
+      539.2,
+      693.3
+     ],
+     "ppc": 6.065,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/aop/black-back.jpg",
+     "area": [
+      130.4,
+      0.0,
+      539.2,
+      693.3
+     ],
+     "ppc": 6.065,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/aop/black-side.jpg",
+     "area": [
+      98.7,
+      227.7,
+      602.7,
+      344.5
+     ],
+     "ppc": 6.779,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/aop/white-front.jpg",
+     "area": [
+      130.4,
+      0.0,
+      539.2,
+      693.3
+     ],
+     "ppc": 6.065,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/aop/white-back.jpg",
+     "area": [
+      130.4,
+      0.0,
+      539.2,
+      693.3
+     ],
+     "ppc": 6.065,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "side": {
+     "src": "assets/blanks/aop/white-side.jpg",
+     "area": [
+      98.7,
+      227.7,
+      602.7,
+      344.5
+     ],
+     "ppc": 6.779,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "croptee": {
+  "name": "AS Colour 4062 crop tee",
+  "label": "Crop tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "available": [
+   {
+    "name": "Bubblegum",
+    "hex": "#ffc5d4"
+   },
+   {
+    "name": "Hazy Pink",
+    "hex": "#cba59b"
+   },
+   {
+    "name": "Pale Pink",
+    "hex": "#ffd4c5"
+   },
+   {
+    "name": "Black",
+    "hex": "#151515"
+   },
+   {
+    "name": "Bone",
+    "hex": "#ebe0d2"
+   },
+   {
+    "name": "Ecru",
+    "hex": "#fffbf2"
+   },
+   {
+    "name": "Mineral",
+    "hex": "#8fa7a6"
+   },
+   {
+    "name": "Natural",
+    "hex": "#fffaed"
+   },
+   {
+    "name": "Orchid",
+    "hex": "#efe2e7"
+   },
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/croptee/black-front.jpg",
+     "area": [
+      212.8,
+      207.2,
+      375.2,
+      375.2
+     ],
+     "ppc": 14.761,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/croptee/black-back.jpg",
+     "area": [
+      204.0,
+      116.8,
+      391.2,
+      391.2
+     ],
+     "ppc": 15.412,
+     "size": [
+      800,
+      800
+     ]
+    }
+   },
+   "white": {
+    "front": {
+     "src": "assets/blanks/croptee/white-front.jpg",
+     "area": [
+      212.8,
+      207.2,
+      375.2,
+      375.2
+     ],
+     "ppc": 14.761,
+     "size": [
+      800,
+      800
+     ]
+    },
+    "back": {
+     "src": "assets/blanks/croptee/white-back.jpg",
+     "area": [
+      204.0,
+      116.8,
+      391.2,
+      391.2
+     ],
+     "ppc": 15.412,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
+ "yogashorts": {
+  "name": "All-over print yoga shorts",
+  "label": "Shorts",
+  "views": [
+   "front"
+  ],
+  "available": [
+   {
+    "name": "White",
+    "hex": "#ffffff"
+   }
+  ],
+  "colours": {
+   "black": {
+    "front": {
+     "src": "assets/blanks/yogashorts/black-front.jpg",
+     "area": [
+      0.0,
+      247.2,
+      800.0,
+      306.4
+     ],
+     "ppc": 6.701,
+     "size": [
+      800,
+      800
+     ]
+    }
+   }
+  }
+ },
  "cap": {
   "name": "Yupoong 6245CM dad hat",
   "label": "Dad cap",

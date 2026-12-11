@@ -8,7 +8,7 @@
     "shippingNote": "Free shipping in Canada over $120",
     "productionNote": "Printed to order in Toronto, ships in 5 to 7 days",
     "exchangeNote": "Exchanges within 30 days",
-    "checkoutApi": "",
+    "checkoutApi": "https://straightgoodz-checkout.pgoodman.workers.dev",
     "shippingFlat": 12,
     "freeShippingOver": 120,
     "gateHash": "b2f81038025432a55f0e224776297721f528bb3c1bfa099ddd7afa3d80bf1a38"

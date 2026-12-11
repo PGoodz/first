@@ -30,6 +30,9 @@ assets/blanks/        generated unprinted blank photos, used by the admin's prin
 assets/logos/         logo files
 tools/mockups.py      the photo generator (see "Product photos")
 tools/printful_sync.py   pushes the catalogue into a Printful store (see "Fulfilment with Printful")
+tools/art/            drawn artwork: the Moth Boy print and the Bats & Subs pattern (see "Drawn artwork")
+assets/print/         print-ready files, cropped, that Printful fetches for sync and model photos
+assets/campaign/      Printful's model photos of a product, from `tools/mockups.py --campaign`
 worker/               Cloudflare Worker: Square checkout + automatic Printful orders (see worker/README.md)
 .github/workflows/build.yml   regenerates photos and deploys on every push to main
 ```
@@ -148,7 +151,28 @@ Inside the script, `BLANKS` names the Printful product behind each garment type 
 | varsity | AWDis JH043 heavyweight letterman jacket |
 | cap | Yupoong 6245CM dad hat |
 | beanie | Yupoong 1501KC cuffed beanie |
+| croptee | AS Colour 4062 women's crop tee |
+| yogashorts | Printful all-over print yoga shorts (cut and sewn; legs and waistband are separate print files) |
 | tote | AS Colour 1001 carrie tote |
 | sticker | drawn by the script |
 
 If you print with Printful, these are the exact products to order on. If you print elsewhere, the photos still show the right garment shape and print size.
+
+Cut-and-sew blanks (`aop`, `yogashorts`) are rendered by Printful's mockup generator from the print files, which it fetches from the public repo: set `PRINT_FILE_BASE` to the raw URL of the branch you pushed when you run the generator somewhere other than `main`. A blank can name `mockup_groups` to pick Printful's shot style (the shorts use `Flat`, to match the ghost photos) and `extra_placements` for print files that are not a view, like the shorts' waistband (`belt_front`, `belt_back` in the product's `prints`).
+
+### Model photos
+
+```
+python3 tools/mockups.py --campaign moth-boy-crop bats-subs-shorts
+```
+
+asks Printful's mockup generator for every "Women's" and "Women's Lifestyle" style the blank offers and saves the photos to `assets/campaign/`. They are Printful's models in Printful's settings: useful for the lookbook and social, but you get whoever they photographed. Needs the print files to be public, like the all-over tees.
+
+## Drawn artwork
+
+Two prints are drawn by scripts in `tools/art/`, as SVG rendered with the headless Chromium that ships with Playwright (`require('playwright')` must work; the fonts are Barlow Condensed, the site's headline face, bundled as `.woff`):
+
+- `moth_boy.py` writes `assets/logos/moth-boy-on-black.png` and `moth-boy-on-white.png`: the MOTH BOY headline, a red panel with the moth (feathered antennae, glowing eyes, eyespots on the wings) and the stacked wordmark. Black, white and red.
+- `bats_subs_pattern.py` writes `assets/logos/bats-subs.png` (7050 × 2700, the shorts' legs) and `bats-subs-belt.png` (3000 × 1050, the waistband): bats, kettlebells on skulls, skulls, dumbbells, plates, chains, pentagrams, moons and sparkles, with the raccoon and subwoofers. Bone white and red on black. Change the motif lists or counts in `scatter()` to re-mix it; the seeds keep a run reproducible.
+
+Run either script and commit the PNGs; the workflow does not re-draw them.

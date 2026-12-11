@@ -22,7 +22,7 @@ Print placement is in centimetres: `w` is the print width (or height when fit is
 `y` the distance from the top of the blank's print area, `x` the horizontal anchor as a
 fraction of the print area (0.5 = centre, 0.76 = wearer's left chest).
 """
-import json, os, sys, hashlib, io, math, urllib.request
+import json, os, sys, hashlib, io, math, urllib.request, urllib.error
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,7 +65,8 @@ BLANKS = {
     "croptee":     {"pid": 636,  "name": "AS Colour 4062 crop tee", "label": "Crop tee",
                     "views": {"front": "front", "back": "back"}},
     "yogashorts":  {"pid": 281,  "name": "All-over print yoga shorts", "label": "Shorts",
-                    "views": {"front": "default"}, "extra_placements": ["belt_front", "belt_back"], "mockup_api": True},   # cut-and-sew: the legs are one print file, the waistband another
+                    "views": {"front": "default"}, "extra_placements": ["belt_front", "belt_back"], "mockup_api": True,
+                    "mockup_groups": ["Flat"]},   # cut-and-sew: the legs are one print file, the waistband another; Printful's default shot is on a model, the flat one matches the site
     "cap":         {"pid": 206,  "name": "Yupoong 6245CM dad hat", "label": "Dad cap",
                     "views": {"front": "embroidery_front_large", "back": "embroidery_back"}},
     "beanie":      {"pid": 266,  "name": "Yupoong 1501KC cuffed beanie", "label": "Beanie",
@@ -361,8 +362,13 @@ def mockup_task(blank, vid, files, option_groups=None):
         return json.load(open(cache))
     body = {"variant_ids": [vid], "format": "jpg", "files": files}
     if option_groups: body["option_groups"] = list(option_groups)
-    task = api_post(f"/mockup-generator/create-task/{blank['pid']}", body)["result"]
     import time
+    for attempt in range(4):
+        try:
+            task = api_post(f"/mockup-generator/create-task/{blank['pid']}", body)["result"]; break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 3: raise
+            time.sleep(40)   # over Printful's two-tasks-a-minute limit: wait and try again
     for _ in range(40):
         time.sleep(6)
         res = json.load(urllib.request.urlopen(urllib.request.Request(API + f"/mockup-generator/task?task_key={task['task_key']}",
@@ -378,7 +384,7 @@ def compose_api(pid, colour):
     the print files, which must be public. Returns {view: image} for front and back, on the studio backdrop."""
     spec = PRODUCTS[pid]; blank = BLANKS[spec["blank"]]
     vid, files = task_files(pid, colour)
-    res = mockup_task(blank, vid, files)
+    res = mockup_task(blank, vid, files, blank.get("mockup_groups"))
     out = {}
     for m in res["mockups"]:
         out.setdefault("front", m["mockup_url"])

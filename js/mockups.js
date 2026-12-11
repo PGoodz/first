@@ -562,5 +562,33 @@ const MOCKUPS = {
     "back": "assets/mockups/aop-tee-red-white/white-back"
    }
   }
+ },
+ "moth-boy-crop": {
+  "blank": "AS Colour 4062 crop tee",
+  "views": [
+   "front",
+   "back"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/moth-boy-crop/black-front",
+    "back": "assets/mockups/moth-boy-crop/black-back"
+   },
+   "white": {
+    "front": "assets/mockups/moth-boy-crop/white-front",
+    "back": "assets/mockups/moth-boy-crop/white-back"
+   }
+  }
+ },
+ "bats-subs-shorts": {
+  "blank": "All-over print yoga shorts",
+  "views": [
+   "front"
+  ],
+  "colours": {
+   "black": {
+    "front": "assets/mockups/bats-subs-shorts/black-front"
+   }
+  }
  }
 };

@@ -37,3 +37,9 @@ Then put the worker URL in the admin page (Site & checkout > Checkout worker URL
 `node worker/test/run.mjs` runs the worker against fake Square and Printful servers: checkout pricing, cart validation, CORS, webhook signature, Printful order creation and idempotency.
 
 For a live test without charging a card, set `SQUARE_ENV = "sandbox"` in `wrangler.toml` and use a sandbox access token and location; Square's sandbox checkout accepts test card 4111 1111 1111 1111.
+
+## Apple Pay and Google Pay
+
+The payment links ask Square for Apple Pay and Google Pay (`accepted_payment_methods` in `src/index.js`). Square shows each button only on devices that support it (Apple Pay in Safari on Apple devices, Google Pay in Chrome and on Android), and only if the method is also on for the account: Square Dashboard > Payment Links > Settings > General. Apple Pay needs no domain verification here, because the checkout page is Square's.
+
+Switches in `wrangler.toml`: `APPLE_PAY` and `GOOGLE_PAY` (`"0"` hides one), `AFTERPAY` (`"1"` once Square has approved the account for Afterpay in the Dashboard). Cash App Pay and bank transfers are for US sellers only. Square's sandbox shows cards only, so test the wallets on the live checkout with a small order. After changing the worker, redeploy it: `npx wrangler deploy` from this folder.

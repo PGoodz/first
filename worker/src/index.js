@@ -4,7 +4,8 @@
  * Two jobs, both tiny, both things a static site cannot do on its own:
  *
  *   POST /checkout          cart -> Square payment link. Prices come from the live catalogue, never
- *                           from the browser. Square collects card, address and tax; the buyer lands
+ *                           from the browser. Square collects card (or Apple Pay / Google Pay), address
+ *                           and tax; the buyer lands
  *                           back on the site when paid.
  *   POST /webhooks/square   Square tells us a payment completed -> we read the order and create the
  *                           matching Printful order (recipient + items by external variant id).
@@ -83,6 +84,14 @@ async function checkout(request, env) {
       enable_coupon: false,
       redirect_url: `${site}/?paid=1`,
       ...(env.SUPPORT_EMAIL ? { merchant_support_email: env.SUPPORT_EMAIL } : {}),
+      // wallets on Square's checkout page: on unless switched off in wrangler.toml. Square shows each button only
+      // on devices that support it, and only if the method is also on in the Square Dashboard
+      // (Payment Links > Settings). Afterpay is opt-in: the seller must be approved for it in the Dashboard first.
+      accepted_payment_methods: {
+        apple_pay: env.APPLE_PAY !== "0",
+        google_pay: env.GOOGLE_PAY !== "0",
+        ...(env.AFTERPAY === "1" ? { afterpay_clearpay: true } : {}),
+      },
       ...(shipping ? { shipping_fee: { name: "Shipping", charge: { amount: shipping, currency } } } : {}),
     },
   };

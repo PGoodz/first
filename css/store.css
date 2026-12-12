@@ -566,6 +566,7 @@ section{position:relative}
 .ship-bar span{display:block;height:100%;background:var(--red-2);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--ease)}
 .ship-meter.is-done .ship-bar span{background:#3fb56a}
 .cart-line{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2)}
+.pay-note{margin:-2px 0 0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--ink-3);letter-spacing:.02em}
 .cart-recs{padding:8px 20px 18px}
 .recs-title{margin:10px 0 10px;font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
 .mini{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}

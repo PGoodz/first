@@ -26,9 +26,11 @@ const pfMap = { store_id: "14218236", variants: {
 } };
 const site = await serve((m, u) => u === "/data/catalogue.json" ? { body: cat } : u === "/data/printful.json" ? { body: pfMap } : { status: 404, body: {} });
 const squareOrders = {};
+let lastLink = null;
 const sq = await serve((m, u, b) => {
   calls.push(["square", m, u]);
   if (m === "POST" && u === "/v2/online-checkout/payment-links") {
+    lastLink = b;
     const id = "ORD" + Object.keys(squareOrders).length;
     squareOrders[id] = { id, ...b.order, total_money: { amount: 0, currency: "CAD" },
       fulfillments: [{ type: "SHIPMENT", shipment_details: { recipient: { display_name: "Pat Goodman", email_address: "pat@example.com", phone_number: "4165551234",
@@ -68,6 +70,9 @@ check("CORS header echoes the site", r.headers.get("Access-Control-Allow-Origin"
 const order = squareOrders[j.order_id];
 check("line items carry sku metadata", order.line_items[0].metadata.sku === "rac-tee--black--L" && order.line_items[1].metadata.sku === "lfdg-hoodie--grey--M");
 check("prices in cents from the catalogue", order.line_items[0].base_price_money.amount === Math.round(p1.price * 100));
+const wallets = lastLink.checkout_options.accepted_payment_methods || {};
+check("checkout offers Apple Pay and Google Pay", wallets.apple_pay === true && wallets.google_pay === true, JSON.stringify(wallets));
+check("Afterpay stays off unless switched on", !("afterpay_clearpay" in wallets));
 
 // 2. small cart pays shipping
 r = await worker.fetch(new Request("https://checkout.example/checkout", { method: "POST", body: JSON.stringify({ items: [{ id: "sticker-pack", colour: "black", qty: 1 }] }) }), env, ctx);

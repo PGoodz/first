@@ -14,3 +14,6 @@ SQUARE_LOCATION_ID = ""            # Square dashboard > Locations, or set-up scr
 PRINTFUL_STORE_ID = "14218236"     # orders are created with catalog variant ids against this store
 PRINTFUL_AUTO_CONFIRM = "0"        # "1" sends orders to production at once; "0" leaves them as drafts to approve
 SUPPORT_EMAIL = ""
+APPLE_PAY = "1"                    # Apple Pay on Square's checkout page ("0" to hide it)
+GOOGLE_PAY = "1"                   # Google Pay on Square's checkout page ("0" to hide it)
+AFTERPAY = "0"                     # "1" once Square has approved the account for Afterpay (Square Dashboard)

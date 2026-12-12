@@ -43,3 +43,14 @@ For a live test without charging a card, set `SQUARE_ENV = "sandbox"` in `wrangl
 The payment links ask Square for Apple Pay and Google Pay (`accepted_payment_methods` in `src/index.js`). Square shows each button only on devices that support it (Apple Pay in Safari on Apple devices, Google Pay in Chrome and on Android), and only if the method is also on for the account: Square Dashboard > Payment Links > Settings > General. Apple Pay needs no domain verification here, because the checkout page is Square's.
 
 Switches in `wrangler.toml`: `APPLE_PAY` and `GOOGLE_PAY` (`"0"` hides one), `AFTERPAY` (`"1"` once Square has approved the account for Afterpay in the Dashboard). Cash App Pay and bank transfers are for US sellers only. Square's sandbox shows cards only, so test the wallets on the live checkout with a small order. After changing the worker, redeploy it: `npx wrangler deploy` from this folder.
+
+## Live status (2026-12-11)
+
+- Square is on **production** (location `LGGAMC16089YM`), with Apple Pay and Google Pay on, and the
+  `payment.updated` / `payment.created` webhook registered to `/webhooks/square`.
+- Paid orders go to Printful as drafts (`PRINTFUL_AUTO_CONFIRM = "0"`): approve them in Printful.
+- The Printful private token "Straight Goodz checkout" (scope: manage orders) **expires 2027-12-11**.
+  A calendar reminder is set for 2027-12-08. Renew with a new token, then `npx wrangler secret put PRINTFUL_TOKEN`.
+- The Square production access token does not expire. Replace it in the Square Developer console if it ever leaks,
+  then rerun `finish-square.ps1`.
+- `finish-square.ps1` redoes the whole switch from a `SECRETS.txt` file (see the top of the script).

@@ -2,3 +2,4 @@
 node_modules/
 tools/.cache/
 __pycache__/
+worker/finish-square.log

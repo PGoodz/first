@@ -8,9 +8,9 @@ compatibility_date = "2025-04-01"
 SITE_URL = "https://pgoodz.github.io/first"   # switch to the custom domain once it is live
 # origins allowed to call /checkout (comma separated); add the github.io address while the domain is pending
 ALLOWED_ORIGINS = "https://merch.straightgoodz.ca,https://store.straightgoodz.ca,https://pgoodz.github.io"
-SQUARE_ENV = "production"          # "sandbox" while testing with a sandbox token
+SQUARE_ENV = "production"          # live payments since 2026-12-11 ("sandbox" only with a sandbox token)
 SQUARE_VERSION = "2025-04-16"
-SQUARE_LOCATION_ID = ""            # Square dashboard > Locations, or set-up script fills it in
+SQUARE_LOCATION_ID = "LGGAMC16089YM"            # live Square location (set by finish-square.ps1)
 PRINTFUL_STORE_ID = "14218236"     # orders are created with catalog variant ids against this store
 PRINTFUL_AUTO_CONFIRM = "0"        # "1" sends orders to production at once; "0" leaves them as drafts to approve
 SUPPORT_EMAIL = ""

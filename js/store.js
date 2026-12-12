@@ -258,11 +258,12 @@ function renderPanel() {
     <div class="fgroup"><h4>Width · cut</h4><div class="fchips">${Object.entries(CUTS).map(([k, v]) => chip("cut", k, k, v)).join("")}</div></div>
     <div class="fgroup"><h4>Colour</h4><div class="fchips">${colourKeys.map(k => chip("colours", k, `<span class="dot dot--${k}" style="background:${COLOURS[k].hex}"></span>${esc(COLOURS[k].label)}`)).join("")}</div></div>
     <div class="fgroup"><h4>Drop</h4><div class="fchips">${Object.entries(COLLECTIONS).map(([k, v]) => chip("collections", k, esc(v))).join("")}</div></div>
-    ${STYLES().length ? `<div class="fgroup"><h4>Style</h4><div class="fchips">${STYLES().map(k => chip("styles", k, esc(k))).join("")}</div></div>` : ""}
+    ${STYLES().length ? `<div class="fgroup"><h4>Style</h4><div class="fchips">${STYLES().map(k => chip("styles", k, esc(titleCase(k)))).join("")}</div></div>` : ""}
     <div class="fgroup"><h4>Price</h4><div class="fchips">${Object.entries(PRICE).map(([k, v]) => chip("price", k, v[2])).join("")}</div></div>`;
 }
 /* Styles are free tags on products ("styles": ["rave", "street"]); the filter appears once any product has one. */
 const STYLES = () => [...new Set(PRODUCTS.flatMap(p => p.styles || []))].sort();
+const titleCase = s => String(s).replace(/\b\w/g, c => c.toUpperCase());
 function refreshShop() { renderChips(); renderPanel(); renderGrid(); }
 function setGender(g) {
   F.gender = g;
@@ -379,7 +380,7 @@ const SHOP_BY_DEFAULT = [
   { label: "Men", fit: "men", img: "assets/models/aop-m-redblack-front-1-m.jpg" },
   { label: "Hoodies", cat: "hoodies", img: "assets/models/painted-subs-1-m.jpg" },
   { label: "Tees", cat: "tees", img: "assets/models/rac-barrier-1-m.jpg" },
-  { label: "Moth Boy drop", collection: "mothboy", img: "assets/models/moth-boy-fit-2-m.jpg" },
+  { label: "Day series", style: "day series", img: "assets/models/trunks-pool-1-m.jpg" },
   { label: "Late Night series", colour: "blackout", img: "assets/mockups/lfdg-hoodie/blackout-back-m.jpg", product: true },
 ];
 let TILES = [];
@@ -705,6 +706,12 @@ function applyCopy() {
   }
   $$("[data-ig]").forEach(a => { if (CONFIG.instagram) a.href = CONFIG.instagram; });
   set("#annShip", CONFIG.shippingNote); set("#annMade", CONFIG.productionNote); set("#annEx", CONFIG.exchangeNote);
+  const ship = $("#helpShipping");
+  if (ship) ship.innerHTML = [CONFIG.productionNote && `<p>${esc(CONFIG.productionNote)}.</p>`,
+    CONFIG.shippingFlat != null && `<p>Shipping in Canada is a flat ${money(+CONFIG.shippingFlat)}${CONFIG.freeShippingOver ? `, free on orders over ${money(+CONFIG.freeShippingOver)}` : ""}. Your cart shows how close you are.</p>`,
+    `<p>Orders ship across Canada and the US. You get an email when yours is on its way.</p>`].filter(Boolean).join("");
+  const ret = $("#helpReturns");
+  if (ret) ret.innerHTML = `<p>${esc(CONFIG.exchangeNote || "Exchanges within 30 days")}. </p><p>Message us on Instagram with your order number to start one.</p>`;
   const notes = $("#pmNotes");
   if (notes) notes.innerHTML = [CONFIG.shippingNote, CONFIG.productionNote, CONFIG.exchangeNote].filter(Boolean).map(n => `<li>${esc(n)}</li>`).join("");
 }
@@ -812,6 +819,10 @@ async function boot() {
     if (cc) { setCardColour(cc.closest(".pcard").dataset.id, cc.dataset.cardcolour); return; }
     const ta = t.closest("[data-toast-act]");
     if (ta) { const f = $("#toast")._act; $("#toast").classList.remove("is-on"); if (f) f(); return; }
+    const sb = t.closest("[data-shop]");
+    if (sb) { e.preventDefault(); const [k, v] = sb.dataset.shop.split(":"); applyTile({ [k]: v }); refreshShop(); shop.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); return; }
+    const hl = t.closest("[data-help]");
+    if (hl) { const d = document.getElementById(hl.dataset.help); if (d) d.open = true; return; }
     const tile = t.closest("[data-tile]");
     if (tile) { applyTile(TILES[+tile.dataset.tile]); refreshShop(); shop.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); return; }
     const chip = t.closest("#catChips [data-filter]");

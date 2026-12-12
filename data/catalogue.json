@@ -516,7 +516,13 @@
             "y": 4
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/lockup-studio-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "lfdg-hoodie",
@@ -699,7 +705,13 @@
             "fit": "h"
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/zip-dock-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "stacked-crew",
@@ -749,7 +761,13 @@
             "fit": "h"
           }
         ]
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/crew-diner-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "tonal-crew",
@@ -947,6 +965,9 @@
           "src": "assets/models/moth-boy-fit-2",
           "colour": "black"
         }
+      ],
+      "styles": [
+        "day series"
       ]
     },
     {
@@ -1008,6 +1029,9 @@
           "src": "assets/models/moth-boy-fit-2",
           "colour": "black"
         }
+      ],
+      "styles": [
+        "day series"
       ]
     },
     {
@@ -1067,6 +1091,9 @@
           "src": "assets/models/trunks-pool-1",
           "colour": "black"
         }
+      ],
+      "styles": [
+        "day series"
       ]
     },
     {
@@ -1862,7 +1889,13 @@
           }
         ],
         "back": []
-      }
+      },
+      "models": [
+        {
+          "src": "assets/models/cap-festival-1",
+          "colour": "black"
+        }
+      ]
     },
     {
       "id": "beanie",
@@ -1971,7 +2004,7 @@
       "badge": "OG",
       "stage": "",
       "placement": "Die-cut vinyl",
-      "desc": "3-inch die-cut vinyl sticker.",
+      "desc": "The 2017 stacked wordmark from the Instagram days as a 3-inch die-cut vinyl sticker. For laptops, crates, flight cases and water bottles.",
       "paymentLink": "",
       "prints": {
         "front": [
@@ -1991,7 +2024,7 @@
       "colour": "black",
       "face": "front",
       "bg": "#d9321f",
-      "title": "Bass face",
+      "title": "Day series",
       "photo": "assets/models/moth-boy-fit-1",
       "also": [
         "bats-subs-shorts"

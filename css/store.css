@@ -470,6 +470,28 @@ section{position:relative}
 
 /* ---------- footer ---------- */
 .site-footer{background:var(--bg)}
+.help{padding:clamp(70px,10vh,120px) var(--pad);background:var(--bg)}
+.help-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,72px);align-items:start}
+.help-head h2{font-size:clamp(40px,5vw,72px);margin-bottom:12px}
+.help-head a{color:var(--red-2)}
+.help-list{border-top:1px solid var(--line)}
+.help-list details{border-bottom:1px solid var(--line)}
+.help-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 2px;font-family:var(--head);font-weight:800;font-size:clamp(20px,2vw,26px);text-transform:uppercase;letter-spacing:.02em}
+.help-list summary::-webkit-details-marker{display:none}
+.help-list summary::after{content:"+";font-family:var(--body);font-weight:400;font-size:26px;color:var(--ink-3);transition:transform .3s var(--ease)}
+.help-list details[open] summary::after{transform:rotate(45deg);color:var(--red-2)}
+.help-list summary:hover{color:var(--red-2)}
+.help-a{padding:0 2px 18px;color:var(--ink-2);font-size:15px;max-width:640px}
+.help-a p{margin:0 0 10px}
+.help-a b{color:var(--ink)}
+.foot-grid{max-width:var(--max);margin:0 auto;padding:44px var(--pad) 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.foot-brand .muted{max-width:280px;margin:14px 0 0}
+.foot-col{display:grid;gap:9px;align-content:start}
+.foot-col h4{margin:0 0 6px;font-family:var(--head);font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3)}
+.foot-col a{color:var(--ink-2);text-decoration:none;font-size:14px}
+.foot-col a:hover{color:var(--ink)}
+.foot-legal{max-width:var(--max);margin:0 auto;padding:12px var(--pad) 30px;border-top:1px solid var(--line)}
+@media (max-width:900px){.help-inner{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1 / -1}}
 .foot-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:30px var(--pad);max-width:var(--max);margin:0 auto}
 .foot-logo{height:40px;width:auto}
 .foot-links{display:flex;gap:20px;margin-left:auto;font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:.12em;text-transform:uppercase}

@@ -415,6 +415,66 @@
       "scene": "A rooftop pool day party in Toronto in summer: turquoise pool, a DJ booth and sound-system speakers at the pool edge, the CN Tower on the skyline behind, bright afternoon sun.",
       "pose": "Standing at the edge of the pool facing camera, shirtless, sunglasses pushed up on his head, one hand holding a drink can, the full front of the swim trunks clearly visible, knee-up framing.",
       "garment": "the all-over-print swim trunks in the reference photos, with the pattern exactly as shown"
+    },
+    {
+      "id": "lockup-studio",
+      "products": [
+        "lockup-hoodie"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "person": "a Korean woman in her twenties with a sleek black bob and small silver hoops",
+      "scene": "A small music studio at night: a mixing desk, studio monitors and a synth, warm desk lamp and red LED light.",
+      "pose": "Sitting sideways on a studio chair turned toward camera, one arm resting on the desk, the full chest print of the hoodie clearly visible, waist-up framing.",
+      "garment": "the black heavyweight pullover hoodie in the reference photos, hood down"
+    },
+    {
+      "id": "zip-dock",
+      "products": [
+        "zip-hoodie"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "person": "a white man in his thirties with a trimmed red beard and a black beanie",
+      "scene": "The loading dock behind a club at night: road cases and speaker cabinets being loaded, sodium street light and a red tail light glow.",
+      "pose": "Standing beside a stack of flight cases, looking at camera, the zip hoodie half zipped with the chest print visible, black cargo pants, knee-up framing.",
+      "garment": "the black heavyweight full-zip hoodie in the reference photos"
+    },
+    {
+      "id": "cap-festival",
+      "products": [
+        "dad-cap"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "person": "a Filipina woman in her twenties with long dark hair in a low ponytail",
+      "scene": "An outdoor bass music festival on a sunny afternoon, a sound-system stage and a happy crowd softly blurred behind her.",
+      "pose": "Smiling at camera, the cap worn forward with the embroidered front clearly visible, a plain black tank top, chest-up framing.",
+      "garment": "the black dad cap in the reference photos with its embroidery exactly as shown"
+    },
+    {
+      "id": "crew-diner",
+      "products": [
+        "stacked-crew"
+      ],
+      "colour": "black",
+      "views": [
+        "front",
+        "back"
+      ],
+      "person": "a Black man in his twenties with short twists and a small gold stud earring",
+      "scene": "A late-night diner booth after a show, neon sign glow through the window, chrome and red vinyl seats.",
+      "pose": "Sitting in the booth facing camera, forearms on the table, the full chest print of the crewneck clearly visible, waist-up framing.",
+      "garment": "the black heavyweight crewneck sweatshirt in the reference photos"
     }
   ]
 }

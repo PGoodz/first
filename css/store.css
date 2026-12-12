@@ -702,3 +702,14 @@ section{position:relative}
 .gate-err{margin:14px 0 0;color:var(--red-2);font-size:14px}
 .gate.is-shake .gate-card{animation:gateShake .4s var(--ease)}
 @keyframes gateShake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* sizes not made in the chosen colour, and the sleeve number question */
+.opt button.is-off,.opt button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.pm-number{border:1px solid var(--line);padding:14px;margin:0 0 14px;transition:border-color .2s}
+.pm-number.is-missing{border-color:var(--red-2);animation:gateShake .4s var(--ease)}
+.num-ask{display:flex;gap:8px;flex-wrap:wrap}
+.num-pick{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px}
+.num-pick span{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.num-pick select,.look-num select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line-2);padding:10px 12px;font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.04em}
+.look-num select{padding:7px 9px;font-size:13px}
+.num-note{width:100%;margin:2px 0 0;font-size:13px;color:var(--ink-3)}

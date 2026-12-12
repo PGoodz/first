@@ -174,7 +174,7 @@ def sync(only=None, dry=False):
     if not dry and not STORE_ID:
         print("PRINTFUL_STORE_ID is not set: pass the id of your Manual order / API store (see the docstring)."); sys.exit(1)
     existing = {} if dry else existing_products()
-    todo = [p for p in M.CATALOGUE["products"] if not p.get("hidden") and (not only or p["id"] in only)]
+    todo = [p for p in M.CATALOGUE["products"] if not p.get("hidden") and p.get("fulfil") != "self" and (not only or p["id"] in only)]
     created = updated = skipped = failed = 0
     for spec in todo:
         for colour in spec["colours"]:

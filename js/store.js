@@ -47,6 +47,33 @@ const photoAlt = (p, colour, view) => `${p.name} in ${COLOURS[colour].label}, ${
 const models = (p, colour) => p.models.filter(m => !m.colour || m.colour === colour);
 const modelAlt = (p, colour) => `${p.name} in ${COLOURS[colour].label}, worn`;
 const FIT_LABEL = { women: "Women's", men: "Men's", unisex: "Unisex" };
+/* Sizes a product is made in for a colour ("unavailable": {"white": ["XXL"]} in the catalogue). */
+const offered = (p, colour) => p.sizes ? p.sizes.filter(z => !(((p.unavailable || {})[colour]) || []).includes(z)) : null;
+const fixSize = (p, colour, size) => { const ok = offered(p, colour); if (!ok) return null; return ok.includes(size) ? size : ok[ok.length - 1] || null; };
+/* Numbered pieces ("sleeveNumber" in the catalogue): the buyer is asked for a sleeve number, and each number is sold once. */
+const numbered = p => !!(p && p.sleeveNumber);
+const TAKEN = {};
+async function loadTaken(id) {
+  if (!CONFIG.checkoutApi) return;
+  try { const r = await fetch(CONFIG.checkoutApi.replace(/\/$/, "") + "/numbers?product=" + encodeURIComponent(id), { cache: "no-store" }); if (r.ok) TAKEN[id] = (await r.json()).taken || []; } catch {}
+}
+function numberOptions(p, chosen, ignoreLine) {
+  const cfg = p.sleeveNumber, taken = new Set(TAKEN[p.id] || []);
+  const inCart = new Set(cart.filter(l => l !== ignoreLine && l.id === p.id && l.num != null).map(l => l.num));
+  const out = [];
+  for (let n = +cfg.min; n <= +cfg.max; n++) {
+    const t = taken.has(n), c = inCart.has(n);
+    out.push(`<option value="${n}" ${t || c ? "disabled" : ""} ${chosen === n ? "selected" : ""}>${n}${t ? " · taken" : c ? " · in your cart" : ""}</option>`);
+  }
+  return out.join("");
+}
+function numberHTML(p, st) {
+  const cfg = p.sleeveNumber, total = +cfg.max - +cfg.min + 1, free = total - (TAKEN[p.id] || []).length;
+  return `<span class="opt-label">Custom number on the sleeve?</span>
+    <div class="num-ask"><button type="button" data-wantnum="0" class="${st.wantNum === false ? "is-on" : ""}">No thanks</button><button type="button" data-wantnum="1" class="${st.wantNum === true ? "is-on" : ""}">Yes, add a number</button></div>
+    ${st.wantNum ? `<label class="num-pick"><span>Pick your number · ${cfg.min} to ${cfg.max}</span><select data-num><option value="">Choose a number</option>${numberOptions(p, st.num)}</select></label>
+    <p class="num-note">Each number goes on one jacket only. ${free} of ${total} still free.</p>` : ""}`;
+}
 
 /* ---------- swipe galleries ----------
    One horizontal scroll-snap track per gallery: swipe, trackpad, arrows or dots move between the
@@ -169,9 +196,10 @@ function cardMedia(p, colour) {
   return slider(slides, "pcard-media");
 }
 function quickAdd(p, colour) {
+  if (numbered(p)) return `<div class="qa"><button type="button" class="qa-one" data-open="${p.id}" data-colour="${colour}">Choose size + sleeve number</button></div>`;
   if (!p.sizes) return `<div class="qa"><button type="button" class="qa-one" data-qa="${p.id}" data-colour="${colour}" data-size="">Quick add · One size</button></div>`;
   const ys = yourSize(p);
-  return `<div class="qa"><span class="qa-label">Quick add</span><div class="qa-sizes">${p.sizes.map(z => `<button type="button" class="${z === ys ? "is-yours" : ""}" data-qa="${p.id}" data-colour="${colour}" data-size="${z}" aria-label="Add ${esc(p.name)} in size ${z}">${z}</button>`).join("")}</div></div>`;
+  return `<div class="qa"><span class="qa-label">Quick add</span><div class="qa-sizes">${offered(p, colour).map(z => `<button type="button" class="${z === ys ? "is-yours" : ""}" data-qa="${p.id}" data-colour="${colour}" data-size="${z}" aria-label="Add ${esc(p.name)} in size ${z}">${z}</button>`).join("")}</div></div>`;
 }
 function cardHTML(p, i) {
   const colour = cardState[p.id] && p.colours.includes(cardState[p.id]) ? cardState[p.id] : cardColour(p);
@@ -278,11 +306,13 @@ function colourPicker(p, current, attr) {
   return `<span class="opt-label">Colour · ${esc(COLOURS[current].label)}${how ? ` <span class="finish">${esc(how)}</span>` : ""}</span>` +
     p.colours.map(k => `<button type="button" class="sw ${k === current ? "is-on" : ""}" data-${attr}="${k}" aria-label="${esc(COLOURS[k].label)}" title="${esc(COLOURS[k].label)}"><span class="dot dot--${k}" style="background:${COLOURS[k].hex}"></span></button>`).join("");
 }
-function sizePicker(p, current, attr) {
+function sizePicker(p, current, attr, colour) {
   if (!p.sizes) return `<span class="opt-label">One size <button type="button" class="link" data-sizeguide>Fit guide</button></span>`;
   const chart = SIZES && SIZES.charts[chartOf(p)];
   return `<span class="opt-label">Size · ${FIT_LABEL[p.fit]} <button type="button" class="link" data-sizeguide>Size guide</button></span>` +
-    p.sizes.map(s => { const c = chart && chart.sizes[s]; return `<button type="button" class="${s === current ? "is-on" : ""}" data-${attr}="${s}" title="${c ? `US ${c.us} · IT ${c.it}` : ""}">${s}</button>`; }).join("");
+    p.sizes.map(s => { const c = chart && chart.sizes[s]; const off = colour && !offered(p, colour).includes(s);
+      return off ? `<button type="button" class="is-off" disabled aria-disabled="true" title="Not made in ${esc(COLOURS[colour].label)}">${s}</button>`
+        : `<button type="button" class="${s === current ? "is-on" : ""}" data-${attr}="${s}" title="${c ? `US ${c.us} · IT ${c.it}` : ""}">${s}</button>`; }).join("");
 }
 
 /* ---------- size guide: the blank's real measurements, plus US and Italian sizes ---------- */
@@ -331,7 +361,7 @@ function initStage() {
 }
 function setStageProduct(id) {
   const p = byId(id);
-  stage.id = id; stage.colour = p.colours[0]; stage.size = p.sizes ? p.sizes[1] || p.sizes[0] : null; stage.view = "front";
+  stage.id = id; stage.colour = p.colours[0]; stage.size = fixSize(p, stage.colour, p.sizes ? p.sizes[1] || p.sizes[0] : null); stage.view = "front";
   $$("#stageGarments [data-stage]").forEach(b => b.classList.toggle("is-on", b.dataset.stage === id));
   $("#stageCollection").textContent = `${CATS[p.cat]} · ${FIT_LABEL[p.fit]} · ${COLLECTIONS[p.collection]}`;
   $("#stageName").textContent = p.name;
@@ -358,7 +388,7 @@ function renderStageMedia(swap) {
 function renderStage() {
   const p = byId(stage.id);
   $("#stageColours").innerHTML = colourPicker(p, stage.colour, "scolour");
-  $("#stageSizes").innerHTML = sizePicker(p, stage.size, "ssize");
+  $("#stageSizes").innerHTML = sizePicker(p, stage.size, "ssize", stage.colour);
 }
 
 /* ---------- hero: three campaign photos (catalogue copy.heroPhotos, or the first lookbook photos) ---------- */
@@ -434,7 +464,8 @@ const lk = { i: -1, items: [] };
 function openLook(i) {
   const t = LOOKBOOK[i]; if (!t) return;
   lk.i = i;
-  lk.items = [t.id, ...(t.also || [])].map(byId).filter(Boolean).map(p => ({ id: p.id, colour: p.colours.includes(t.colour) ? t.colour : p.colours[0], size: yourSize(p) || null, on: true }));
+  lk.items = [t.id, ...(t.also || [])].map(byId).filter(Boolean).map(p => { const colour = p.colours.includes(t.colour) ? t.colour : p.colours[0]; return { id: p.id, colour, size: yourSize(p) && offered(p, colour).includes(yourSize(p)) ? yourSize(p) : null, on: true, num: undefined }; });
+  lk.items.filter(x => numbered(byId(x.id))).forEach(x => loadTaken(x.id).then(() => { if (!lookModal.hidden) renderLook(); }));
   const img = $("#lookImg"); const first = byId(t.id);
   img.src = t.photo ? `${t.photo}-m.jpg` : (cutout(t.id, t.colour, t.face) || photo(t.id, t.colour, t.face));
   img.alt = first ? modelAlt(first, t.colour) : "";
@@ -450,7 +481,8 @@ function closeLook() { lookModal.hidden = true; document.body.classList.remove("
 function renderLook() {
   $("#lookItems").innerHTML = lk.items.map((it, k) => {
     const p = byId(it.id); const chart = SIZES && SIZES.charts[chartOf(p)];
-    const sizes = p.sizes ? p.sizes.map(z => { const c = chart && chart.sizes[z]; return `<button type="button" class="${z === it.size ? "is-on" : ""}" data-lsize="${k}" data-v="${z}" title="${c ? `US ${c.us} · IT ${c.it}` : ""}">${z}</button>`; }).join("") : `<span class="look-one">One size</span>`;
+    const sizes = p.sizes ? offered(p, it.colour).map(z => { const c = chart && chart.sizes[z]; return `<button type="button" class="${z === it.size ? "is-on" : ""}" data-lsize="${k}" data-v="${z}" title="${c ? `US ${c.us} · IT ${c.it}` : ""}">${z}</button>`; }).join("") : `<span class="look-one">One size</span>`;
+    const num = numbered(p) ? `<div class="opt opt--sm look-num"><span class="opt-label">Custom number on the sleeve?</span><select data-lnum="${k}" aria-label="Sleeve number for ${esc(p.name)}"><option value="" ${it.num === undefined ? "selected" : ""}>Choose: number or no number</option><option value="none" ${it.num === null ? "selected" : ""}>No number</option>${numberOptions(p, it.num)}</select></div>` : "";
     const cols = p.colours.map(c => `<button type="button" class="sw ${c === it.colour ? "is-on" : ""}" data-lcol="${k}" data-v="${c}" aria-label="${esc(COLOURS[c].label)}" title="${esc(COLOURS[c].label)}"><span class="dot dot--${c}" style="background:${COLOURS[c].hex}"></span></button>`).join("");
     return `<div class="look-item ${it.on ? "" : "is-off"}" data-k="${k}">
       <label class="look-check"><input type="checkbox" data-lon="${k}" ${it.on ? "checked" : ""}><span class="sr-only">Include ${esc(p.name)}</span></label>
@@ -458,7 +490,7 @@ function renderLook() {
       <div class="look-info">
         <div class="look-name"><b>${esc(p.name)}</b><span>${money(p.price)}</span></div>
         <div class="opt opt--sm"><span class="opt-label">Colour · ${esc(COLOURS[it.colour].label)}</span>${cols}</div>
-        <div class="opt opt--sm look-sizes"><span class="opt-label">Size · ${FIT_LABEL[p.fit]} <button type="button" class="link" data-open="${p.id}" data-colour="${it.colour}" data-guide="1">Size guide</button></span>${sizes}</div>
+        <div class="opt opt--sm look-sizes"><span class="opt-label">Size · ${FIT_LABEL[p.fit]} <button type="button" class="link" data-open="${p.id}" data-colour="${it.colour}" data-guide="1">Size guide</button></span>${sizes}</div>${num}
       </div>
     </div>`;
   }).join("");
@@ -472,13 +504,19 @@ function renderLook() {
 }
 function addLook() {
   const on = lk.items.filter(x => x.on);
+  const noNum = on.find(x => numbered(byId(x.id)) && x.num === undefined);
+  if (noNum) {
+    const row = $(`.look-item[data-k="${lk.items.indexOf(noNum)}"]`);
+    row.classList.remove("is-missing"); void row.offsetWidth; row.classList.add("is-missing");
+    toast(`Would you like a number on the sleeve of the ${byId(noNum.id).name}?`); return;
+  }
   const missing = on.find(x => byId(x.id).sizes && !x.size);
   if (missing) {
     const row = $(`.look-item[data-k="${lk.items.indexOf(missing)}"]`);
     row.classList.remove("is-missing"); void row.offsetWidth; row.classList.add("is-missing");
     toast(`Pick a size for the ${byId(missing.id).name}`); return;
   }
-  on.forEach(x => addToCart(x.id, x.colour, x.size, 1, true));
+  on.forEach(x => addToCart(x.id, x.colour, x.size, 1, true, x.num ?? null));
   closeLook(); openCart();
   toast(on.length > 1 ? `Added the look · ${on.length} pieces` : `Added ${byId(on[0].id).name}`);
 }
@@ -494,13 +532,15 @@ function initOg() {
 
 /* ---------- quick view ---------- */
 const modal = $("#productModal");
-let pm = { id: null, colour: null, size: null, second: "back" };
+let pm = { id: null, colour: null, size: null, second: "back", wantNum: null, num: null };
 
 function openProduct(id, opts = {}) {
   const p = byId(id);
   if (!p) return;
   pm.id = id; pm.colour = p.colours.includes(opts.colour) ? opts.colour : p.colours[0];
-  pm.size = yourSize(p) || (p.sizes ? p.sizes[1] || p.sizes[0] : null);
+  pm.size = fixSize(p, pm.colour, opts.size || yourSize(p) || (p.sizes ? p.sizes[1] || p.sizes[0] : null));
+  pm.wantNum = null; pm.num = null;
+  if (numbered(p)) loadTaken(p.id).then(() => { if (pm.id === p.id && !modal.hidden) renderNumber(); });
   $("#pmCollection").textContent = `${CATS[p.cat]} · ${FIT_LABEL[p.fit]} · ${COLLECTIONS[p.collection]}`;
   $("#pmTitle").textContent = p.name;
   $("#pmPrice").textContent = money(p.price);
@@ -533,9 +573,21 @@ function renderPM(rebuild) {
     slRefresh(sl); slGo(sl, Math.min(keep, slCount(sl) - 1), false);
   }
   $("#pmColours").innerHTML = colourPicker(p, pm.colour, "colour");
-  $("#pmSizes").innerHTML = sizePicker(p, pm.size, "size");
+  $("#pmSizes").innerHTML = sizePicker(p, pm.size, "size", pm.colour);
+  renderNumber();
   $("#sizeGuide").innerHTML = sizeGuideHTML(p);
   renderMore(p);
+}
+function renderNumber() {
+  const p = byId(pm.id);
+  let nb = $("#pmNumber");
+  if (!nb) { nb = document.createElement("div"); nb.id = "pmNumber"; nb.className = "opt pm-number"; $("#pmSizes").after(nb); }
+  nb.hidden = !numbered(p);
+  nb.innerHTML = numbered(p) ? numberHTML(p, pm) : "";
+}
+function flagNumber(msg) {
+  const nb = $("#pmNumber"); toast(msg);
+  if (nb) { nb.classList.remove("is-missing"); void nb.offsetWidth; nb.classList.add("is-missing"); nb.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
 }
 function renderMore(p) {
   const box = $("#pmMore"); if (!box) return;
@@ -558,15 +610,17 @@ addEventListener("popstate", () => { const m = location.hash.match(/^#p=([\w-]+)
 let cart = [];
 function loadCart() { try { cart = JSON.parse(localStorage.getItem(CONFIG.cartKey) || "[]"); } catch { cart = []; } cart = cart.filter(l => byId(l.id) && COLOURS[l.colour]); }
 function saveCart() { try { localStorage.setItem(CONFIG.cartKey, JSON.stringify(cart)); } catch {} }
-const lineKey = l => `${l.id}|${l.colour}|${l.size || ""}`;
+const lineKey = l => `${l.id}|${l.colour}|${l.size || ""}|${l.num ?? ""}`;
 
-function addToCart(id, colour, size, qty = 1, quiet = false) {
-  const k = lineKey({ id, colour, size });
+function addToCart(id, colour, size, qty = 1, quiet = false, num = null) {
+  num = num === null || num === undefined || num === "" ? null : +num;
+  if (num !== null && cart.some(l => l.id === id && l.num === num)) { toast(`Number ${num} is already in your cart`); return; }
+  const k = lineKey({ id, colour, size, num });
   const ex = cart.find(l => lineKey(l) === k);
-  if (ex) ex.qty += qty; else cart.push({ id, colour, size, qty });
+  if (ex) ex.qty += qty; else cart.push(num !== null ? { id, colour, size, qty: 1, num } : { id, colour, size, qty });
   saveCart(); renderCart();
   const cc = $("#cartCount"); cc.classList.remove("is-pop"); void cc.offsetWidth; cc.classList.add("is-pop");
-  if (!quiet) toast(`Added ${byId(id).name}${size ? ` · ${size}` : ""}`, { label: "View cart", run: openCart });
+  if (!quiet) toast(`Added ${byId(id).name}${size ? ` · ${size}` : ""}${num !== null ? ` · #${num}` : ""}`, { label: "View cart", run: openCart });
 }
 function setQty(k, qty) {
   cart = cart.map(l => lineKey(l) === k ? { ...l, qty } : l).filter(l => l.qty > 0);
@@ -589,7 +643,7 @@ function renderCart() {
         <div class="ci-thumb"><img src="${photo(p.id, l.colour, leadView(p), "s")}" alt="" loading="lazy"></div>
         <div>
           <p class="ci-name">${esc(p.name)}</p>
-          <p class="ci-meta">${esc(COLOURS[l.colour].label)}${l.size ? " · " + l.size : ""}</p>
+          <p class="ci-meta">${esc(COLOURS[l.colour].label)}${l.size ? " · " + l.size : ""}${l.num != null ? ` · Sleeve #${l.num}` : ""}</p>
           <div class="qty"><button data-dec aria-label="Decrease">−</button><span>${l.qty}</span><button data-inc aria-label="Increase">+</button></div>
         </div>
         <div class="ci-right"><strong>${money(p.price * l.qty)}</strong><button class="ci-remove" data-remove>Remove</button></div>
@@ -629,7 +683,7 @@ function recsFor(exclude, n) {
 }
 function miniCard(p, withSizes) {
   const colour = p.colours[0];
-  const sizes = !withSizes ? "" : p.sizes ? `<div class="mini-sizes">${p.sizes.map(z => `<button type="button" data-qa="${p.id}" data-colour="${colour}" data-size="${z}" aria-label="Add ${esc(p.name)} in ${z}">${z}</button>`).join("")}</div>`
+  const sizes = !withSizes ? "" : numbered(p) ? `<div class="mini-sizes"><button type="button" data-open="${p.id}" data-colour="${colour}">Choose</button></div>` : p.sizes ? `<div class="mini-sizes">${offered(p, colour).map(z => `<button type="button" data-qa="${p.id}" data-colour="${colour}" data-size="${z}" aria-label="Add ${esc(p.name)} in ${z}">${z}</button>`).join("")}</div>`
     : `<div class="mini-sizes"><button type="button" data-qa="${p.id}" data-colour="${colour}" data-size="">Add</button></div>`;
   return `<div class="mini">
     <button type="button" class="mini-img" data-open="${p.id}" data-colour="${colour}" aria-label="${esc(p.name)}"><img src="${photo(p.id, colour, leadView(p), "s")}" alt="" loading="lazy"></button>
@@ -645,7 +699,7 @@ function renderRecs() {
 function orderText() {
   const lines = cart.map(l => {
     const p = byId(l.id);
-    return `${l.qty} × ${p.name} — ${COLOURS[l.colour].label}${l.size ? ", " + l.size : ""} — ${money(p.price * l.qty)}`;
+    return `${l.qty} × ${p.name} — ${COLOURS[l.colour].label}${l.size ? ", " + l.size : ""}${l.num != null ? ", sleeve #" + l.num : ""} — ${money(p.price * l.qty)}`;
   });
   return `STRAIGHT GOODZ ORDER\n${lines.join("\n")}\nSubtotal: ${money(subtotal())}\n\nName:\nShipping address:\nEmail:`;
 }
@@ -656,8 +710,9 @@ async function checkout() {
     const btn = $("#checkoutBtn"); btn.disabled = true; btn.textContent = "Opening secure checkout…";
     try {
       const r = await fetch(CONFIG.checkoutApi.replace(/\/$/, "") + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: cart.map(l => ({ id: l.id, colour: l.colour, size: l.size, qty: l.qty })) }) });
+        body: JSON.stringify({ items: cart.map(l => ({ id: l.id, colour: l.colour, size: l.size, qty: l.qty, ...(l.num != null ? { num: l.num } : {}) })) }) });
       const j = await r.json().catch(() => ({}));
+      if (r.status === 409) cart.filter(l => l.num != null).forEach(l => loadTaken(l.id));
       if (!r.ok || !j.url) throw new Error(j.error || "Checkout is unavailable right now");
       sessionStorage.setItem("sg-pending-order", "1");
       window.location.href = j.url;
@@ -784,7 +839,10 @@ async function boot() {
     p.hidden = !open; $("#filterBtn").setAttribute("aria-expanded", open);
   });
   $("#sortSel").addEventListener("change", e => { F.sort = e.target.value; renderGrid(); });
-  $("#stageAdd").addEventListener("click", () => { addToCart(stage.id, stage.colour, stage.size); openCart(); });
+  $("#stageAdd").addEventListener("click", () => {
+    if (numbered(byId(stage.id))) { openProduct(stage.id, { colour: stage.colour, size: stage.size }); flagNumber("Would you like a custom number on the sleeve?"); return; }
+    addToCart(stage.id, stage.colour, stage.size); openCart();
+  });
 
   document.addEventListener("click", e => {
     const t = e.target;
@@ -812,7 +870,7 @@ async function boot() {
     const ls = t.closest("[data-lsize]");
     if (ls) { const it = lk.items[+ls.dataset.lsize]; it.size = ls.dataset.v; it.on = true; renderLook(); return; }
     const lc = t.closest("[data-lcol]");
-    if (lc) { lk.items[+lc.dataset.lcol].colour = lc.dataset.v; renderLook(); return; }
+    if (lc) { const it = lk.items[+lc.dataset.lcol]; it.colour = lc.dataset.v; if (it.size) it.size = fixSize(byId(it.id), it.colour, it.size); renderLook(); return; }
     const qa = t.closest("[data-qa]");
     if (qa) { addToCart(qa.dataset.qa, qa.dataset.colour, qa.dataset.size || null); qa.classList.add("is-added"); setTimeout(() => qa.classList.remove("is-added"), 900); return; }
     const cc = t.closest("[data-cardcolour]");
@@ -836,7 +894,7 @@ async function boot() {
     const st = t.closest("#stageGarments [data-stage]");
     if (st) { setStageProduct(st.dataset.stage); return; }
     const sc = t.closest("#stageColours [data-scolour]");
-    if (sc) { stage.colour = sc.dataset.scolour; renderStageMedia(false); renderStage(); return; }
+    if (sc) { stage.colour = sc.dataset.scolour; stage.size = fixSize(byId(stage.id), stage.colour, stage.size); renderStageMedia(false); renderStage(); return; }
     const sv = t.closest("#stageViews [data-sgo]");
     if (sv) { slGo($("#stageMain"), +sv.dataset.sgo); return; }
     const pv = t.closest("#pmViewToggle [data-pmview]");
@@ -844,20 +902,37 @@ async function boot() {
     const ss = t.closest("#stageSizes [data-ssize]");
     if (ss) { stage.size = ss.dataset.ssize; renderStage(); return; }
     const colourBtn = t.closest("#pmColours [data-colour]");
-    if (colourBtn) { pm.colour = colourBtn.dataset.colour; renderPM(true); return; }
+    if (colourBtn) { pm.colour = colourBtn.dataset.colour; pm.size = fixSize(byId(pm.id), pm.colour, pm.size); renderPM(true); return; }
+    const wn = t.closest("#pmNumber [data-wantnum]");
+    if (wn) { pm.wantNum = wn.dataset.wantnum === "1"; if (!pm.wantNum) pm.num = null; renderNumber(); if (pm.wantNum) $("#pmNumber select")?.focus(); return; }
     const sizeBtn = t.closest("#pmSizes [data-size]");
     if (sizeBtn) { pm.size = sizeBtn.dataset.size; renderPM(false); return; }
     const ci = t.closest(".ci");
     if (ci) {
       const k = ci.dataset.key; const line = cart.find(l => lineKey(l) === k); if (!line) return;
-      if (t.closest("[data-inc]")) setQty(k, line.qty + 1);
+      if (t.closest("[data-inc]")) { if (line.num != null) { toast(`Number ${line.num} goes on one jacket only`); return; } setQty(k, line.qty + 1); }
       else if (t.closest("[data-dec]")) setQty(k, line.qty - 1);
       else if (t.closest("[data-remove]")) setQty(k, 0);
     }
   });
   $("#lookAdd").addEventListener("click", addLook);
-  lookModal.addEventListener("change", e => { const on = e.target.closest("[data-lon]"); if (on) { lk.items[+on.dataset.lon].on = on.checked; renderLook(); } });
-  $("#pmAdd").addEventListener("click", () => { addToCart(pm.id, pm.colour, pm.size); closeProduct(); openCart(); });
+  lookModal.addEventListener("change", e => {
+    const on = e.target.closest("[data-lon]"); if (on) { lk.items[+on.dataset.lon].on = on.checked; renderLook(); return; }
+    const ln = e.target.closest("[data-lnum]"); if (ln) { lk.items[+ln.dataset.lnum].num = ln.value === "" ? undefined : ln.value === "none" ? null : +ln.value; }
+  });
+  $("#pmAdd").addEventListener("click", () => {
+    const p = byId(pm.id);
+    if (numbered(p)) {
+      if (pm.wantNum === null) { flagNumber("Would you like a custom number on the sleeve?"); return; }
+      if (pm.wantNum && pm.num === null) { flagNumber("Pick your sleeve number"); return; }
+      if (pm.wantNum && (TAKEN[p.id] || []).includes(pm.num)) { flagNumber(`Number ${pm.num} is taken. Pick another.`); return; }
+    }
+    const before = cart.length;
+    addToCart(pm.id, pm.colour, pm.size, 1, false, pm.wantNum ? pm.num : null);
+    if (numbered(p) && cart.length === before && pm.wantNum) return;
+    closeProduct(); openCart();
+  });
+  modal.addEventListener("change", e => { const sel = e.target.closest("#pmNumber [data-num]"); if (sel) { pm.num = sel.value === "" ? null : +sel.value; } });
   $("#cartBtn").addEventListener("click", openCart);
   const hdr = $("#siteHeader"), menuBtn = $("#menuBtn");
   menuBtn.addEventListener("click", () => { const open = hdr.classList.toggle("is-open"); menuBtn.setAttribute("aria-expanded", open ? "true" : "false"); });

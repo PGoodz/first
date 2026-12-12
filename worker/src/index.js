@@ -9,6 +9,11 @@
  *                           back on the site when paid.
  *   POST /webhooks/square   Square tells us a payment completed -> we read the order and create the
  *                           matching Printful order (recipient + items by external variant id).
+ *                           Pieces marked "fulfil": "self" (the varsity jacket) stay out of Printful:
+ *                           they are made and shipped by Straight Goodz from the Square order.
+ *   GET  /numbers?product=  sleeve numbers already taken for a numbered piece (paid orders, numbers
+ *                           held by a checkout in the last 30 minutes, and numbers reserved in the
+ *                           catalogue). Each number is sold once unless listed under "allowAgain".
  *
  * Runs on Cloudflare Workers (free tier is plenty). Vars and secrets: see wrangler.toml and README.
  */
@@ -25,6 +30,7 @@ export default {
       if (url.pathname === "/health") return json({ ok: true, square: env.SQUARE_ENV || "production", printful: !!env.PRINTFUL_TOKEN,
         wallets: { apple_pay: env.APPLE_PAY !== "0", google_pay: env.GOOGLE_PAY !== "0", afterpay: env.AFTERPAY === "1" } }, 200, cors);
       if (url.pathname === "/checkout" && request.method === "POST") return json(await checkout(request, env), 200, cors);
+      if (url.pathname === "/numbers" && request.method === "GET") return json(await numbersFor(env, url.searchParams.get("product") || ""), 200, { ...cors, "Cache-Control": "no-store" });
       if (url.pathname === "/webhooks/square" && request.method === "POST") return webhook(request, env, ctx);
       return json({ error: "not found" }, 404, cors);
     } catch (e) {
@@ -50,6 +56,7 @@ async function checkout(request, env) {
 
   const line_items = [];
   let subtotal = 0;
+  const wanted = {};   // product id -> sleeve numbers asked for in this cart
   for (const it of items) {
     const p = products[it.id];
     if (!p) throw err(400, `Unknown product ${it.id}`);
@@ -57,17 +64,38 @@ async function checkout(request, env) {
     const sizes = Array.isArray(p.sizes) ? p.sizes : (p.sizes && p.sizes !== "none" ? (cat.sizes || {})[p.sizes] || null : null);
     const size = sizes ? String(it.size || "") : "";
     if (sizes && !sizes.includes(size)) throw err(400, `${p.name}: size ${size || "?"} is not offered`);
-    const qty = Math.max(1, Math.min(10, parseInt(it.qty, 10) || 1));
+    const off = (p.unavailable || {})[it.colour] || [];
+    if (size && off.includes(size)) throw err(400, `${p.name}: size ${size} is not made in ${colours[it.colour]?.label || it.colour}`);
+    let qty = Math.max(1, Math.min(10, parseInt(it.qty, 10) || 1));
+    const num = sleeveNumber(p, it.num);
+    if (num !== null) {
+      if (qty > 1) throw err(400, `${p.name}: sleeve number ${num} can go on one jacket only`);
+      (wanted[p.id] = wanted[p.id] || []).push(num);
+      qty = 1;
+    }
     const amount = Math.round(Number(p.price) * 100);
     subtotal += amount * qty;
     const label = colours[it.colour]?.label || it.colour;
+    const metadata = { sku: `${p.id}--${it.colour}--${size || "one"}` };
+    if (p.fulfil === "self") metadata.fulfil = "self";
+    if (num !== null) metadata.sleeve_number = String(num);
     line_items.push({
       name: p.name,
-      variation_name: size ? `${label} / ${size}` : label,
+      variation_name: [size ? `${label} / ${size}` : label, num !== null ? `#${num}` : ""].filter(Boolean).join(" · "),
       quantity: String(qty),
       base_price_money: { amount, currency },
-      metadata: { sku: `${p.id}--${it.colour}--${size || "one"}` },
+      ...(p.fulfil === "self" || num !== null ? { note: [num !== null ? `Sleeve number: ${num}` : "", p.fulfil === "self" ? "Made and shipped by Straight Goodz" : ""].filter(Boolean).join(" · ") } : {}),
+      metadata,
     });
+  }
+
+  // a sleeve number is sold once: refuse one that is taken, held by another checkout, or asked twice here
+  for (const [pid, nums] of Object.entries(wanted)) {
+    const dup = nums.find((n, i) => nums.indexOf(n) !== i);
+    if (dup !== undefined) throw err(409, `Sleeve number ${dup} is in your cart twice. Each number goes on one jacket.`);
+    const { taken } = await numbersFor(env, pid, cat, true);
+    const clash = nums.find(n => taken.includes(n));
+    if (clash !== undefined) throw err(409, `Sleeve number ${clash} has just been taken. Pick another number.`);
   }
 
   const flat = Math.round(Number(settings.shippingFlat ?? 12) * 100);
@@ -138,6 +166,7 @@ async function forwardToPrintful(env, payment) {
   const map = (await printfulMap(env)).variants || {};
   const items = [];
   for (const li of order.line_items || []) {
+    if (li.metadata?.fulfil === "self") continue;   // made and shipped by Straight Goodz
     const entry = li.metadata?.sku && map[li.metadata.sku];
     if (!entry) continue;
     items.push({
@@ -191,6 +220,64 @@ async function validSignature(key, notifyUrl, body, header) {
   let diff = 0;
   for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ header.charCodeAt(i);
   return diff === 0;
+}
+
+/* ------------------------------------------------------------------ sleeve numbers */
+// A number from the catalogue's range (sleeveNumber.min..max), or null for no number. Anything else is refused.
+function sleeveNumber(p, raw) {
+  if (raw === undefined || raw === null || raw === "") return null;
+  if (!p.sleeveNumber) throw err(400, `${p.name} has no sleeve number option`);
+  const s = String(raw).trim();
+  const lo = Number(p.sleeveNumber.min ?? 0), hi = Number(p.sleeveNumber.max ?? 100);
+  if (!/^\d{1,3}$/.test(s) || +s < lo || +s > hi) throw err(400, `Sleeve numbers run from ${lo} to ${hi}`);
+  return +s;
+}
+
+const HOLD_MS = 30 * 60 * 1000;
+let _numCache = { at: 0, orders: null };
+// Numbers in use for a product: reserved in the catalogue, on paid Square orders, or held by a checkout
+// opened in the last 30 minutes. Numbers listed in "allowAgain" (owner approved) are never counted.
+async function numbersFor(env, productId, cat, fresh = false) {
+  cat = cat || await catalogue(env);
+  const p = (cat.products || []).find(x => x.id === productId && x.sleeveNumber);
+  if (!p) throw err(404, "No numbered piece with that id");
+  const cfg = p.sleeveNumber;
+  const again = new Set((cfg.allowAgain || []).map(Number));
+  const taken = new Set((cfg.reserved || []).map(Number));
+  if (fresh || !_numCache.orders || Date.now() - _numCache.at > 20000) {
+    _numCache = { at: Date.now(), orders: await numberedOrders(env) };
+  }
+  const now = Date.now();
+  for (const o of _numCache.orders) {
+    if (o.state === "CANCELED") continue;
+    const paid = o.state === "COMPLETED" || (o.tenders || []).length > 0;
+    const held = !paid && now - Date.parse(o.created_at) < HOLD_MS;
+    if (!paid && !held) continue;
+    for (const li of o.line_items || []) {
+      if (li.metadata?.sku?.startsWith(`${productId}--`) && li.metadata?.sleeve_number !== undefined) taken.add(Number(li.metadata.sleeve_number));
+    }
+  }
+  again.forEach(n => taken.delete(n));
+  return { product: productId, min: Number(cfg.min ?? 0), max: Number(cfg.max ?? 100), taken: [...taken].sort((a, b) => a - b) };
+}
+
+// Site orders that carry a sleeve number (Square keeps line-item metadata on the order).
+async function numberedOrders(env) {
+  const out = [];
+  let cursor;
+  for (let page = 0; page < 20; page++) {
+    const r = await square(env, "POST", "/v2/orders/search", {
+      location_ids: [env.SQUARE_LOCATION_ID],
+      limit: 500,
+      ...(cursor ? { cursor } : {}),
+      query: { filter: { state_filter: { states: ["OPEN", "COMPLETED", "DRAFT"] }, date_time_filter: { created_at: { start_at: "2026-12-01T00:00:00Z" } } } },
+    });
+    for (const o of r.orders || []) {
+      if (o.metadata?.source === "straightgoodz-site" && (o.line_items || []).some(li => li.metadata?.sleeve_number !== undefined)) out.push(o);
+    }
+    cursor = r.cursor; if (!cursor) break;
+  }
+  return out;
 }
 
 /* ------------------------------------------------------------------ helpers */

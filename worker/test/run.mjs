@@ -32,11 +32,12 @@ const sq = await serve((m, u, b) => {
   if (m === "POST" && u === "/v2/online-checkout/payment-links") {
     lastLink = b;
     const id = "ORD" + Object.keys(squareOrders).length;
-    squareOrders[id] = { id, ...b.order, total_money: { amount: 0, currency: "CAD" },
+    squareOrders[id] = { id, ...b.order, state: "OPEN", created_at: new Date().toISOString(), total_money: { amount: 0, currency: "CAD" },
       fulfillments: [{ type: "SHIPMENT", shipment_details: { recipient: { display_name: "Pat Goodman", email_address: "pat@example.com", phone_number: "4165551234",
         address: { address_line_1: "1 Front St", locality: "Toronto", administrative_district_level_1: "ON", postal_code: "M5J 2X4", country: "CA" } } } }] };
     return { body: { payment_link: { id: "PL1", url: "https://square.link/u/test", order_id: id } } };
   }
+  if (m === "POST" && u === "/v2/orders/search") return { body: { orders: Object.values(squareOrders) } };
   const mo = u.match(/^\/v2\/orders\/(.+)$/);
   if (m === "GET" && mo) return squareOrders[mo[1]] ? { body: { order: squareOrders[mo[1]] } } : { status: 404, body: { errors: [{ code: "NOT_FOUND", detail: "no such order" }] } };
   return { status: 404, body: { errors: [{ code: "NOT_FOUND" }] } };
@@ -103,6 +104,58 @@ check("replayed event does not duplicate", j.skipped === "already created" && Ob
 const pending = JSON.stringify({ type: "payment.updated", data: { object: { payment: { id: "PAY2", status: "PENDING", order_id: order.id } } } });
 r = await worker.fetch(new Request(env.WEBHOOK_URL, { method: "POST", headers: { "x-square-hmacsha256-signature": sign(pending) }, body: pending }), env, ctx);
 check("pending payment ignored", (await r.json()).ignored === "payment.updated");
+
+// 5. varsity jacket: made by Straight Goodz, $269.99, with a sleeve number sold once
+const post = items => worker.fetch(new Request("https://checkout.example/checkout", { method: "POST", headers: { Origin: site.url }, body: JSON.stringify({ items }) }), env, ctx);
+const vj = cat.products.find(p => p.id === "varsity-jacket");
+check("varsity is priced at 269.99 and made in-house", vj.price === 269.99 && vj.fulfil === "self" && vj.sleeveNumber);
+r = await post([{ id: "varsity-jacket", colour: "black", size: "L", qty: 1, num: 23 }, { id: "rac-tee", colour: "black", size: "L", qty: 1 }]);
+j = await r.json();
+const vOrder = squareOrders[j.order_id];
+const vLine = vOrder && vOrder.line_items[0];
+check("numbered jacket checks out", r.status === 200 && vLine, JSON.stringify(j));
+check("sleeve number is on the Square order", vLine.metadata.sleeve_number === "23" && /Sleeve number: 23/.test(vLine.note) && /#23/.test(vLine.variation_name), JSON.stringify(vLine));
+check("jacket line is marked as made by Straight Goodz", vLine.metadata.fulfil === "self");
+check("jacket charged 269.99", vLine.base_price_money.amount === 26999);
+r = await post([{ id: "varsity-jacket", colour: "red", size: "M", qty: 1, num: 23 }]);
+check("a number held by another checkout is refused", r.status === 409, String(r.status));
+r = await worker.fetch(new Request("https://checkout.example/numbers?product=varsity-jacket", { headers: { Origin: site.url } }), env, ctx);
+j = await r.json();
+check("numbers endpoint lists taken numbers", r.status === 200 && j.taken.includes(23) && j.min === 0 && j.max === 100, JSON.stringify(j));
+for (const [name, items, code] of [
+  ["number above 100", [{ id: "varsity-jacket", colour: "black", size: "L", num: 101 }], 400],
+  ["a number that is not a number", [{ id: "varsity-jacket", colour: "black", size: "L", num: "7a" }], 400],
+  ["two jackets on one number", [{ id: "varsity-jacket", colour: "black", size: "L", qty: 2, num: 7 }], 400],
+  ["the same number twice in one cart", [{ id: "varsity-jacket", colour: "black", size: "L", num: 8 }, { id: "varsity-jacket", colour: "red", size: "L", num: 8 }], 409],
+  ["a number on a piece without the option", [{ id: "rac-tee", colour: "black", size: "L", num: 5 }], 400],
+  ["a crop size not made in white", [{ id: "moth-boy-crop", colour: "white", size: "XXL" }], 400],
+]) { r = await post(items); check(`refuses ${name}`, r.status === code, String(r.status)); }
+r = await post([{ id: "varsity-jacket", colour: "black", size: "S", qty: 1 }]);
+check("a jacket without a number is fine", r.status === 200);
+r = await post([{ id: "varsity-jacket", colour: "black", size: "S", num: 0 }]);
+check("number 0 is allowed", r.status === 200);
+// an unpaid checkout older than 30 minutes lets the number go
+squareOrders[vOrder.id].created_at = new Date(Date.now() - 31 * 60 * 1000).toISOString();
+r = await post([{ id: "varsity-jacket", colour: "black", size: "L", num: 23 }]);
+j = await r.json();
+check("an abandoned checkout frees its number after 30 minutes", r.status === 200, JSON.stringify(j));
+// paid orders keep the number for good
+squareOrders[j.order_id].tenders = [{ id: "T1" }]; squareOrders[j.order_id].created_at = new Date(Date.now() - 86400000).toISOString();
+r = await post([{ id: "varsity-jacket", colour: "black", size: "L", num: 23 }]);
+check("a paid number stays taken", r.status === 409, String(r.status));
+// the owner can approve a repeat, or reserve numbers
+vj.sleeveNumber.allowAgain = [23]; vj.sleeveNumber.reserved = [1];
+r = await post([{ id: "varsity-jacket", colour: "black", size: "L", num: 23 }]);
+check("a number the owner approved can be sold again", r.status === 200);
+r = await post([{ id: "varsity-jacket", colour: "black", size: "L", num: 1 }]);
+check("a reserved number is refused", r.status === 409, String(r.status));
+vj.sleeveNumber.allowAgain = []; vj.sleeveNumber.reserved = [];
+// paying for a jacket + tee sends only the tee to Printful
+const vEvent = JSON.stringify({ type: "payment.updated", data: { object: { payment: { id: "PAYV", status: "COMPLETED", order_id: vOrder.id } } } });
+r = await worker.fetch(new Request(env.WEBHOOK_URL, { method: "POST", headers: { "x-square-hmacsha256-signature": sign(vEvent) }, body: vEvent }), env, ctx);
+j = await r.json();
+const vpo = printfulOrders["sq-" + vOrder.id];
+check("the jacket stays out of Printful; the tee goes", r.status === 200 && vpo && vpo.items.length === 1 && vpo.items[0].variant_id === 51645, JSON.stringify(j));
 
 for (const s of [site, sq, pf]) s.server.close();
 console.log(failed ? `\n${failed} FAILED` : "\nall passed");

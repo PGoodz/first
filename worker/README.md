@@ -54,3 +54,12 @@ Switches in `wrangler.toml`: `APPLE_PAY` and `GOOGLE_PAY` (`"0"` hides one), `AF
 - The Square production access token does not expire. Replace it in the Square Developer console if it ever leaks,
   then rerun `finish-square.ps1`.
 - `finish-square.ps1` redoes the whole switch from a `SECRETS.txt` file (see the top of the script).
+
+## Varsity jacket: made by you, with sleeve numbers
+
+- Products with `"fulfil": "self"` (the varsity jacket) are never sent to Printful. The Square order line says
+  "Made and shipped by Straight Goodz" and carries the size, colour and sleeve number; you make and ship it.
+- `"sleeveNumber": {"min": 0, "max": 100, "reserved": [], "allowAgain": []}` asks each buyer for an optional
+  sleeve number. A number is taken once it is on a paid Square order, and held for 30 minutes while someone is
+  checking out with it. `GET /numbers?product=varsity-jacket` lists taken numbers; the shop greys them out and
+  `/checkout` refuses them. Reserve numbers, or approve one to sell again, in the admin (or in the catalogue).

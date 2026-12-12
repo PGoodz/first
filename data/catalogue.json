@@ -861,7 +861,7 @@
       "fit": "unisex",
       "collection": "raccoon",
       "blank": "varsity",
-      "price": 220,
+      "price": 269.99,
       "colours": [
         "black",
         "red"
@@ -870,7 +870,7 @@
       "badge": "Limited",
       "stage": "Varsity",
       "placement": "Raccoon on the chest · lockup across the back · wordmark on the sleeve",
-      "desc": "Heavyweight letterman jacket with contrast sleeves, striped rib collar, cuffs and hem, and snap front. Raccoon on the chest, lockup across the back. Numbered run of 50.",
+      "desc": "Heavyweight letterman jacket with contrast sleeves, striped rib collar, cuffs and hem, and snap front. Raccoon on the chest, lockup across the back. Finished by hand by Straight Goodz with custom tags and paint, and shipped by us. Add your own number on the sleeve: each number from 0 to 100 goes to one jacket only.",
       "paymentLink": "",
       "prints": {
         "front": [
@@ -909,7 +909,14 @@
           "src": "assets/models/varsity-backstage-1",
           "colour": "black"
         }
-      ]
+      ],
+      "fulfil": "self",
+      "sleeveNumber": {
+        "min": 0,
+        "max": 100,
+        "reserved": [],
+        "allowAgain": []
+      }
     },
     {
       "id": "moth-boy-crop",
@@ -958,17 +965,18 @@
       },
       "models": [
         {
-          "src": "assets/models/moth-boy-fit-1",
-          "colour": "black"
-        },
-        {
           "src": "assets/models/moth-boy-fit-2",
           "colour": "black"
         }
       ],
       "styles": [
         "day series"
-      ]
+      ],
+      "unavailable": {
+        "white": [
+          "XXL"
+        ]
+      }
     },
     {
       "id": "bats-subs-shorts",
@@ -1021,10 +1029,6 @@
         ]
       },
       "models": [
-        {
-          "src": "assets/models/moth-boy-fit-1",
-          "colour": "black"
-        },
         {
           "src": "assets/models/moth-boy-fit-2",
           "colour": "black"
@@ -1146,7 +1150,12 @@
           "src": "assets/models/lamp-w-1",
           "colour": "black"
         }
-      ]
+      ],
+      "unavailable": {
+        "white": [
+          "XXL"
+        ]
+      }
     },
     {
       "id": "lamp-tee",
@@ -2025,7 +2034,7 @@
       "face": "front",
       "bg": "#d9321f",
       "title": "Day series",
-      "photo": "assets/models/moth-boy-fit-1",
+      "photo": "assets/models/moth-boy-fit-2",
       "also": [
         "bats-subs-shorts"
       ]

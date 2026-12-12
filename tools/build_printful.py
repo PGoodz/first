@@ -38,6 +38,8 @@ def main():
     for spec in cat["products"]:
         if spec.get("hidden"):
             continue
+        if spec.get("fulfil") == "self":
+            skipped.append((spec["id"], "made and shipped by Straight Goodz")); continue
         blank = M.BLANKS[spec["blank"]]
         if blank["pid"] is None:
             skipped.append((spec["id"], "no Printful blank")); continue
@@ -45,7 +47,9 @@ def main():
             variants, note = variant_files_for(spec, colour)
             if variants is None:
                 skipped.append((f"{spec['id']}/{colour}", note)); continue
+            off = set((spec.get("unavailable") or {}).get(colour, []))
             for size, info in variants.items():
+                if size in off: continue
                 sku = f"{spec['id']}--{colour}--{size}"
                 index[sku] = info
                 print(f"  {sku}: variant {info['variant_id']}, {len(info['files'])} files")

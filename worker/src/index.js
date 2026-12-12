@@ -22,7 +22,8 @@ export default {
     const cors = corsHeaders(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     try {
-      if (url.pathname === "/health") return json({ ok: true, square: env.SQUARE_ENV || "production" }, 200, cors);
+      if (url.pathname === "/health") return json({ ok: true, square: env.SQUARE_ENV || "production", printful: !!env.PRINTFUL_TOKEN,
+        wallets: { apple_pay: env.APPLE_PAY !== "0", google_pay: env.GOOGLE_PAY !== "0", afterpay: env.AFTERPAY === "1" } }, 200, cors);
       if (url.pathname === "/checkout" && request.method === "POST") return json(await checkout(request, env), 200, cors);
       if (url.pathname === "/webhooks/square" && request.method === "POST") return webhook(request, env, ctx);
       return json({ error: "not found" }, 404, cors);

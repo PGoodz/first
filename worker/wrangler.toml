@@ -17,3 +17,12 @@ SUPPORT_EMAIL = ""
 APPLE_PAY = "1"                    # Apple Pay on Square's checkout page ("0" to hide it)
 GOOGLE_PAY = "1"                   # Google Pay on Square's checkout page ("0" to hide it)
 AFTERPAY = "0"                     # "1" once Square has approved the account for Afterpay (Square Dashboard)
+
+# The sleeve-number lock (see NumberHolds in src/index.js): one strongly consistent store for number claims.
+[[durable_objects.bindings]]
+name = "HOLDS"
+class_name = "NumberHolds"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["NumberHolds"]

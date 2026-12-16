@@ -2,7 +2,7 @@
 import http from "node:http";
 import crypto from "node:crypto";
 import fs from "node:fs";
-import worker from "../src/index.js";
+import worker, { NumberHolds } from "../src/index.js";
 
 const cat = JSON.parse(fs.readFileSync(new URL("../../data/catalogue.json", import.meta.url)));
 const calls = [];
@@ -37,7 +37,7 @@ const sq = await serve((m, u, b) => {
         address: { address_line_1: "1 Front St", locality: "Toronto", administrative_district_level_1: "ON", postal_code: "M5J 2X4", country: "CA" } } } }] };
     return { body: { payment_link: { id: "PL1", url: "https://square.link/u/test", order_id: id } } };
   }
-  if (m === "POST" && u === "/v2/orders/search") return { body: { orders: Object.values(squareOrders) } };
+  if (m === "POST" && u === "/v2/orders/search") return { body: { orders: searchLag ? [] : Object.values(squareOrders) } };
   const mo = u.match(/^\/v2\/orders\/(.+)$/);
   if (m === "GET" && mo) return squareOrders[mo[1]] ? { body: { order: squareOrders[mo[1]] } } : { status: 404, body: { errors: [{ code: "NOT_FOUND", detail: "no such order" }] } };
   return { status: 404, body: { errors: [{ code: "NOT_FOUND" }] } };
@@ -56,6 +56,12 @@ const env = {
   PRINTFUL_TOKEN: "pf-test", PRINTFUL_STORE_ID: "123", PRINTFUL_AUTO_CONFIRM: "0",
 };
 const ctx = { waitUntil() {} };
+// the sleeve-number lock, as Cloudflare would run it: one instance with its own storage
+const lockStore = new Map();
+const lock = new NumberHolds({ storage: { get: async k => lockStore.get(k), put: async (k, v) => { lockStore.set(k, structuredClone(v)); } } });
+env.HOLDS = { idFromName: n => n, get: () => ({ fetch: (url, init) => lock.fetch(new Request(url, init)) }) };
+const expireHolds = () => { const h = lockStore.get("holds") || {}; for (const k of Object.keys(h)) h[k].until = Date.now() - 1; lockStore.set("holds", h); };
+let searchLag = false;
 let failed = 0;
 const check = (name, cond, extra = "") => { console.log((cond ? "ok   " : "FAIL ") + name + (extra ? "  " + extra : "")); if (!cond) failed++; };
 
@@ -135,7 +141,7 @@ check("a jacket without a number is fine", r.status === 200);
 r = await post([{ id: "varsity-jacket", colour: "black", size: "S", num: 0 }]);
 check("number 0 is allowed", r.status === 200);
 // an unpaid checkout older than 30 minutes lets the number go
-squareOrders[vOrder.id].created_at = new Date(Date.now() - 31 * 60 * 1000).toISOString();
+squareOrders[vOrder.id].created_at = new Date(Date.now() - 31 * 60 * 1000).toISOString(); expireHolds();
 r = await post([{ id: "varsity-jacket", colour: "black", size: "L", num: 23 }]);
 j = await r.json();
 check("an abandoned checkout frees its number after 30 minutes", r.status === 200, JSON.stringify(j));
@@ -150,6 +156,21 @@ check("a number the owner approved can be sold again", r.status === 200);
 r = await post([{ id: "varsity-jacket", colour: "black", size: "L", num: 1 }]);
 check("a reserved number is refused", r.status === 409, String(r.status));
 vj.sleeveNumber.allowAgain = []; vj.sleeveNumber.reserved = [];
+// the lock: Square's search can lag, so two checkouts a second apart must still not share a number
+searchLag = true;
+const postAs = (hold, items) => worker.fetch(new Request("https://checkout.example/checkout", { method: "POST", headers: { Origin: site.url }, body: JSON.stringify({ hold, items }) }), env, ctx);
+r = await postAs("buyer-aaaa-1111", [{ id: "varsity-jacket", colour: "black", size: "L", num: 77 }]);
+check("first buyer gets number 77", r.status === 200);
+r = await postAs("buyer-bbbb-2222", [{ id: "varsity-jacket", colour: "red", size: "M", num: 77 }]);
+check("a second buyer a moment later is refused, even before Square's search catches up", r.status === 409, String(r.status));
+r = await postAs("buyer-aaaa-1111", [{ id: "varsity-jacket", colour: "black", size: "L", num: 77 }, { id: "rac-tee", colour: "black", size: "L" }]);
+check("the first buyer can change the cart and check out again", r.status === 200, String(r.status));
+r = await worker.fetch(new Request("https://checkout.example/numbers?product=varsity-jacket&hold=buyer-bbbb-2222"), env, ctx);
+check("number 77 shows as taken to other buyers", (await r.json()).taken.includes(77));
+r = await worker.fetch(new Request("https://checkout.example/numbers?product=varsity-jacket&hold=buyer-aaaa-1111"), env, ctx);
+check("but not to the buyer holding it", !(await r.json()).taken.includes(77));
+searchLag = false;
+
 // paying for a jacket + tee sends only the tee to Printful
 const vEvent = JSON.stringify({ type: "payment.updated", data: { object: { payment: { id: "PAYV", status: "COMPLETED", order_id: vOrder.id } } } });
 r = await worker.fetch(new Request(env.WEBHOOK_URL, { method: "POST", headers: { "x-square-hmacsha256-signature": sign(vEvent) }, body: vEvent }), env, ctx);

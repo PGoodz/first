@@ -53,9 +53,15 @@ const fixSize = (p, colour, size) => { const ok = offered(p, colour); if (!ok) r
 /* Numbered pieces ("sleeveNumber" in the catalogue): the buyer is asked for a sleeve number, and each number is sold once. */
 const numbered = p => !!(p && p.sleeveNumber);
 const TAKEN = {};
+/* This browser's hold token: a sleeve number held by your own checkout stays yours if you check out again. */
+function holdToken() {
+  let t = localStorage.getItem("sg-hold");
+  if (!t) { t = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, ""); localStorage.setItem("sg-hold", t); }
+  return t;
+}
 async function loadTaken(id) {
   if (!CONFIG.checkoutApi) return;
-  try { const r = await fetch(CONFIG.checkoutApi.replace(/\/$/, "") + "/numbers?product=" + encodeURIComponent(id), { cache: "no-store" }); if (r.ok) TAKEN[id] = (await r.json()).taken || []; } catch {}
+  try { const r = await fetch(CONFIG.checkoutApi.replace(/\/$/, "") + "/numbers?product=" + encodeURIComponent(id) + "&hold=" + encodeURIComponent(holdToken()), { cache: "no-store" }); if (r.ok) TAKEN[id] = (await r.json()).taken || []; } catch {}
 }
 function numberOptions(p, chosen, ignoreLine) {
   const cfg = p.sleeveNumber, taken = new Set(TAKEN[p.id] || []);
@@ -710,7 +716,7 @@ async function checkout() {
     const btn = $("#checkoutBtn"); btn.disabled = true; btn.textContent = "Opening secure checkout…";
     try {
       const r = await fetch(CONFIG.checkoutApi.replace(/\/$/, "") + "/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: cart.map(l => ({ id: l.id, colour: l.colour, size: l.size, qty: l.qty, ...(l.num != null ? { num: l.num } : {}) })) }) });
+        body: JSON.stringify({ hold: holdToken(), items: cart.map(l => ({ id: l.id, colour: l.colour, size: l.size, qty: l.qty, ...(l.num != null ? { num: l.num } : {}) })) }) });
       const j = await r.json().catch(() => ({}));
       if (r.status === 409) cart.filter(l => l.num != null).forEach(l => loadTaken(l.id));
       if (!r.ok || !j.url) throw new Error(j.error || "Checkout is unavailable right now");

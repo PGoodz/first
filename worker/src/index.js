@@ -30,7 +30,7 @@ export default {
       if (url.pathname === "/health") return json({ ok: true, square: env.SQUARE_ENV || "production", printful: !!env.PRINTFUL_TOKEN,
         wallets: { apple_pay: env.APPLE_PAY !== "0", google_pay: env.GOOGLE_PAY !== "0", afterpay: env.AFTERPAY === "1" } }, 200, cors);
       if (url.pathname === "/checkout" && request.method === "POST") return json(await checkout(request, env), 200, cors);
-      if (url.pathname === "/numbers" && request.method === "GET") return json(await numbersFor(env, url.searchParams.get("product") || ""), 200, { ...cors, "Cache-Control": "no-store" });
+      if (url.pathname === "/numbers" && request.method === "GET") return json(await numbersFor(env, url.searchParams.get("product") || "", null, false, url.searchParams.get("hold") || ""), 200, { ...cors, "Cache-Control": "no-store" });
       if (url.pathname === "/webhooks/square" && request.method === "POST") return webhook(request, env, ctx);
       return json({ error: "not found" }, 404, cors);
     } catch (e) {
@@ -89,13 +89,20 @@ async function checkout(request, env) {
     });
   }
 
-  // a sleeve number is sold once: refuse one that is taken, held by another checkout, or asked twice here
+  // a sleeve number is sold once: refuse one that is taken, held by another checkout, or asked twice here.
+  // The lock (a Durable Object) is strongly consistent, so two checkouts a second apart cannot both get a number;
+  // Square's order search, which can lag a few seconds, is the record of paid numbers.
+  const hold = /^[\w-]{8,64}$/.test(String(body.hold || "")) ? String(body.hold) : crypto.randomUUID();
   for (const [pid, nums] of Object.entries(wanted)) {
     const dup = nums.find((n, i) => nums.indexOf(n) !== i);
     if (dup !== undefined) throw err(409, `Sleeve number ${dup} is in your cart twice. Each number goes on one jacket.`);
-    const { taken } = await numbersFor(env, pid, cat, true);
+    const { taken } = await numbersFor(env, pid, cat, true, hold);
     const clash = nums.find(n => taken.includes(n));
     if (clash !== undefined) throw err(409, `Sleeve number ${clash} has just been taken. Pick another number.`);
+    const again = (products[pid].sleeveNumber.allowAgain || []).map(Number);   // owner-approved repeats skip the lock
+    const toClaim = nums.filter(n => !again.includes(n));
+    const claim = toClaim.length ? await holds(env, "POST", "/claim", { product: pid, nums: toClaim, token: hold }) : {};
+    if (claim.conflict !== undefined) throw err(409, `Sleeve number ${claim.conflict} has just been taken. Pick another number.`);
   }
 
   const flat = Math.round(Number(settings.shippingFlat ?? 12) * 100);
@@ -106,7 +113,7 @@ async function checkout(request, env) {
   const payload = {
     idempotency_key: crypto.randomUUID(),
     description: "Straight Goodz order",
-    order: { location_id: env.SQUARE_LOCATION_ID, line_items, metadata: { source: "straightgoodz-site" } },
+    order: { location_id: env.SQUARE_LOCATION_ID, line_items, metadata: { source: "straightgoodz-site", ...(Object.keys(wanted).length ? { hold } : {}) } },
     checkout_options: {
       ask_for_shipping_address: true,
       allow_tipping: false,
@@ -237,7 +244,7 @@ const HOLD_MS = 30 * 60 * 1000;
 let _numCache = { at: 0, orders: null };
 // Numbers in use for a product: reserved in the catalogue, on paid Square orders, or held by a checkout
 // opened in the last 30 minutes. Numbers listed in "allowAgain" (owner approved) are never counted.
-async function numbersFor(env, productId, cat, fresh = false) {
+async function numbersFor(env, productId, cat, fresh = false, mine = "") {
   cat = cat || await catalogue(env);
   const p = (cat.products || []).find(x => x.id === productId && x.sleeveNumber);
   if (!p) throw err(404, "No numbered piece with that id");
@@ -248,10 +255,13 @@ async function numbersFor(env, productId, cat, fresh = false) {
     _numCache = { at: Date.now(), orders: await numberedOrders(env) };
   }
   const now = Date.now();
+  const active = await holds(env, "GET", `/holds?product=${encodeURIComponent(productId)}`);
+  for (const [n, h] of Object.entries(active.holds || {})) if (h.token !== mine) taken.add(Number(n));
   for (const o of _numCache.orders) {
     if (o.state === "CANCELED") continue;
+    const own = mine && o.metadata?.hold === mine;
     const paid = o.state === "COMPLETED" || (o.tenders || []).length > 0;
-    const held = !paid && now - Date.parse(o.created_at) < HOLD_MS;
+    const held = !paid && !own && now - Date.parse(o.created_at) < HOLD_MS;
     if (!paid && !held) continue;
     for (const li of o.line_items || []) {
       if (li.metadata?.sku?.startsWith(`${productId}--`) && li.metadata?.sleeve_number !== undefined) taken.add(Number(li.metadata.sleeve_number));
@@ -278,6 +288,39 @@ async function numberedOrders(env) {
     cursor = r.cursor; if (!cursor) break;
   }
   return out;
+}
+
+// The number lock: one Durable Object instance holds every claim. A claim keeps a number for one buyer
+// (their hold token) for 30 minutes, long enough to pay; the same buyer can check out again without losing it.
+async function holds(env, method, path, body) {
+  if (!env.HOLDS) return method === "GET" ? { holds: {} } : { ok: true };   // not bound (local tools): Square search only
+  const stub = env.HOLDS.get(env.HOLDS.idFromName("sleeve-numbers"));
+  const r = await stub.fetch("https://holds" + path, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  return r.json();
+}
+
+export class NumberHolds {
+  constructor(state) { this.state = state; }
+  async fetch(request) {
+    const url = new URL(request.url);
+    const now = Date.now();
+    const all = (await this.state.storage.get("holds")) || {};
+    for (const k of Object.keys(all)) if (all[k].until <= now) delete all[k];   // drop expired holds
+    if (request.method === "GET" && url.pathname === "/holds") {
+      const product = url.searchParams.get("product") || "";
+      const out = {};
+      for (const [k, h] of Object.entries(all)) { const [pid, n] = k.split("#"); if (pid === product) out[n] = { token: h.token, until: h.until }; }
+      return Response.json({ holds: out });
+    }
+    if (request.method === "POST" && url.pathname === "/claim") {
+      const { product, nums, token } = await request.json();
+      for (const n of nums) { const h = all[`${product}#${n}`]; if (h && h.token !== token) return Response.json({ conflict: n }); }
+      for (const n of nums) all[`${product}#${n}`] = { token, until: now + HOLD_MS };
+      await this.state.storage.put("holds", all);
+      return Response.json({ ok: true });
+    }
+    return Response.json({ error: "not found" }, { status: 404 });
+  }
 }
 
 /* ------------------------------------------------------------------ helpers */

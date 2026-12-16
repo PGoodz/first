@@ -500,7 +500,7 @@ function renderLook() {
       </div>
     </div>`;
   }).join("");
-  const on = lk.items.filter(x => x.on); const total = on.reduce((t, x) => t + byId(x.id).price, 0);
+  const on = lk.items.filter(x => x.on); const total = on.reduce((t, x) => t + Math.round(byId(x.id).price * 100), 0) / 100;
   $("#lookCount").textContent = `${on.length} of ${lk.items.length} ${lk.items.length === 1 ? "piece" : "pieces"}`;
   $("#lookTotal").textContent = money(total);
   const free = +CONFIG.freeShippingOver || 0, after = subtotal() + total;
@@ -632,7 +632,7 @@ function setQty(k, qty) {
   cart = cart.map(l => lineKey(l) === k ? { ...l, qty } : l).filter(l => l.qty > 0);
   saveCart(); renderCart();
 }
-function subtotal() { return cart.reduce((s, l) => s + byId(l.id).price * l.qty, 0); }
+function subtotal() { return cart.reduce((s, l) => s + Math.round(byId(l.id).price * 100) * l.qty, 0) / 100; }   // in cents, so 269.99 adds up exactly
 function cartCount() { return cart.reduce((s, l) => s + l.qty, 0); }
 
 function renderCart() {

@@ -170,6 +170,22 @@ check("number 77 shows as taken to other buyers", (await r.json()).taken.include
 r = await worker.fetch(new Request("https://checkout.example/numbers?product=varsity-jacket&hold=buyer-aaaa-1111"), env, ctx);
 check("but not to the buyer holding it", !(await r.json()).taken.includes(77));
 searchLag = false;
+// anti-hoarding: one browser cannot hold more than a few numbers at once, nor one internet address
+expireHolds();
+const postIp = (hold, ip, items) => worker.fetch(new Request("https://checkout.example/checkout", { method: "POST", headers: { Origin: site.url, "CF-Connecting-IP": ip }, body: JSON.stringify({ hold, items }) }), env, ctx);
+const jk = n => ({ id: "varsity-jacket", colour: "black", size: "L", num: n });
+r = await postIp("hoarder-0001", "9.9.9.9", [jk(50), jk(51), jk(52), jk(53)]);
+check("a buyer can hold four numbers", r.status === 200, String(r.status));
+r = await postIp("hoarder-0001", "9.9.9.9", [jk(50), jk(51), jk(52), jk(53), jk(54)]);
+check("but not a fifth", r.status === 429, String(r.status));
+r = await postIp("hoarder-0002", "9.9.9.9", [jk(60), jk(61), jk(62), jk(63)]);
+r = await postIp("hoarder-0003", "9.9.9.9", [jk(70)]);
+check("one internet address cannot hoard with new browsers", r.status === 429, String(r.status));
+r = await postIp("someone-else-1", "8.8.8.8", [jk(70)]);
+check("another buyer is not affected", r.status === 200, String(r.status));
+r = await worker.fetch(new Request("https://checkout.example/numbers?product=varsity-jacket"), env, ctx);
+check("the numbers endpoint never shows internet addresses", !JSON.stringify(await r.json()).includes("9.9.9.9"));
+expireHolds();
 
 // paying for a jacket + tee sends only the tee to Printful
 const vEvent = JSON.stringify({ type: "payment.updated", data: { object: { payment: { id: "PAYV", status: "COMPLETED", order_id: vOrder.id } } } });

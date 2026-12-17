@@ -101,7 +101,9 @@ async function checkout(request, env) {
     if (clash !== undefined) throw err(409, `Sleeve number ${clash} has just been taken. Pick another number.`);
     const again = (products[pid].sleeveNumber.allowAgain || []).map(Number);   // owner-approved repeats skip the lock
     const toClaim = nums.filter(n => !again.includes(n));
-    const claim = toClaim.length ? await holds(env, "POST", "/claim", { product: pid, nums: toClaim, token: hold }) : {};
+    const ip = request.headers.get("CF-Connecting-IP") || "";
+    const claim = toClaim.length ? await holds(env, "POST", "/claim", { product: pid, nums: toClaim, token: hold, ip }) : {};
+    if (claim.limit) throw err(429, "That's a lot of numbers on hold at once. Finish or wait for your open checkouts (30 minutes) before holding more.");
     if (claim.conflict !== undefined) throw err(409, `Sleeve number ${claim.conflict} has just been taken. Pick another number.`);
   }
 
@@ -241,6 +243,7 @@ function sleeveNumber(p, raw) {
 }
 
 const HOLD_MS = 30 * 60 * 1000;
+const MAX_HOLDS = 4, MAX_HOLDS_IP = 8;   // numbers one browser / one internet address can hold at once
 let _numCache = { at: 0, orders: null };
 // Numbers in use for a product: reserved in the catalogue, on paid Square orders, or held by a checkout
 // opened in the last 30 minutes. Numbers listed in "allowAgain" (owner approved) are never counted.
@@ -309,13 +312,18 @@ export class NumberHolds {
     if (request.method === "GET" && url.pathname === "/holds") {
       const product = url.searchParams.get("product") || "";
       const out = {};
-      for (const [k, h] of Object.entries(all)) { const [pid, n] = k.split("#"); if (pid === product) out[n] = { token: h.token, until: h.until }; }
+      for (const [k, h] of Object.entries(all)) { const [pid, n] = k.split("#"); if (pid === product) out[n] = { token: h.token, until: h.until }; }   // ip stays inside
       return Response.json({ holds: out });
     }
     if (request.method === "POST" && url.pathname === "/claim") {
-      const { product, nums, token } = await request.json();
+      const { product, nums, token, ip } = await request.json();
       for (const n of nums) { const h = all[`${product}#${n}`]; if (h && h.token !== token) return Response.json({ conflict: n }); }
-      for (const n of nums) all[`${product}#${n}`] = { token, until: now + HOLD_MS };
+      // anti-hoarding: a browser can hold at most MAX_HOLDS numbers at once, and one internet address MAX_HOLDS_IP
+      const fresh = nums.filter(n => !all[`${product}#${n}`]);
+      const byToken = Object.values(all).filter(h => h.token === token).length;
+      const byIp = ip ? Object.values(all).filter(h => h.ip === ip).length : 0;
+      if (byToken + fresh.length > MAX_HOLDS || (ip && byIp + fresh.length > MAX_HOLDS_IP)) return Response.json({ limit: true });
+      for (const n of nums) all[`${product}#${n}`] = { token, ip, until: now + HOLD_MS };
       await this.state.storage.put("holds", all);
       return Response.json({ ok: true });
     }

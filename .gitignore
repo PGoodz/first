@@ -3,3 +3,11 @@ node_modules/
 tools/.cache/
 __pycache__/
 worker/finish-square.log
+# never commit keys or local backups
+.env
+.env.*
+.dev.vars
+SECRETS.txt
+*token*.txt
+*.bak
+backup-*/
